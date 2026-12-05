@@ -2,7 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, BookOpen, Info, Maximize2, X, Sparkles } from 'lucide-react';
-import { Project } from '../data';
+import {
+  Project,
+  GalleryCategoryId,
+  getSketchbookArtworkPages,
+  findInitialPageIndexForCategory,
+} from '../data';
 import { useLanguage } from '../LanguageContext';
 import Sketchbook from './Sketchbook';
 import ArtworkZoomModal from './ArtworkZoomModal';
@@ -11,21 +16,39 @@ import { preloadImages, getOptimizedImageUrl } from '../utils/imageOptimizer';
 interface ProjectDetailProps {
   project: Project;
   originRect?: DOMRect | null;
+  initialCategory?: GalleryCategoryId;
   onClose: () => void;
 }
 
-export default function ProjectDetail({ project, onClose }: ProjectDetailProps) {
-  const { t } = useLanguage();
+export default function ProjectDetail({
+  project,
+  initialCategory = 'all',
+  onClose,
+}: ProjectDetailProps) {
+  const { lang, t } = useLanguage();
+  const localizedVol = lang === 'en' ? project.sketchbookVol.replace(/\bLIBRO\b/gi, 'BOOK') : project.sketchbookVol;
   const [zoomedImage, setZoomedImage] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  const jumpedSectionLabel = (() => {
+    if (initialCategory === 'all') return null;
+    const pages = getSketchbookArtworkPages(project);
+    const idx = findInitialPageIndexForCategory(project, initialCategory);
+    const page = pages[idx];
+    if (!page) return null;
+    return t(page.sectionHeaderEs, page.sectionHeaderEn);
+  })();
+
   // Preload project images immediately so page flips and views are instant
   useEffect(() => {
-    const urlsToPreload = [
-      getOptimizedImageUrl(project.imageUrl, 1000, 80),
-      ...project.processImages.map(p => getOptimizedImageUrl(p.url, 1000, 80))
-    ];
-    preloadImages(urlsToPreload, 2000);
+    const artworkUrls = getSketchbookArtworkPages(project)
+      .map((p) => p.imageUrl)
+      .filter(Boolean);
+    const uniqueRawUrls = Array.from(
+      new Set([project.imageUrl, ...artworkUrls, ...project.processImages.map((p) => p.url)].filter(Boolean))
+    );
+    const urlsToPreload = uniqueRawUrls.map((url) => getOptimizedImageUrl(url, 1100, 82));
+    preloadImages(urlsToPreload, 2500);
   }, [project]);
 
   // Safe Lenis & scroll freeze handler
@@ -90,8 +113,8 @@ export default function ProjectDetail({ project, onClose }: ProjectDetailProps) 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.35, ease: 'easeOut' }}
-      className="fixed inset-0 z-[90] overflow-hidden select-none bg-[#090b0a]/96 backdrop-blur-2xl text-bone flex flex-col justify-between cursor-pointer"
+      transition={{ duration: 0.25, ease: 'easeOut' }}
+      className="fixed inset-0 z-[90] overflow-hidden select-none bg-[#090b0a]/97 text-bone flex flex-col justify-between cursor-pointer"
       data-lenis-prevent="true"
       onClick={handleBackdropClick}
     >
@@ -134,10 +157,15 @@ export default function ProjectDetail({ project, onClose }: ProjectDetailProps) 
         </button>
 
         {/* Center: Title & Volume */}
-        <div className="flex flex-col items-center text-center max-w-[45vw] sm:max-w-none">
+        <div className="flex flex-col items-center text-center max-w-[48vw] sm:max-w-none">
           <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] uppercase font-mono tracking-[0.2em] text-bone-muted font-semibold">
             <BookOpen size={12} style={{ color: project.accentColor }} aria-hidden="true" />
-            <span>{project.sketchbookVol} · {project.year}</span>
+            <span>{localizedVol} · {project.year}</span>
+            {jumpedSectionLabel && (
+              <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#5b6c4b]/35 border border-[#B8C5A8]/40 text-[#B8C5A8] text-[9px] tracking-wider">
+                ↳ {jumpedSectionLabel}
+              </span>
+            )}
           </div>
           <h2 className="text-xs sm:text-sm md:text-base font-serif italic font-bold text-bone truncate max-w-xs sm:max-w-md">
             {t(project.titleEs, project.titleEn)}
@@ -155,6 +183,7 @@ export default function ProjectDetail({ project, onClose }: ProjectDetailProps) 
         <Sketchbook 
           project={project}
           autoOpenSpread={true}
+          initialCategory={initialCategory}
           isDetail={true}
           onOpenZoom={(url) => setZoomedImage(url)}
           className="my-auto w-full cursor-default"
@@ -176,7 +205,7 @@ export default function ProjectDetail({ project, onClose }: ProjectDetailProps) 
             imageUrl={zoomedImage}
             titleEs={project.titleEs}
             titleEn={project.titleEn}
-            sketchbookVol={project.sketchbookVol}
+            sketchbookVol={localizedVol}
             year={project.year}
             accentColor={project.accentColor}
             onClose={() => setZoomedImage(null)}

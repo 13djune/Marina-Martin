@@ -10,8 +10,9 @@ interface SketchbookCoverCardProps {
   onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
-export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = ({ project, index, onClick }) => {
-  const { t } = useLanguage();
+export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.memo(({ project, index, onClick }) => {
+  const { lang, t } = useLanguage();
+  const localizedVol = lang === 'en' ? project.sketchbookVol.replace(/\bLIBRO\b/gi, 'BOOK') : project.sketchbookVol;
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -69,12 +70,12 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = ({ projec
       }}
       aria-label={`${t('Abrir cuaderno de bocetos', 'Open sketchbook')}: ${t(project.titleEs, project.titleEn)}`}
     >
-      {/* 3D Contact Shadow on Table/Desk */}
+      {/* 3D Contact Shadow on Table/Desk (pure radial gradient, zero blur pass) */}
       <div 
-        className="absolute -bottom-2 inset-x-6 h-10 rounded-none blur-xl pointer-events-none transition-all duration-500"
+        className="absolute -bottom-3 inset-x-4 h-12 rounded-full pointer-events-none transition-transform duration-300"
         style={{
-          backgroundColor: 'rgba(0,0,0,0.85)',
-          transform: isHovered ? 'scale(1.08) translateY(12px)' : 'scale(0.95)',
+          background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 50%, transparent 75%)',
+          transform: isHovered ? 'scale(1.06) translateY(8px)' : 'scale(0.96)',
           opacity: isHovered ? 0.95 : 0.65,
         }}
         aria-hidden="true"
@@ -108,11 +109,11 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = ({ projec
             `,
           }}
         >
-          {/* Subtle Book Cloth / Leather Texture */}
+          {/* Subtle Book Cloth Sheen (pure CSS, zero SVG feTurbulence overhead) */}
           <div 
-            className="absolute inset-0 pointer-events-none opacity-15 mix-blend-overlay"
+            className="absolute inset-0 pointer-events-none opacity-20"
             style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`
+              backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 4px)',
             }}
           />
 
@@ -133,7 +134,7 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = ({ projec
           >
             {/* Vertical Spine Title */}
             <div className="transform -rotate-90 whitespace-nowrap text-[7.5px] sm:text-[8px] uppercase tracking-[0.25em] text-bone-muted font-serif font-semibold pointer-events-none">
-              <span>{project.sketchbookVol}</span>
+              <span>{localizedVol}</span>
             </div>
           </div>
 
@@ -142,23 +143,24 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = ({ projec
 
           {/* Cover Header Details */}
           <div className="relative z-10 pl-10 sm:pl-11 md:pl-12 pr-4 pt-3 sm:pt-3.5 flex items-center justify-between text-[10px] font-mono tracking-widest text-bone-muted">
-            <span className="uppercase font-medium text-bone">{project.sketchbookVol}</span>
+            <span className="uppercase font-medium text-bone">{localizedVol}</span>
             <span className="font-medium text-bone-muted">{project.year}</span>
           </div>
 
           {/* Center Artwork Plate (Square / Crisp) */}
           <div className="relative z-10 pl-10 sm:pl-11 md:pl-12 pr-4 my-auto py-1">
             <div className="relative p-1 rounded-none bg-black/60 border border-white/20 shadow-xl group-hover:border-white/40 group-hover:shadow-[0_12px_30px_rgba(0,0,0,0.95)] transition-all duration-500">
-              <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full rounded-none overflow-hidden bg-black/80">
+              <div className="relative aspect-[4/3] w-full rounded-none overflow-hidden bg-black/80">
                 <ProgressiveImage 
                   src={project.imageUrl} 
                   alt={`${t("Portada de", "Cover of")} ${t(project.titleEs, project.titleEn)}`} 
                   widthParam={800}
                   priority={index === 0}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                  style={{ objectPosition: project.coverPosition || '50% 25%' }}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   containerClassName="w-full h-full"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-40 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-40 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none" />
               </div>
             </div>
           </div>
@@ -204,6 +206,8 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = ({ projec
       </motion.div>
     </div>
   );
-};
+});
+
+SketchbookCoverCard.displayName = 'SketchbookCoverCard';
 
 export default SketchbookCoverCard;

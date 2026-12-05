@@ -25,6 +25,9 @@ export interface ProcessImage {
 // Permite modificar títulos, subtítulos, citas, notas, imágenes y hotspots
 // de cada página por separado directamente desde este archivo.
 // =============================================================================
+export type GalleryCategoryId = 'all' | 'environment' | 'character' | 'props' | 'keyframe';
+export type ProjectSectionTag = Exclude<GalleryCategoryId, 'all'>;
+
 export interface SketchbookPageData {
   pageNumber: string;               // Ej: "PÁG. 00", "PÁG. 01", "PÁG. 02", etc.
   sectionHeaderEs: string;          // Encabezado de la barra superior en español (Ej: "BÚSQUEDA DE SILUETAS", "DISEÑO DE LOS PERSONAJES", "ILUSTRACIONES")
@@ -44,6 +47,8 @@ export interface SketchbookPageData {
   notesEn?: string;                 // Artist technical / design notes in English
   hotspots?: Hotspot[];             // Puntos interactivos con anotaciones sobre la lámina
   palette?: PaletteColor[];         // Paleta cromática visible en esta página (opcional)
+  categoryTags?: ProjectSectionTag[]; // Tags de filtro a los que pertenece esta lámina para navegación directa
+  isBlank?: boolean;                // Página intencionadamente en blanco (ej. reservada para futuras láminas)
   footerLeftEs?: string;            // Texto inferior izquierdo (Ej: "Diseño de Personajes · Carmilla")
   footerLeftEn?: string;            // Footer left text in English
   footerRightEs?: string;           // Texto inferior derecho (Ej: "EXP. LIBRO I · EXP. 01", "PLATE 01 · MMP")
@@ -67,9 +72,9 @@ export interface SketchbookPagesConfig {
   page04: SketchbookPageData;
   // PÁGINA 05: Lámina Final HD (Gran formato)
   page05?: SketchbookPageData;
-  // PÁGINA 06: Revisión de Taller (Bitácora de producción)
+  // PÁGINA 06: Notas de Proceso (Bitácora de producción)
   page06?: SketchbookPageData;
-  // PÁGINA 07: Certificado de Autenticidad (Colofón de autoría)
+  // PÁGINA 07: Ficha de Proyecto (Descripción y ficha técnica)
   page07?: SketchbookPageData;
 }
 
@@ -86,9 +91,11 @@ export interface Project {
   tools: string;
   year: string;
   imageUrl: string;
+  coverPosition?: string;
   descriptionEs: string;
   descriptionEn: string;
   tags: string[];
+  filterCategories?: ProjectSectionTag[];
   processImages: ProcessImage[];
   sketchbookVol: string;
   coverColor: string;
@@ -105,6 +112,7 @@ export interface Project {
   // Puedes editar aquí el contenido exacto de cada página del cuaderno
   // =========================================================================
   sketchbookPages?: SketchbookPagesConfig;
+  artworkPages?: SketchbookPageData[];
 }
 
 export const galleryItems: Project[] = [
@@ -113,326 +121,314 @@ export const galleryItems: Project[] = [
     titleEs: "Carmilla",
     titleEn: "Carmilla",
     categoryEs: "Diseño de Personajes",
-    categoryEn: "Character design",
+    categoryEn: "Character Design",
     projectTypeEs: "Arte Conceptual e Ilustraciones",
-    projectTypeEn: "Concept Art & Ilustrations",
+    projectTypeEn: "Concept Art & Illustrations",
     roleEs: "Artista 2D",
     roleEn: "2D Artist",
     tools: "Photoshop",
     year: "2026",
-    imageUrl: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2727&auto=format&fit=crop",
+    imageUrl: "/assets/aistudio/ilustracion_carmilla_laura_02_07a12ac6.webp",
+    coverPosition: "50% 6%",
     descriptionEs: "Reinterpretación visual de 'Carmilla', obra precursora de la literatura vampírica de Sheridan Le Fanu, a través del diseño de sus personajes y la creación de ilustraciones.",
     descriptionEn: "Visual reinterpretation of 'Carmilla', Sheridan Le Fanu's pioneering gothic vampire masterpiece, through character design and finished illustrations.",
     tags: ["Character Design", "Concept Art", "Ilustraciones", "Dark Fantasy", "Gothic"],
+    filterCategories: ["character", "keyframe"],
     sketchbookVol: "LIBRO I · EXP. 01",
     coverColor: "#221717",
     spineColor: "#150d0d",
     accentColor: "#B8C5A8",
     palette: [
       { nameEs: "Sangre Seca", nameEn: "Dried Blood", hex: "#5b1414" },
-      { nameEs: "Carmesí Vivo", nameEn: "Vivid Crimson", hex: "#ff3b1f" },
+      { nameEs: "Carmesí Vivo", nameEn: "Vivid Crimson", hex: "#9e1c24" },
       { nameEs: "Niebla Esmeralda", nameEn: "Emerald Mist", hex: "#1a3325" },
       { nameEs: "Hueso Pálido", nameEn: "Pale Bone", hex: "#e7e2d6" }
     ],
-    techniqueEs: "Búsqueda de siluetas para la indumentaria de los personajes y diseño de los rostros.",
-    techniqueEn: "Silhouette exploration for character attire and facial anatomy design.",
+    techniqueEs: "Búsqueda de siluetas para la indumentaria de los personajes, diseño de vestuario y estudio facial en Photoshop.",
+    techniqueEn: "Silhouette exploration for character attire, costume design, and facial studies in Photoshop.",
     notesEs: "El contraste psicológico entre la inocencia victoriana de Laura y la seducción enigmática de Carmilla guía la indumentaria: terciopelo carmesí y encajes oscuros frente a muselina clara y telas etéreas.",
     notesEn: "The psychological contrast between Laura's Victorian innocence and Carmilla's enigmatic seduction guides the costume: crimson velvet and dark lace versus pale muslin and ethereal fabrics.",
     processImages: [
-      { 
-        url: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=2946&auto=format&fit=crop", 
-        labelEs: "Búsqueda de Siluetas", 
-        labelEn: "Silhouette Exploration",
-        hotspots: [
-          { x: 35, y: 38, titleEs: "Silueta de Carmilla", titleEn: "Carmilla Silhouette", descriptionEs: "Líneas afiladas y pesadas caídas de terciopelo que transmiten su naturaleza depredadora.", descriptionEn: "Sharp lines and heavy velvet drape evoking her predatory nature." },
-          { x: 68, y: 45, titleEs: "Silueta de Laura", titleEn: "Laura Silhouette", descriptionEs: "Volúmenes suaves y cortes victorianos con miriñaque ligero y encaje etéreo.", descriptionEn: "Soft volumes and Victorian cuts with lightweight petticoats and ethereal lace." }
-        ]
+      {
+        url: "/assets/aistudio/siluetas_carmilla_02_52904a34.webp",
+        labelEs: "✦ Carmilla — Exploración de Siluetas",
+        labelEn: "✦ Carmilla — Silhouette Exploration"
       },
-      { 
-        url: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=2940&auto=format&fit=crop", 
-        labelEs: "Diseño de Carmilla", 
-        labelEn: "Carmilla Character Design",
-        hotspots: [
-          { x: 50, y: 35, titleEs: "Rostro Hipnótico", titleEn: "Hypnotic Features", descriptionEs: "Mirada penetrante, tez pálida y facciones aristocráticas de misterio eterno.", descriptionEn: "Penetrating gaze, pale complexion, and aristocratic features of eternal mystery." },
-          { x: 50, y: 75, titleEs: "Indumentaria Carmesí", titleEn: "Crimson Attire", descriptionEs: "Terciopelo sangriento con ornamentos dorados envejecidos.", descriptionEn: "Deep blood-red velvet with aged golden ornaments." }
-        ]
+      {
+        url: "/assets/aistudio/siluetas_carmilla_03_a418a215.webp",
+        labelEs: "✦ Carmilla — Exploración de Siluetas II",
+        labelEn: "✦ Carmilla — Silhouette Exploration II"
       },
-      { 
-        url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=2787&auto=format&fit=crop", 
-        labelEs: "Diseño de Laura", 
-        labelEn: "Laura Character Design",
-        hotspots: [
-          { x: 50, y: 35, titleEs: "Inocencia & Fragilidad", titleEn: "Innocence & Fragility", descriptionEs: "Facciones serenas y vulnerables de joven aristócrata en Estiria.", descriptionEn: "Serene and vulnerable features of a young noblewoman in Styria." },
-          { x: 50, y: 75, titleEs: "Vestido de Muselina", titleEn: "Muslin Gown", descriptionEs: "Tejidos claros y vaporosos que acentúan su fragilidad humana frente a Carmilla.", descriptionEn: "Light, vaporous fabrics emphasizing human fragility against Carmilla." }
-        ]
+      {
+        url: "/assets/aistudio/dise_o_vestido_579c0c19.webp",
+        labelEs: "«Carmilla» — Vestuario I",
+        labelEn: "«Carmilla» — Costume I"
       },
-      { 
-        url: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=2800&auto=format&fit=crop", 
-        labelEs: "Ilustración I · La Fascinación", 
-        labelEn: "Illustration I · The Fascination",
-        hotspots: [
-          { x: 50, y: 40, titleEs: "Atmósfera Tenebrista", titleEn: "Tenebrist Atmosphere", descriptionEs: "Claroscuro dramático inspirado en la pintura al óleo del romanticismo oscuro.", descriptionEn: "Dramatic chiaroscuro inspired by dark romanticism oil painting." }
-        ]
+      {
+        url: "/assets/aistudio/siluetas_carmilla_04_5226d5a5.webp",
+        labelEs: "«Carmilla» — Vestuario II",
+        labelEn: "«Carmilla» — Costume II"
       },
-      { 
-        url: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?q=80&w=2800&auto=format&fit=crop", 
-        labelEs: "Ilustración II · La Capilla en Ruinas", 
-        labelEn: "Illustration II · The Ruined Chapel",
-        hotspots: [
-          { x: 45, y: 55, titleEs: "Entorno Gótico", titleEn: "Gothic Environment", descriptionEs: "Ruinas ancestrales de la familia Karnstein donde converge el destino de ambas.", descriptionEn: "Ancestral Karnstein ruins where the destiny of both characters converges." }
-        ]
+      {
+        url: "/assets/aistudio/rostro_carmilla_4c77f2ed.webp",
+        labelEs: "✦ Rostro de Carmilla — Estudio Facial",
+        labelEn: "✦ Carmilla's Face — Facial Study"
+      },
+      {
+        url: "/assets/aistudio/rostro_laura_38f5fa3a.webp",
+        labelEs: "✦ Rostro de Laura — Estudio Facial",
+        labelEn: "✦ Laura's Face — Facial Study"
+      },
+      {
+        url: "/assets/aistudio/Ilustracion_carmilla_laura_01_4358a62d.webp",
+        labelEs: "«Carmilla y Laura» — Ilustración I",
+        labelEn: "«Carmilla & Laura» — Illustration I"
+      },
+      {
+        url: "/assets/aistudio/ilustracion_carmilla_laura_02_07a12ac6.webp",
+        labelEs: "«Carmilla y Laura» — Ilustración II",
+        labelEn: "«Carmilla & Laura» — Illustration II"
+      },
+      {
+        url: "/assets/aistudio/ilustracion_carmilla_01_ab181747.webp",
+        labelEs: "«Carmilla» — Ilustración",
+        labelEn: "«Carmilla» — Illustration"
       }
     ],
     // =========================================================================
-    // CONFIGURACIÓN PÁGINA A PÁGINA DEL SKETCHBOOK DE CARMILLA
-    // Modifica aquí directamente todos los textos, imágenes, citas, notas y hotspots
-    // de cada página de este cuaderno.
+    // LÁMINAS EN ORDEN EXACTO DEL PROYECTO CARMILLA (1 → 9)
     // =========================================================================
-    sketchbookPages: {
-      // -----------------------------------------------------------------------
-      // PÁGINA 00: BÚSQUEDA DE SILUETAS (Guarda izquierda)
-      // -----------------------------------------------------------------------
-      page00: {
-        pageNumber: "PÁG. 00",
+    artworkPages: [
+      {
+        pageNumber: "PÁG. 01",
         sectionHeaderEs: "BÚSQUEDA DE SILUETAS",
         sectionHeaderEn: "SILHOUETTE EXPLORATION",
-        subHeaderEs: "EXPLORACIÓN FORMAL & SILUETA",
-        subHeaderEn: "FORMAL & SILHOUETTE EXPLORATION",
-        titleEs: "«Carmilla» — Búsqueda de Siluetas",
-        titleEn: "«Carmilla» — Silhouette Exploration",
-        imageUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=2946&auto=format&fit=crop",
-        imageAltEs: "Estudio de siluetas de indumentaria y anatomía",
-        imageAltEn: "Costume and anatomy silhouette exploration",
-        quoteEs: "La silueta es el primer impacto visual. Antes del detalle o el color, la forma debe transmitir la amenaza depredadora de Carmilla y la fragilidad inocente de Laura.",
-        quoteEn: "The silhouette is the initial visual impact. Before detail or color, the shape must convey Carmilla's predatory threat and Laura's innocent fragility.",
-        notesTitleEs: "APUNTES DE PROCESO",
-        notesTitleEn: "PROCESS NOTES",
-        notesEs: "Búsqueda de proporciones estilizadas para acentuar el misterio y la elegancia gótica del relato.",
-        notesEn: "Exploration of stylized proportions to enhance the gothic mystery and elegance of the tale.",
-        hotspots: [
-          { 
-            x: 35, 
-            y: 38, 
-            titleEs: "Silueta de Carmilla", 
-            titleEn: "Carmilla Silhouette", 
-            descriptionEs: "Líneas afiladas y pesadas caídas de terciopelo que transmiten su naturaleza depredadora.", 
-            descriptionEn: "Sharp lines and heavy velvet drape evoking her predatory nature." 
-          },
-          { 
-            x: 68, 
-            y: 45, 
-            titleEs: "Silueta de Laura", 
-            titleEn: "Laura Silhouette", 
-            descriptionEs: "Volúmenes suaves y cortes victorianos con miriñaque ligero y encaje etéreo.", 
-            descriptionEn: "Soft volumes and Victorian cuts with lightweight petticoats and ethereal lace." 
-          }
-        ],
-        footerLeftEs: "Búsqueda de Siluetas · Estudio de Formas",
-        footerLeftEn: "Silhouette Exploration · Form Study",
-        footerRightEs: "MMP · ARCHIVO TÉCNICO",
-        footerRightEn: "MMP · TECHNICAL ARCHIVE"
+        subHeaderEs: "EXPLORACIÓN FORMAL I",
+        subHeaderEn: "FORMAL EXPLORATION I",
+        titleEs: "✦ Carmilla — Exploración de Siluetas",
+        titleEn: "✦ Carmilla — Silhouette Exploration",
+        imageUrl: "/assets/aistudio/siluetas_carmilla_02_52904a34.webp",
+        imageAltEs: "Lámina de búsqueda de siluetas de Carmilla",
+        imageAltEn: "Carmilla silhouette exploration sheet",
+        quoteEs: "Estudio de lectura inmediata a partir de masas y siluetas góticas.",
+        quoteEn: "Immediate visual readability study through gothic shapes and silhouettes.",
+        categoryTags: ["character"]
       },
-
-      // -----------------------------------------------------------------------
-      // PÁGINA 01: DISEÑO DE LOS PERSONAJES - CARMILLA (Lámina derecha)
-      // -----------------------------------------------------------------------
-      page01: {
-        pageNumber: "PÁG. 01",
-        sectionHeaderEs: "DISEÑO DE LOS PERSONAJES",
-        sectionHeaderEn: "CHARACTER DESIGN",
-        subHeaderEs: "PERSONAJE: CARMILLA · CONDICIÓN VAMPÍRICA",
-        subHeaderEn: "CHARACTER: CARMILLA · VAMPIRIC NATURE",
-        titleEs: "Carmilla — Diseño de personaje",
-        titleEn: "Carmilla — Character Design",
-        imageUrl: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=2940&auto=format&fit=crop",
-        imageAltEs: "Diseño de personaje de Carmilla",
-        imageAltEn: "Carmilla character design",
-        notesTitleEs: "NOTAS DE DISEÑO: CARMILLA",
-        notesTitleEn: "DESIGN NOTES: CARMILLA",
-        notesEs: "El terciopelo carmesí y los encajes oscuros contrastan con la palidez aristocrática de su rostro, sugiriendo una sensualidad letal oculta bajo modales cortesanos.",
-        notesEn: "Crimson velvet and dark lace contrast with the aristocratic paleness of her face, suggesting lethal sensuality beneath courtly manners.",
+      {
+        pageNumber: "PÁG. 02",
+        sectionHeaderEs: "BÚSQUEDA DE SILUETAS",
+        sectionHeaderEn: "SILHOUETTE EXPLORATION",
+        subHeaderEs: "EXPLORACIÓN FORMAL II",
+        subHeaderEn: "FORMAL EXPLORATION II",
+        titleEs: "✦ Carmilla — Exploración de Siluetas II",
+        titleEn: "✦ Carmilla — Silhouette Exploration II",
+        imageUrl: "/assets/aistudio/siluetas_carmilla_03_a418a215.webp",
+        imageAltEs: "Exploración de siluetas II: variaciones de pliegues y caídas para Carmilla",
+        imageAltEn: "Silhouette exploration II: drapery and lineart dress variations for Carmilla",
+        quoteEs: "Iteraciones de corte, encaje y caída de falda sobre la silueta base.",
+        quoteEn: "Cut, lace, and skirt drapery iterations over the base silhouette.",
+        categoryTags: ["character"]
+      },
+      {
+        pageNumber: "PÁG. 03",
+        sectionHeaderEs: "DISEÑO DE INDUMENTARIA",
+        sectionHeaderEn: "COSTUME DESIGN",
+        subHeaderEs: "VESTUARIO I",
+        subHeaderEn: "COSTUME I",
+        titleEs: "«Carmilla» — Vestuario I",
+        titleEn: "«Carmilla» — Costume I",
+        imageUrl: "/assets/aistudio/dise_o_vestido_579c0c19.webp",
+        imageAltEs: "Vestuario I: diseño definitivo del vestido carmesí de Carmilla",
+        imageAltEn: "Costume I: final crimson velvet gown design for Carmilla",
+        quoteEs: "Terciopelo carmesí, encaje marfil y cruz dorada de estética gótica.",
+        quoteEn: "Crimson velvet, ivory lace, and golden cross in a gothic aesthetic.",
+        categoryTags: ["character"],
         palette: [
           { nameEs: "Sangre Seca", nameEn: "Dried Blood", hex: "#5b1414" },
-          { nameEs: "Carmesí Vivo", nameEn: "Vivid Crimson", hex: "#ff3b1f" },
+          { nameEs: "Carmesí Vivo", nameEn: "Vivid Crimson", hex: "#9e1c24" },
           { nameEs: "Niebla Esmeralda", nameEn: "Emerald Mist", hex: "#1a3325" },
           { nameEs: "Hueso Pálido", nameEn: "Pale Bone", hex: "#e7e2d6" }
-        ],
-        hotspots: [
-          { 
-            x: 50, 
-            y: 35, 
-            titleEs: "Rostro Hipnótico", 
-            titleEn: "Hypnotic Features", 
-            descriptionEs: "Mirada penetrante, tez pálida y facciones aristocráticas de misterio eterno.", 
-            descriptionEn: "Penetrating gaze, pale complexion, and aristocratic features of eternal mystery." 
-          },
-          { 
-            x: 50, 
-            y: 75, 
-            titleEs: "Indumentaria Carmesí", 
-            titleEn: "Crimson Attire", 
-            descriptionEs: "Terciopelo sangriento con ornamentos dorados envejecidos.", 
-            descriptionEn: "Deep blood-red velvet with aged golden ornaments." 
-          }
-        ],
-        footerLeftEs: "Diseño de Personajes · Carmilla",
-        footerLeftEn: "Character Design · Carmilla",
-        footerRightEs: "EXP. LIBRO I · EXP. 01",
-        footerRightEn: "EXP. BOOK I · EXP. 01"
+        ]
       },
-
-      // -----------------------------------------------------------------------
-      // PÁGINA 02: DISEÑO DE LOS PERSONAJES - LAURA (Lámina izquierda)
-      // -----------------------------------------------------------------------
-      page02: {
-        pageNumber: "PÁG. 02",
-        sectionHeaderEs: "DISEÑO DE LOS PERSONAJES",
-        sectionHeaderEn: "CHARACTER DESIGN",
-        subHeaderEs: "PERSONAJE: LAURA · INOCENCIA VICTORIANA",
-        subHeaderEn: "CHARACTER: LAURA · VICTORIAN INNOCENCE",
-        titleEs: "Laura — Diseño de personaje",
-        titleEn: "Laura — Character Design",
-        imageUrl: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=2787&auto=format&fit=crop",
-        imageAltEs: "Diseño de personaje de Laura",
-        imageAltEn: "Laura character design",
-        quoteEs: "Laura encarna la pureza que será atraída hacia el abismo. Sus ropas claras de muselina reflejan su inocencia y su condición de víctima elegida.",
-        quoteEn: "Laura embodies the purity drawn toward the abyss. Her light muslin attire reflects innocence and chosen victimhood.",
-        notesTitleEs: "NOTAS DE DISEÑO: LAURA",
-        notesTitleEn: "DESIGN NOTES: LAURA",
-        notesEs: "Líneas curvas y telas vaporosas que contrastan con los ángulos afilados de Carmilla.",
-        notesEn: "Curved lines and vaporous fabrics contrasting with Carmilla's sharp angles.",
-        hotspots: [
-          { 
-            x: 50, 
-            y: 35, 
-            titleEs: "Inocencia & Fragilidad", 
-            titleEn: "Innocence & Fragility", 
-            descriptionEs: "Facciones serenas y vulnerables de joven aristócrata en Estiria.", 
-            descriptionEn: "Serene and vulnerable features of a young noblewoman in Styria." 
-          },
-          { 
-            x: 50, 
-            y: 75, 
-            titleEs: "Vestido de Muselina", 
-            titleEn: "Muslin Gown", 
-            descriptionEs: "Tejidos claros y vaporosos que acentúan su fragilidad humana frente a Carmilla.", 
-            descriptionEn: "Light, vaporous fabrics emphasizing human fragility against Carmilla." 
-          }
-        ],
-        footerLeftEs: "Diseño de Personajes · Laura",
-        footerLeftEn: "Character Design · Laura",
-        footerRightEs: "EXP. LIBRO I · EXP. 01",
-        footerRightEn: "EXP. BOOK I · EXP. 01"
-      },
-
-      // -----------------------------------------------------------------------
-      // PÁGINA 03: ILUSTRACIONES · LÁMINA I (Lámina derecha)
-      // -----------------------------------------------------------------------
-      page03: {
-        pageNumber: "PÁG. 03",
-        sectionHeaderEs: "ILUSTRACIONES",
-        sectionHeaderEn: "ILLUSTRATIONS",
-        subHeaderEs: "LÁMINA I · LA FASCINACIÓN",
-        subHeaderEn: "PLATE I · THE FASCINATION",
-        titleEs: "«La Fascinación» — Ilustraciones",
-        titleEn: "«The Fascination» — Illustrations",
-        imageUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=2800&auto=format&fit=crop",
-        imageAltEs: "Ilustración I: La Fascinación",
-        imageAltEn: "Illustration I: The Fascination",
-        quoteEs: "El primer contacto en la alcoba: claroscuros profundos donde la luz de la vela revela apenas la cercanía magnética entre ambas protagonistas.",
-        quoteEn: "First encounter in the bedchamber: deep chiaroscuro where candlelight barely reveals the magnetic intimacy between both characters.",
-        notesTitleEs: "COMPOSICIÓN & COLOR",
-        notesTitleEn: "COMPOSITION & COLOR",
-        notesEs: "Uso de contrastes lumínicos con fuentes cálidas focales y sombras envolventes en tonos fríos.",
-        notesEn: "Use of lighting contrast with warm focal sources and enveloping shadows in cool tones.",
-        hotspots: [
-          { 
-            x: 50, 
-            y: 40, 
-            titleEs: "Atmósfera Tenebrista", 
-            titleEn: "Tenebrist Atmosphere", 
-            descriptionEs: "Claroscuro dramático inspirado en la pintura al óleo del romanticismo oscuro.", 
-            descriptionEn: "Dramatic chiaroscuro inspired by dark romanticism oil painting." 
-          }
-        ],
-        footerLeftEs: "Ilustraciones · Lámina I",
-        footerLeftEn: "Illustrations · Plate I",
-        footerRightEs: "PLATE 01 · MMP",
-        footerRightEn: "PLATE 01 · MMP"
-      },
-
-      // -----------------------------------------------------------------------
-      // PÁGINA 04: ILUSTRACIONES · LÁMINA II (Lámina izquierda)
-      // -----------------------------------------------------------------------
-      page04: {
+      {
         pageNumber: "PÁG. 04",
+        sectionHeaderEs: "DISEÑO DE INDUMENTARIA",
+        sectionHeaderEn: "COSTUME DESIGN",
+        subHeaderEs: "VESTUARIO II",
+        subHeaderEn: "COSTUME II",
+        titleEs: "«Carmilla» — Vestuario II",
+        titleEn: "«Carmilla» — Costume II",
+        imageUrl: "/assets/aistudio/siluetas_carmilla_04_5226d5a5.webp",
+        imageAltEs: "Vestuario II: propuestas de vestuario victoriano para Carmilla",
+        imageAltEn: "Costume II: Victorian costume proposals for Carmilla",
+        quoteEs: "Contraste de volumen, capas y color en el vestuario victoriano.",
+        quoteEn: "Contrast of volume, layers, and color in Victorian attire.",
+        categoryTags: ["character"]
+      },
+      {
+        pageNumber: "PÁG. 05",
+        sectionHeaderEs: "DISEÑO DE PERSONAJE",
+        sectionHeaderEn: "CHARACTER DESIGN",
+        subHeaderEs: "ROSTRO · CARMILLA",
+        subHeaderEn: "FACE · CARMILLA",
+        titleEs: "✦ Rostro de Carmilla — Estudio Facial",
+        titleEn: "✦ Carmilla's Face — Facial Study",
+        imageUrl: "/assets/aistudio/rostro_carmilla_4c77f2ed.webp",
+        imageAltEs: "Estudio facial, expresiones y peinado de Carmilla",
+        imageAltEn: "Facial study, expressions, and hairstyle sheet for Carmilla",
+        quoteEs: "Facciones aristocráticas, expresión enigmática y pruebas de peinado.",
+        quoteEn: "Aristocratic features, enigmatic gaze, and hairstyle explorations.",
+        categoryTags: ["character"]
+      },
+      {
+        pageNumber: "PÁG. 06",
+        sectionHeaderEs: "DISEÑO DE PERSONAJE",
+        sectionHeaderEn: "CHARACTER DESIGN",
+        subHeaderEs: "ROSTRO · LAURA",
+        subHeaderEn: "FACE · LAURA",
+        titleEs: "✦ Rostro de Laura — Estudio Facial",
+        titleEn: "✦ Laura's Face — Facial Study",
+        imageUrl: "/assets/aistudio/rostro_laura_38f5fa3a.webp",
+        imageAltEs: "Estudio facial y peinado de Laura",
+        imageAltEn: "Facial study and hairstyle sheet for Laura",
+        quoteEs: "Rasgos suaves y luminosos que contraponen la inocencia de Laura.",
+        quoteEn: "Soft, luminous features contrasting Laura's Victorian innocence.",
+        categoryTags: ["character"]
+      },
+      {
+        pageNumber: "PÁG. 07",
         sectionHeaderEs: "ILUSTRACIONES",
         sectionHeaderEn: "ILLUSTRATIONS",
-        subHeaderEs: "LÁMINA II · LA CAPILLA EN RUINAS",
-        subHeaderEn: "PLATE II · THE RUINED CHAPEL",
-        titleEs: "«La Capilla en Ruinas» — Ilustraciones",
-        titleEn: "«The Ruined Chapel» — Illustrations",
-        imageUrl: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?q=80&w=2800&auto=format&fit=crop",
-        imageAltEs: "Ilustración II: La Capilla en Ruinas",
-        imageAltEn: "Illustration II: The Ruined Chapel",
-        quoteEs: "Ruinas ancestrales de la familia Karnstein donde converge el destino trágico de ambas. La arquitectura gótica decadente sirve de marco para la resolución mística.",
-        quoteEn: "Ancestral Karnstein ruins where both characters' destinies converge. Decadent gothic architecture in the Styrian forests frames the mystical resolution.",
-        notesTitleEs: "ENTORNO ARQUITECTÓNICO",
-        notesTitleEn: "ARCHITECTURAL ENVIRONMENT",
-        notesEs: "Mampostería erosionada, arcos ojivales quebrados y vegetación invasiva que acentúan el paso inexorable del tiempo.",
-        notesEn: "Eroded masonry, fractured lancet arches and encroaching vegetation emphasizing the inexorable passage of time.",
-        hotspots: [
-          { 
-            x: 45, 
-            y: 55, 
-            titleEs: "Entorno Gótico", 
-            titleEn: "Gothic Environment", 
-            descriptionEs: "Ruinas ancestrales de la familia Karnstein donde converge el destino de ambas.", 
-            descriptionEn: "Ancestral Karnstein ruins where the destiny of both characters converges." 
-          }
-        ],
-        footerLeftEs: "Ilustraciones · Lámina II",
-        footerLeftEn: "Illustrations · Plate II",
-        footerRightEs: "PLATE 02 · MMP",
-        footerRightEn: "PLATE 02 · MMP"
+        subHeaderEs: "ILUSTRACIÓN I",
+        subHeaderEn: "ILLUSTRATION I",
+        titleEs: "«Carmilla y Laura» — Ilustración I",
+        titleEn: "«Carmilla & Laura» — Illustration I",
+        imageUrl: "/assets/aistudio/Ilustracion_carmilla_laura_01_4358a62d.webp",
+        imageAltEs: "Ilustración I: estudio compositivo monocromo de Carmilla y Laura",
+        imageAltEn: "Illustration I: monochrome compositional study of Carmilla and Laura",
+        quoteEs: "Planteamiento de tensión, miradas y equilibrio entre ambas protagonistas.",
+        quoteEn: "Framing tension, gazes, and balance between both protagonists.",
+        categoryTags: ["keyframe"]
       },
-
-      // -----------------------------------------------------------------------
-      // PÁGINA 05: LÁMINA FINAL HD (Lámina derecha)
-      // -----------------------------------------------------------------------
+      {
+        pageNumber: "PÁG. 08",
+        sectionHeaderEs: "ILUSTRACIONES",
+        sectionHeaderEn: "ILLUSTRATIONS",
+        subHeaderEs: "ILUSTRACIÓN II",
+        subHeaderEn: "ILLUSTRATION II",
+        titleEs: "«Carmilla y Laura» — Ilustración II",
+        titleEn: "«Carmilla & Laura» — Illustration II",
+        imageUrl: "/assets/aistudio/ilustracion_carmilla_laura_02_07a12ac6.webp",
+        imageAltEs: "Ilustración II: pintura final a color de Carmilla y Laura",
+        imageAltEn: "Illustration II: full-color painted artwork of Carmilla and Laura",
+        quoteEs: "Acabado pictórico a color con atmósfera crepuscular y claroscuro gótico.",
+        quoteEn: "Full-color painterly finish with twilight atmosphere and gothic chiaroscuro.",
+        categoryTags: ["keyframe"]
+      },
+      {
+        pageNumber: "PÁG. 09",
+        sectionHeaderEs: "ILUSTRACIÓN",
+        sectionHeaderEn: "ILLUSTRATION",
+        subHeaderEs: "LÁMINA ORNAMENTAL",
+        subHeaderEn: "ORNAMENTAL PLATE",
+        titleEs: "«Carmilla» — Ilustración",
+        titleEn: "«Carmilla» — Illustration",
+        imageUrl: "/assets/aistudio/ilustracion_carmilla_01_ab181747.webp",
+        imageAltEs: "Ilustración en tinta negra y carmesí de Carmilla entre flores",
+        imageAltEn: "Red and black gothic illustration of Carmilla framed by flowers",
+        quoteEs: "Ilustración ornamental en tinta negra y carmesí con motivo floral.",
+        quoteEn: "Ornamental illustration in black ink and crimson with floral motif.",
+        categoryTags: ["keyframe"]
+      }
+    ],
+    sketchbookPages: {
+      page00: {
+        pageNumber: "PÁG. 01",
+        sectionHeaderEs: "BÚSQUEDA DE SILUETAS",
+        sectionHeaderEn: "SILHOUETTE EXPLORATION",
+        subHeaderEs: "EXPLORACIÓN FORMAL I",
+        subHeaderEn: "FORMAL EXPLORATION I",
+        titleEs: "✦ Carmilla — Exploración de Siluetas",
+        titleEn: "✦ Carmilla — Silhouette Exploration",
+        imageUrl: "/assets/aistudio/siluetas_carmilla_02_52904a34.webp",
+        imageAltEs: "Lámina de búsqueda de siluetas de Carmilla",
+        imageAltEn: "Carmilla silhouette exploration sheet"
+      },
+      page01: {
+        pageNumber: "PÁG. 02",
+        sectionHeaderEs: "BÚSQUEDA DE SILUETAS",
+        sectionHeaderEn: "SILHOUETTE EXPLORATION",
+        subHeaderEs: "EXPLORACIÓN FORMAL II",
+        subHeaderEn: "FORMAL EXPLORATION II",
+        titleEs: "✦ Carmilla — Exploración de Siluetas II",
+        titleEn: "✦ Carmilla — Silhouette Exploration II",
+        imageUrl: "/assets/aistudio/siluetas_carmilla_03_a418a215.webp",
+        imageAltEs: "Exploración de siluetas II para Carmilla",
+        imageAltEn: "Silhouette exploration II for Carmilla"
+      },
+      page02: {
+        pageNumber: "PÁG. 03",
+        sectionHeaderEs: "DISEÑO DE INDUMENTARIA",
+        sectionHeaderEn: "COSTUME DESIGN",
+        subHeaderEs: "VESTUARIO I",
+        subHeaderEn: "COSTUME I",
+        titleEs: "«Carmilla» — Vestuario I",
+        titleEn: "«Carmilla» — Costume I",
+        imageUrl: "/assets/aistudio/dise_o_vestido_579c0c19.webp",
+        imageAltEs: "Vestuario I de Carmilla",
+        imageAltEn: "Carmilla Costume I",
+        palette: [
+          { nameEs: "Sangre Seca", nameEn: "Dried Blood", hex: "#5b1414" },
+          { nameEs: "Carmesí Vivo", nameEn: "Vivid Crimson", hex: "#9e1c24" },
+          { nameEs: "Niebla Esmeralda", nameEn: "Emerald Mist", hex: "#1a3325" },
+          { nameEs: "Hueso Pálido", nameEn: "Pale Bone", hex: "#e7e2d6" }
+        ]
+      },
+      page03: {
+        pageNumber: "PÁG. 04",
+        sectionHeaderEs: "DISEÑO DE INDUMENTARIA",
+        sectionHeaderEn: "COSTUME DESIGN",
+        subHeaderEs: "VESTUARIO II",
+        subHeaderEn: "COSTUME II",
+        titleEs: "«Carmilla» — Vestuario II",
+        titleEn: "«Carmilla» — Costume II",
+        imageUrl: "/assets/aistudio/siluetas_carmilla_04_5226d5a5.webp",
+        imageAltEs: "Vestuario II de Carmilla",
+        imageAltEn: "Carmilla Costume II"
+      },
+      page04: {
+        pageNumber: "PÁG. 08",
+        sectionHeaderEs: "ILUSTRACIONES",
+        sectionHeaderEn: "ILLUSTRATIONS",
+        subHeaderEs: "ILUSTRACIÓN II",
+        subHeaderEn: "ILLUSTRATION II",
+        titleEs: "«Carmilla y Laura» — Ilustración II",
+        titleEn: "«Carmilla & Laura» — Illustration II",
+        imageUrl: "/assets/aistudio/ilustracion_carmilla_laura_02_07a12ac6.webp",
+        imageAltEs: "Ilustración II de Carmilla y Laura",
+        imageAltEn: "Carmilla and Laura Illustration II"
+      },
       page05: {
-        pageNumber: "PÁG. 05",
-        sectionHeaderEs: "LÁMINA FINAL HD",
-        sectionHeaderEn: "FINAL HD PLATE",
-        subHeaderEs: "OBRA TERMINADA EN ALTA RESOLUCIÓN",
-        subHeaderEn: "FINISHED HIGH RESOLUTION WORK",
-        titleEs: "«Carmilla» — Ilustración Principal",
-        titleEn: "«Carmilla» — Master Illustration",
-        imageUrl: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2727&auto=format&fit=crop",
-        imageAltEs: "Ilustración terminada en alta resolución",
-        imageAltEn: "Finished high-resolution illustration",
-        notesTitleEs: "FICHA TÉCNICA DE LA OBRA",
-        notesTitleEn: "ARTWORK TECHNICAL SHEET",
-        notesEs: "Composición definitiva con iluminación gótica, veladuras al óleo digital y tratamiento cromático atmosférico.",
-        notesEn: "Master composition featuring gothic lighting, digital oil glazing and atmospheric chromatic treatment.",
-        footerLeftEs: "Obra Maestra Final",
-        footerLeftEn: "Final Masterwork",
-        footerRightEs: "PLATE 05 · MMP",
-        footerRightEn: "PLATE 05 · MMP"
+        pageNumber: "PÁG. 09",
+        sectionHeaderEs: "ILUSTRACIÓN",
+        sectionHeaderEn: "ILLUSTRATION",
+        subHeaderEs: "LÁMINA ORNAMENTAL",
+        subHeaderEn: "ORNAMENTAL PLATE",
+        titleEs: "«Carmilla» — Ilustración",
+        titleEn: "«Carmilla» — Illustration",
+        imageUrl: "/assets/aistudio/ilustracion_carmilla_01_ab181747.webp",
+        imageAltEs: "Ilustración ornamental de Carmilla",
+        imageAltEn: "Ornamental illustration of Carmilla"
       },
-
-      // -----------------------------------------------------------------------
-      // PÁGINA 06: REVISIÓN DE TALLER (Lámina izquierda)
-      // -----------------------------------------------------------------------
       page06: {
-        pageNumber: "PÁG. 06",
+        pageNumber: "PÁG. 10",
         sectionHeaderEs: "REVISIÓN DE TALLER",
         sectionHeaderEn: "WORKSHOP REVIEW",
         subHeaderEs: "BITÁCORA DE PRODUCCIÓN & REFERENCIAS",
         subHeaderEn: "PRODUCTION LOG & REFERENCES",
         titleEs: "Bitácora de Taller & Proceso",
         titleEn: "Workshop Log & Process",
-        imageUrl: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2727&auto=format&fit=crop",
+        imageUrl: "/assets/aistudio/ilustracion_carmilla_laura_02_07a12ac6.webp",
         quoteEs: "Un proyecto conceptual requiere un diálogo continuo entre la investigación literaria y la plástica visual.",
         quoteEn: "A concept project demands continuous dialogue between literary research and visual arts.",
         notesTitleEs: "APUNTES DE TALLER",
@@ -444,23 +440,19 @@ export const galleryItems: Project[] = [
         footerRightEs: "REGISTRO TÉCNICO",
         footerRightEn: "TECHNICAL LOG"
       },
-
-      // -----------------------------------------------------------------------
-      // PÁGINA 07: CERTIFICADO DE AUTENTICIDAD (Lámina derecha)
-      // -----------------------------------------------------------------------
       page07: {
-        pageNumber: "PÁG. 07",
-        sectionHeaderEs: "CERTIFICADO DE AUTENTICIDAD",
-        sectionHeaderEn: "CERTIFICATE OF AUTHENTICITY",
-        subHeaderEs: "REGISTRO EDITORIAL & ARCHIVO",
-        subHeaderEn: "EDITORIAL ARCHIVE RECORD",
-        titleEs: "Certificado de Obra y Registro",
-        titleEn: "Certificate of Work & Record",
-        imageUrl: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2727&auto=format&fit=crop",
+        pageNumber: "PÁG. 10",
+        sectionHeaderEs: "FICHA DE PROYECTO",
+        sectionHeaderEn: "PROJECT SHEET",
+        subHeaderEs: "DESCRIPCIÓN & DETALLES TÉCNICOS",
+        subHeaderEn: "DESCRIPTION & TECHNICAL DETAILS",
+        titleEs: "Ficha de Proyecto",
+        titleEn: "Project Sheet",
+        imageUrl: "/assets/aistudio/ilustracion_carmilla_laura_02_07a12ac6.webp",
         notesTitleEs: "DECLARACIÓN DE AUTORÍA",
         notesTitleEn: "DECLARATION OF AUTHORSHIP",
-        notesEs: "Certifico que todos los bocetos, estudios de siluetas, diseños de vestuario e ilustraciones terminadas recogidas en este cuaderno forman parte del desarrollo visual original de la artista Marina Martín Prieto.",
-        notesEn: "I certify that all sketches, silhouette studies, costume designs and finished illustrations in this sketchbook form part of the original visual development by artist Marina Martín Prieto.",
+        notesEs: "Todos los bocetos, estudios de siluetas, diseños de vestuario e ilustraciones terminadas recogidas en este cuaderno forman parte del desarrollo visual original de Marina Martín Prieto.",
+        notesEn: "All sketches, silhouette studies, costume designs, and finished illustrations in this sketchbook form part of the original visual development by Marina Martín Prieto.",
         footerLeftEs: "Marina Martín Prieto",
         footerLeftEn: "Marina Martín Prieto",
         footerRightEs: "EXPEDIENTE AUTÉNTICO",
@@ -470,245 +462,234 @@ export const galleryItems: Project[] = [
   },
   {
     id: 2,
-    titleEs: "El Tribunal Carmesí",
-    titleEn: "The Crimson Court",
-    categoryEs: "Diseño de Personajes",
-    categoryEn: "Character",
-    projectTypeEs: "Diseño de Personajes",
-    projectTypeEn: "Character Design",
-    roleEs: "Ilustradora Principal",
-    roleEn: "Lead Illustrator",
-    tools: "Photoshop, ZBrush",
-    year: "2023",
-    imageUrl: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=2940&auto=format&fit=crop",
-    descriptionEs: "Aristocracia de la noche, celebrando su eterna mascarada en el invernadero en ruinas.",
-    descriptionEn: "Aristocracy of the night, holding their eternal masquerade in the ruined conservatory.",
-    tags: ["Character Design", "Costume", "Vampire", "Baroque"],
-    sketchbookVol: "LIBRO II · EXP. 04",
-    coverColor: "#1a1622",
-    spineColor: "#100d16",
-    accentColor: "#e11d48",
+    titleEs: "Solsticio de invierno",
+    titleEn: "Winter Solstice",
+    categoryEs: "Personajes & Entornos",
+    categoryEn: "Characters & Environments",
+    projectTypeEs: "Desarrollo Visual · Personajes y Entornos",
+    projectTypeEn: "Visual Development · Characters & Environments",
+    filterCategories: ["character", "environment"],
+    roleEs: "Concept Artist (Personajes & Entornos)",
+    roleEn: "Concept Artist (Characters & Environments)",
+    tools: "Photoshop, Procreate",
+    year: "2024",
+    imageUrl: "/assets/aistudio/pino_01_8483b60a.webp",
+    coverPosition: "50% 50%",
+    descriptionEs: "Desarrollo visual para Solsticio de invierno, abarcando el diseño integral de Freya —desde la exploración de siluetas y rasgos faciales hasta su ilustración de personaje— junto al diseño de entornos nevados costeros desde thumbnails hasta el paisaje final.",
+    descriptionEn: "Visual development for Winter Solstice, covering Freya's full character design—from silhouette exploration and facial studies to character illustration—alongside snowy coastal environment design from thumbnails to the final landscape.",
+    tags: ["Personajes", "Entornos", "Solsticio de invierno", "Freya", "Concept Art"],
+    sketchbookVol: "LIBRO II · EXP. 02",
+    coverColor: "#162229",
+    spineColor: "#0d151a",
+    accentColor: "#8fb3b8",
     palette: [
-      { nameEs: "Oro Envejecido", nameEn: "Aged Gold", hex: "#c59b27" },
-      { nameEs: "Terciopelo Carmín", nameEn: "Crimson Velvet", hex: "#991b1b" },
-      { nameEs: "Obsidiana", nameEn: "Obsidian", hex: "#121215" },
-      { nameEs: "Encaje Veneciano", nameEn: "Venetian Lace", hex: "#f5f0eb" }
+      { nameEs: "Nieve Costera", nameEn: "Coastal Snow", hex: "#e5ecf0" },
+      { nameEs: "Mar Invernal", nameEn: "Winter Sea", hex: "#8aaeb0" },
+      { nameEs: "Pino Nevado", nameEn: "Snowy Pine", hex: "#546b4c" },
+      { nameEs: "Corteza Fría", nameEn: "Cold Bark", hex: "#3d2f2b" }
     ],
-    techniqueEs: "Estudios anatómicos en papel gris teñido, esculpido digital en ZBrush para joyería y ropajes góticos, y veladuras de color al óleo digital.",
-    techniqueEn: "Anatomical studies on tinted grey paper, ZBrush digital sculpt for gothic jewelry and drapery, finished with digital oil glazing.",
-    notesEs: "La elegancia aristocrática debe esconder una violencia latente. Cada pliegue de la seda parece haber sido bañado en vino o algo más espeso.",
-    notesEn: "Aristocratic elegance must conceal latent violence. Every fold of silk seems dipped in wine or something denser.",
+    techniqueEs: "Exploración de siluetas y retratos en línea y color digital para Freya, combinada con thumbnails de valores en escala de grises y pintura atmosférica invernal en Photoshop y Procreate.",
+    techniqueEn: "Line and digital color silhouette and portrait exploration for Freya, paired with grayscale value thumbnails and winter atmospheric painting in Photoshop and Procreate.",
+    notesEs: "Contraste atmosférico entre la calidez expresiva de Freya y la quietud fría de los pinos nevados frente al mar de invierno.",
+    notesEn: "Atmospheric contrast between Freya's expressive warmth and the cold stillness of snow-laden pines overlooking the winter sea.",
     processImages: [
-      { 
-        url: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=2946&auto=format&fit=crop", 
-        labelEs: "Estudio de Silueta", 
-        labelEn: "Silhouette Study",
-        hotspots: [
-          { x: 50, y: 30, titleEs: "Anatomía Alargada", titleEn: "Elongated Anatomy", descriptionEs: "Estudio previo de proporciones alargadas para dar aspecto vampírico.", descriptionEn: "Preliminary study of elongated proportions for a vampiric look." }
-        ]
+      {
+        url: "/assets/aistudio/siluetas_freya_0a39600d.webp",
+        labelEs: "Siluetas I",
+        labelEn: "Silhouettes I",
       },
-      { 
-        url: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=2940&auto=format&fit=crop", 
-        labelEs: "Lámina Definitiva", 
-        labelEn: "Final Plate",
-        hotspots: [
-          { x: 40, y: 80, titleEs: "Detalle Textil", titleEn: "Textile Detail", descriptionEs: "Renderizado de terciopelo y encaje para reflejar su estatus social.", descriptionEn: "Rendering of velvet and lace to reflect their social status." }
-        ]
+      {
+        url: "/assets/aistudio/ilustracion_freya_cf8ca32a.webp",
+        labelEs: "Freya — Ilustración",
+        labelEn: "Freya — Illustration",
+      },
+      {
+        url: "/assets/aistudio/thumbnails_ilustracion_pino_3d1efc35.webp",
+        labelEs: "Diseño de entornos — Thumbnails I",
+        labelEn: "Environment Design — Thumbnails I",
+      },
+      {
+        url: "/assets/aistudio/pino_01_8483b60a.webp",
+        labelEs: "Diseño de entornos — Final",
+        labelEn: "Environment Design — Final",
       }
     ],
     // =========================================================================
-    // CONFIGURACIÓN PÁGINA A PÁGINA: EL TRIBUNAL CARMESÍ
-    // Edita aquí directamente textos, imágenes, citas, notas y hotspots
+    // SECUENCIA DE LÁMINAS: SOLSTICIO DE INVIERNO (PÁGS. 1–6 PERSONAJES · PÁGS. 7–9 ENTORNOS)
     // =========================================================================
-    sketchbookPages: {
-      page00: {
-        pageNumber: "PÁG. 00",
-        sectionHeaderEs: "BÚSQUEDA DE SILUETAS",
-        sectionHeaderEn: "SILHOUETTE EXPLORATION",
-        subHeaderEs: "ANATOMÍA VAMPÍRICA & PROPORCIONES",
-        subHeaderEn: "VAMPIRIC ANATOMY & PROPORTIONS",
-        titleEs: "«El Tribunal Carmesí» — Búsqueda de Siluetas",
-        titleEn: "«The Crimson Court» — Silhouette Exploration",
-        imageUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=2946&auto=format&fit=crop",
-        imageAltEs: "Estudios anatómicos y proporciones de la corte vampírica",
-        imageAltEn: "Anatomical studies and vampiric court proportions",
-        quoteEs: "Estudio previo de proporciones alargadas para dar aspecto vampírico aristocrático.",
-        quoteEn: "Preliminary study of elongated proportions for an aristocratic vampiric look.",
-        notesTitleEs: "NOTAS DE PROCESO",
-        notesTitleEn: "PROCESS NOTES",
-        notesEs: "Líneas aristocráticas y pliegues rígidos que transmiten soberbia y peligro latente.",
-        notesEn: "Aristocratic lines and rigid drapery conveying pride and latent danger.",
-        hotspots: [
-          { x: 50, y: 30, titleEs: "Anatomía Alargada", titleEn: "Elongated Anatomy", descriptionEs: "Estudio previo de proporciones alargadas para dar aspecto vampírico.", descriptionEn: "Preliminary study of elongated proportions for a vampiric look." }
-        ],
-        footerLeftEs: "Búsqueda de Siluetas · El Tribunal Carmesí",
-        footerLeftEn: "Silhouette Exploration · The Crimson Court",
-        footerRightEs: "LIBRO II · EXP. 04",
-        footerRightEn: "BOOK II · EXP. 04"
-      },
-      page01: {
+    artworkPages: [
+      {
         pageNumber: "PÁG. 01",
-        sectionHeaderEs: "DISEÑO DE LOS PERSONAJES",
+        sectionHeaderEs: "DISEÑO DE PERSONAJES",
         sectionHeaderEn: "CHARACTER DESIGN",
-        subHeaderEs: "PERSONAJE PRINCIPAL · ARISTOCRACIA DE LA NOCHE",
-        subHeaderEn: "MAIN CHARACTER · ARISTOCRACY OF THE NIGHT",
-        titleEs: "El Tribunal Carmesí — Diseño de personaje",
-        titleEn: "The Crimson Court — Character Design",
-        imageUrl: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=2940&auto=format&fit=crop",
-        imageAltEs: "Diseño de vestuario aristocrático del Tribunal Carmesí",
-        imageAltEn: "Aristocratic costume design for the Crimson Court",
-        notesTitleEs: "NOTAS DE DISEÑO: VESTUARIO",
-        notesTitleEn: "DESIGN NOTES: COSTUME",
-        notesEs: "La elegancia aristocrática debe esconder una violencia latente. Cada pliegue de la seda parece haber sido bañado en vino o algo más espeso.",
-        notesEn: "Aristocratic elegance must conceal latent violence. Every fold of silk seems dipped in wine or something denser.",
-        palette: [
-          { nameEs: "Oro Envejecido", nameEn: "Aged Gold", hex: "#c59b27" },
-          { nameEs: "Terciopelo Carmín", nameEn: "Crimson Velvet", hex: "#991b1b" },
-          { nameEs: "Obsidiana", nameEn: "Obsidian", hex: "#121215" },
-          { nameEs: "Encaje Veneciano", nameEn: "Venetian Lace", hex: "#f5f0eb" }
-        ],
-        hotspots: [
-          { x: 40, y: 75, titleEs: "Detalle Textil", titleEn: "Textile Detail", descriptionEs: "Renderizado de terciopelo y encaje para reflejar su estatus social.", descriptionEn: "Rendering of velvet and lace to reflect their social status." }
-        ],
-        footerLeftEs: "Diseño de Personajes · El Tribunal Carmesí",
-        footerLeftEn: "Character Design · The Crimson Court",
-        footerRightEs: "EXP. LIBRO II",
-        footerRightEn: "EXP. BOOK II"
+        subHeaderEs: "EXPLORACIÓN DE SILUETAS",
+        subHeaderEn: "SILHOUETTE EXPLORATION",
+        titleEs: "Siluetas I",
+        titleEn: "Silhouettes I",
+        imageUrl: "/assets/aistudio/siluetas_freya_0a39600d.webp",
+        imageAltEs: "Exploración inicial de siluetas y prendas de abrigo para Freya",
+        imageAltEn: "Initial silhouette and winter outerwear exploration for Freya",
+        quoteEs: "Búsqueda inicial de siluetas, abrigos invernales y lenguaje corporal de Freya.",
+        quoteEn: "Initial exploration of silhouettes, winter coats, and Freya's body language.",
+        categoryTags: ["character"],
+        footerLeftEs: "Siluetas I",
+        footerLeftEn: "Silhouettes I",
+        footerRightEs: "LÁMINA 01"
       },
-      page02: {
+      {
         pageNumber: "PÁG. 02",
-        sectionHeaderEs: "DISEÑO DE LOS PERSONAJES",
+        sectionHeaderEs: "DISEÑO DE PERSONAJES",
         sectionHeaderEn: "CHARACTER DESIGN",
-        subHeaderEs: "MASCARADA & ORFEBRERÍA BARROCA",
-        subHeaderEn: "MASQUERADE & BAROQUE JEWELRY",
-        titleEs: "«El Tribunal Carmesí» — Joyería y Ropajes",
-        titleEn: "«The Crimson Court» — Jewelry & Drapery",
-        imageUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=2800&auto=format&fit=crop",
-        imageAltEs: "Orfebrería y máscaras cortesanas barrocas",
-        imageAltEn: "Courtly baroque jewelry and masks",
-        quoteEs: "Esculpido digital en ZBrush para joyería y ropajes góticos con veladuras al óleo.",
-        quoteEn: "ZBrush digital sculpt for gothic jewelry and drapery finished with oil glazes.",
-        hotspots: [
-          { x: 45, y: 35, titleEs: "Orfebrería en Oro", titleEn: "Gold Crafting", descriptionEs: "Filigrana barroca envejecida con engarces de granate.", descriptionEn: "Aged baroque filigree with garnet settings." }
-        ],
-        notesTitleEs: "APUNTES DE ORFEBRERÍA",
-        notesTitleEn: "JEWELRY NOTES",
-        notesEs: "Máscaras venecianas de porcelana craquelada decoradas con motivos de enredaderas marchitas.",
-        notesEn: "Cracked porcelain Venetian masks adorned with withered ivy motifs.",
-        footerLeftEs: "Diseño de Personajes · Accesorios",
-        footerLeftEn: "Character Design · Accessories",
-        footerRightEs: "PLATE 01",
-        footerRightEn: "PLATE 01"
+        subHeaderEs: "EXPLORACIÓN DE SILUETAS",
+        subHeaderEn: "SILHOUETTE EXPLORATION",
+        titleEs: "Siluetas II",
+        titleEn: "Silhouettes II",
+        imageUrl: "",
+        imageAltEs: "Segunda lámina de siluetas de Freya en preparación",
+        imageAltEn: "Second Freya silhouette sheet in progress",
+        quoteEs: "Lámina reservada para la segunda serie de siluetas.",
+        quoteEn: "Plate reserved for the second silhouette study.",
+        categoryTags: ["character"],
+        footerLeftEs: "Siluetas II",
+        footerLeftEn: "Silhouettes II",
+        footerRightEs: "LÁMINA 02"
       },
-      page03: {
+      {
         pageNumber: "PÁG. 03",
-        sectionHeaderEs: "ILUSTRACIONES",
-        sectionHeaderEn: "ILLUSTRATIONS",
-        subHeaderEs: "LÁMINA I · EL SALÓN DE LOS ESPEJOS",
-        subHeaderEn: "PLATE I · THE HALL OF MIRRORS",
-        titleEs: "«El Tribunal Carmesí» — Lámina I",
-        titleEn: "«The Crimson Court» — Plate I",
-        imageUrl: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2727&auto=format&fit=crop",
-        imageAltEs: "El salón de los espejos en la velada nocturna",
-        imageAltEn: "The hall of mirrors during the nocturnal soiree",
-        quoteEs: "Aristocracia de la noche celebrando su eterna mascarada en el invernadero en ruinas.",
-        quoteEn: "Aristocracy of the night holding their eternal masquerade in the ruined conservatory.",
-        notesTitleEs: "COMPOSICIÓN DE ESCENA",
-        notesTitleEn: "SCENE COMPOSITION",
-        notesEs: "Luz de candelabros de cera negra reflejada tenuemente en mármoles pulidos.",
-        notesEn: "Black wax candlelight dimly reflected across polished marble floors.",
-        hotspots: [
-          { x: 55, y: 45, titleEs: "Reflejo Ausente", titleEn: "Absent Reflection", descriptionEs: "Los espejos barrocos no devuelven la figura de los nobles presentes.", descriptionEn: "The baroque mirrors do not cast reflections of the noble guests." }
-        ],
-        footerLeftEs: "Ilustraciones · Lámina I",
-        footerLeftEn: "Illustrations · Plate I",
-        footerRightEs: "PLATE 01 · MMP",
-        footerRightEn: "PLATE 01 · MMP"
+        sectionHeaderEs: "DISEÑO DE PERSONAJES",
+        sectionHeaderEn: "CHARACTER DESIGN",
+        subHeaderEs: "ESTUDIO FACIAL · LÍNEA",
+        subHeaderEn: "FACIAL STUDY · LINEWORK",
+        titleEs: "Rostro Freya I",
+        titleEn: "Freya's Face I",
+        imageUrl: "/assets/aistudio/rostro_freya_01_658656f0.webp",
+        imageAltEs: "Exploraciones lineales de rostro y peinado para Freya",
+        imageAltEn: "Linework face and hairstyle explorations for Freya",
+        quoteEs: "Estudio de facciones, mirada y variantes de peinado en línea.",
+        quoteEn: "Study of facial features, gaze, and hairstyle variations in linework.",
+        categoryTags: ["character"],
+        footerLeftEs: "Rostro Freya I",
+        footerLeftEn: "Freya's Face I",
+        footerRightEs: "LÁMINA 03"
       },
-      page04: {
+      {
         pageNumber: "PÁG. 04",
-        sectionHeaderEs: "ILUSTRACIONES",
-        sectionHeaderEn: "ILLUSTRATIONS",
-        subHeaderEs: "LÁMINA II · LA DANZA DE OBSIDIANA",
-        subHeaderEn: "PLATE II · THE OBSIDIAN DANCE",
-        titleEs: "«El Tribunal Carmesí» — Lámina II",
-        titleEn: "«The Crimson Court» — Plate II",
-        imageUrl: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?q=80&w=2800&auto=format&fit=crop",
-        imageAltEs: "La danza nocturna en el estanque del palacio",
-        imageAltEn: "Night dance at the palace reflecting pool",
-        quoteEs: "El clímax de la velada donde la etiqueta cortesana se quiebra en un frenesí de terciopelo y sangre.",
-        quoteEn: "The climax of the evening where court etiquette breaks in a frenzy of velvet and blood.",
-        notesTitleEs: "NOTAS DE COLOR",
-        notesTitleEn: "COLOR NOTES",
-        notesEs: "El carmín puro se reserva únicamente para los puntos de mayor impacto visual.",
-        notesEn: "Pure crimson is strictly reserved for the focal points of highest visual impact.",
-        hotspots: [
-          { x: 48, y: 52, titleEs: "Cáliz de Granate", titleEn: "Garnet Chalice", descriptionEs: "El brindis ceremonial que consagra la pertenencia perpetua a la corte.", descriptionEn: "The ceremonial toast sealing perpetual allegiance to the court." }
-        ],
-        footerLeftEs: "Ilustraciones · Lámina II",
-        footerLeftEn: "Illustrations · Plate II",
-        footerRightEs: "PLATE 02 · MMP",
-        footerRightEn: "PLATE 02 · MMP"
+        sectionHeaderEs: "DISEÑO DE PERSONAJES",
+        sectionHeaderEn: "CHARACTER DESIGN",
+        subHeaderEs: "ESTUDIO FACIAL · COLOR",
+        subHeaderEn: "FACIAL STUDY · COLOR",
+        titleEs: "Rostro Freya II",
+        titleEn: "Freya's Face II",
+        imageUrl: "/assets/aistudio/rostro_freya_02_e17bda86.webp",
+        imageAltEs: "Pruebas de color de cabello y tonalidad de piel para el rostro de Freya",
+        imageAltEn: "Hair color and skin tone tests for Freya's portrait",
+        quoteEs: "Pruebas cromáticas de cabello, rubor invernal y expresión definitiva.",
+        quoteEn: "Color tests for hair tones, winter blush, and final expression.",
+        categoryTags: ["character"],
+        footerLeftEs: "Rostro Freya II",
+        footerLeftEn: "Freya's Face II",
+        footerRightEs: "LÁMINA 04"
       },
-      page05: {
+      {
         pageNumber: "PÁG. 05",
-        sectionHeaderEs: "LÁMINA FINAL HD",
-        sectionHeaderEn: "FINAL HD PLATE",
-        subHeaderEs: "RETRATO CORTE GÓTICA · FORMATO MAESTRO",
-        subHeaderEn: "GOTHIC COURT PORTRAIT · MASTER FORMAT",
-        titleEs: "«El Tribunal Carmesí» — Ilustración Principal",
-        titleEn: "«The Crimson Court» — Master Artwork",
-        imageUrl: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=2940&auto=format&fit=crop",
-        imageAltEs: "Lámina maestra terminada de El Tribunal Carmesí",
-        imageAltEn: "Finished master plate of The Crimson Court",
-        notesTitleEs: "FICHA TÉCNICA DE LA OBRA",
-        notesTitleEn: "ARTWORK TECHNICAL SHEET",
-        notesEs: "Aristocracia de la noche, celebrando su eterna mascarada en el invernadero en ruinas. Creado en 2023 con Photoshop, ZBrush.",
-        notesEn: "Aristocracy of the night, holding their eternal masquerade in the ruined conservatory. Created in 2023 with Photoshop, ZBrush.",
-        footerLeftEs: "Obra Maestra Final",
-        footerLeftEn: "Final Masterwork",
-        footerRightEs: "PLATE 05 · MMP",
-        footerRightEn: "PLATE 05 · MMP"
+        sectionHeaderEs: "DISEÑO DE PERSONAJES",
+        sectionHeaderEn: "CHARACTER DESIGN",
+        subHeaderEs: "ILUSTRACIÓN DE PERSONAJE",
+        subHeaderEn: "CHARACTER ILLUSTRATION",
+        titleEs: "Freya — Ilustración",
+        titleEn: "Freya — Illustration",
+        imageUrl: "/assets/aistudio/ilustracion_freya_cf8ca32a.webp",
+        imageAltEs: "Ilustración final de Freya mirando atrás bajo la nieve sobre la costa",
+        imageAltEn: "Final illustration of Freya looking back under winter snow overlooking the coast",
+        quoteEs: "Freya en el sendero costero bajo la primera nevada del solsticio.",
+        quoteEn: "Freya along the coastal path beneath the first snow of the solstice.",
+        palette: [
+          { nameEs: "Nieve Costera", nameEn: "Coastal Snow", hex: "#e5ecf0" },
+          { nameEs: "Chaqueta Pino", nameEn: "Pine Jacket", hex: "#546b4c" },
+          { nameEs: "Bruma Marina", nameEn: "Sea Mist", hex: "#8aaeb0" },
+          { nameEs: "Tierra Húmeda", nameEn: "Wet Earth", hex: "#4a3d36" }
+        ],
+        categoryTags: ["character"],
+        footerLeftEs: "Freya — Ilustración",
+        footerLeftEn: "Freya — Illustration",
+        footerRightEs: "LÁMINA 05"
       },
-      page06: {
+      {
         pageNumber: "PÁG. 06",
-        sectionHeaderEs: "REVISIÓN DE TALLER",
-        sectionHeaderEn: "WORKSHOP REVIEW",
-        subHeaderEs: "BITÁCORA DE PRODUCCIÓN & REFERENCIAS",
-        subHeaderEn: "PRODUCTION LOG & REFERENCES",
-        titleEs: "Bitácora de Taller & Proceso",
-        titleEn: "Workshop Log & Process",
-        imageUrl: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=2940&auto=format&fit=crop",
-        quoteEs: "Estudios anatómicos en papel gris teñido, esculpido digital en ZBrush para joyería y ropajes góticos, y veladuras de color al óleo digital.",
-        quoteEn: "Anatomical studies on tinted grey paper, ZBrush digital sculpt for gothic jewelry and drapery, finished with digital oil glazing.",
-        notesTitleEs: "APUNTES DE TALLER",
-        notesTitleEn: "WORKSHOP NOTES",
-        notesEs: "Desarrollo artístico completado con Photoshop, ZBrush. Rol: Ilustradora Principal.",
-        notesEn: "Artistic development completed with Photoshop, ZBrush. Role: Lead Illustrator.",
-        footerLeftEs: "Revisión de Taller",
-        footerLeftEn: "Workshop Review",
-        footerRightEs: "REGISTRO TÉCNICO",
-        footerRightEn: "TECHNICAL LOG"
+        sectionHeaderEs: "",
+        sectionHeaderEn: "",
+        subHeaderEs: "",
+        subHeaderEn: "",
+        titleEs: "",
+        titleEn: "",
+        imageUrl: "",
+        isBlank: true,
+        categoryTags: ["character"],
+        footerLeftEs: "",
+        footerLeftEn: "",
+        footerRightEs: ""
       },
-      page07: {
+      {
         pageNumber: "PÁG. 07",
-        sectionHeaderEs: "CERTIFICADO DE AUTENTICIDAD",
-        sectionHeaderEn: "CERTIFICATE OF AUTHENTICITY",
-        subHeaderEs: "REGISTRO EDITORIAL & ARCHIVO",
-        subHeaderEn: "EDITORIAL ARCHIVE RECORD",
-        titleEs: "Certificado de Obra y Registro",
-        titleEn: "Certificate of Work & Record",
-        imageUrl: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=2940&auto=format&fit=crop",
-        notesTitleEs: "DECLARACIÓN DE AUTORÍA",
-        notesTitleEn: "DECLARATION OF AUTHORSHIP",
-        notesEs: "Certifico que todos los bocetos, estudios de siluetas, diseños e ilustraciones terminadas recogidas en este cuaderno forman parte del desarrollo visual original de la artista Marina Martín Prieto para el proyecto \"El Tribunal Carmesí\".",
-        notesEn: "I certify that all sketches, silhouette studies, designs and finished illustrations in this sketchbook form part of the original visual development by artist Marina Martín Prieto for \"The Crimson Court\".",
-        footerLeftEs: "Marina Martín Prieto",
-        footerLeftEn: "Marina Martín Prieto",
-        footerRightEs: "EXPEDIENTE AUTÉNTICO",
-        footerRightEn: "GENUINE ARCHIVE"
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "THUMBNAILS DE COMPOSICIÓN",
+        subHeaderEn: "COMPOSITIONAL THUMBNAILS",
+        titleEs: "Diseño de entornos — Thumbnails I",
+        titleEn: "Environment Design — Thumbnails I",
+        imageUrl: "/assets/aistudio/thumbnails_ilustracion_pino_3d1efc35.webp",
+        imageAltEs: "Batería de doce thumbnails en escala de grises explorando el bosque invernal",
+        imageAltEn: "Sheet of twelve grayscale thumbnails exploring the winter forest",
+        quoteEs: "Exploración rápida de encuadres, masa arbórea y escala humana en valores.",
+        quoteEn: "Rapid exploration of framing, forest massing, and human scale in values.",
+        categoryTags: ["environment"],
+        footerLeftEs: "Diseño de entornos — Thumbnails I",
+        footerLeftEn: "Environment Design — Thumbnails I",
+        footerRightEs: "LÁMINA 07"
+      },
+      {
+        pageNumber: "PÁG. 08",
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "ESTUDIO DE ENCUADRE",
+        subHeaderEn: "FRAMING STUDY",
+        titleEs: "Diseño de entornos — Thumbnails II",
+        titleEn: "Environment Design — Thumbnails II",
+        imageUrl: "/assets/aistudio/pino_00_1bf30b6a.webp",
+        imageAltEs: "Refinamiento compositivo del arco de pinos y el sendero hacia el mar",
+        imageAltEn: "Compositional refinement of the pine arch and path overlooking the sea",
+        quoteEs: "Definición del arco natural de ramas y el ritmo lineal de la valla costera.",
+        quoteEn: "Refining the natural arch of branches and linear rhythm of the coastal fence.",
+        categoryTags: ["environment"],
+        footerLeftEs: "Diseño de entornos — Thumbnails II",
+        footerLeftEn: "Environment Design — Thumbnails II",
+        footerRightEs: "LÁMINA 08"
+      },
+      {
+        pageNumber: "PÁG. 09",
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "ENTORNO FINAL",
+        subHeaderEn: "FINAL ENVIRONMENT",
+        titleEs: "Diseño de entornos — Final",
+        titleEn: "Environment Design — Final",
+        imageUrl: "/assets/aistudio/pino_01_8483b60a.webp",
+        imageAltEs: "Pintura final de entorno nevado con arco de pinos abriéndose al mar invernal",
+        imageAltEn: "Final winter environment painting of a snow-laden pine arch opening onto the sea",
+        quoteEs: "Arco de pinos nevados abriéndose al horizonte frío del mar en el solsticio.",
+        quoteEn: "Snow-laden pine arch opening toward the cold winter sea horizon.",
+        palette: [
+          { nameEs: "Nieve Costera", nameEn: "Coastal Snow", hex: "#e5ecf0" },
+          { nameEs: "Mar Invernal", nameEn: "Winter Sea", hex: "#8aaeb0" },
+          { nameEs: "Pino Nevado", nameEn: "Snowy Pine", hex: "#546b4c" },
+          { nameEs: "Corteza Fría", nameEn: "Cold Bark", hex: "#3d2f2b" }
+        ],
+        categoryTags: ["environment"],
+        footerLeftEs: "Diseño de entornos — Final",
+        footerLeftEn: "Environment Design — Final",
+        footerRightEs: "LÁMINA 09"
       }
-    }
+    ]
   },
   {
     id: 3,
@@ -731,7 +712,7 @@ export const galleryItems: Project[] = [
     spineColor: "#0d1611",
     accentColor: "#10b981",
     palette: [
-      { nameEs: "Musgo Fóssil", nameEn: "Fossil Moss", hex: "#2b4c36" },
+      { nameEs: "Musgo Fósil", nameEn: "Fossil Moss", hex: "#2b4c36" },
       { nameEs: "Piedra de Catedral", nameEn: "Cathedral Stone", hex: "#4b5563" },
       { nameEs: "Filtración Solar", nameEn: "Solar Leak", hex: "#fde047" },
       { nameEs: "Tierra Virgen", nameEn: "Virgin Earth", hex: "#29211a" }
@@ -797,7 +778,7 @@ export const galleryItems: Project[] = [
         notesEs: "El silencio debe poder olerse. La piedra fría contrastada con el musgo mullido evoca siglos de quietud ininterrumpida.",
         notesEn: "The silence should be palpable. Cold stone against soft moss evokes centuries of uninterrupted stillness.",
         palette: [
-          { nameEs: "Musgo Fóssil", nameEn: "Fossil Moss", hex: "#2b4c36" },
+          { nameEs: "Musgo Fósil", nameEn: "Fossil Moss", hex: "#2b4c36" },
           { nameEs: "Piedra de Catedral", nameEn: "Cathedral Stone", hex: "#4b5563" },
           { nameEs: "Filtración Solar", nameEn: "Solar Leak", hex: "#fde047" },
           { nameEs: "Tierra Virgen", nameEn: "Virgin Earth", hex: "#29211a" }
@@ -833,7 +814,7 @@ export const galleryItems: Project[] = [
         notesEn: "Texturing of spores and condensed dampness on carved capitals.",
         footerLeftEs: "Diseño de Entorno · Botánica",
         footerLeftEn: "Environment Design · Botany",
-        footerRightEs: "PLATE 01",
+        footerRightEs: "LÁMINA 01",
         footerRightEn: "PLATE 01"
       },
       page03: {
@@ -858,7 +839,7 @@ export const galleryItems: Project[] = [
         ],
         footerLeftEs: "Ilustraciones · Lámina I",
         footerLeftEn: "Illustrations · Plate I",
-        footerRightEs: "PLATE 01 · MMP",
+        footerRightEs: "LÁMINA 01 · MMP",
         footerRightEn: "PLATE 01 · MMP"
       },
       page04: {
@@ -883,13 +864,13 @@ export const galleryItems: Project[] = [
         ],
         footerLeftEs: "Ilustraciones · Lámina II",
         footerLeftEn: "Illustrations · Plate II",
-        footerRightEs: "PLATE 02 · MMP",
+        footerRightEs: "LÁMINA 02 · MMP",
         footerRightEn: "PLATE 02 · MMP"
       },
       page05: {
         pageNumber: "PÁG. 05",
-        sectionHeaderEs: "LÁMINA FINAL HD",
-        sectionHeaderEn: "FINAL HD PLATE",
+        sectionHeaderEs: "LÁMINA FINAL",
+        sectionHeaderEn: "FINAL PLATE",
         subHeaderEs: "PANORÁMICA DE ENTORNO · GRAN FORMATO",
         subHeaderEn: "ENVIRONMENT PANORAMA · LARGE FORMAT",
         titleEs: "«Sanctum Cubierto» — Ilustración Principal",
@@ -903,7 +884,7 @@ export const galleryItems: Project[] = [
         notesEn: "Nature reclaims the forgotten temples, turning stone arches into twisted root sculptures. Created in 2023 with Unreal Engine, Maya.",
         footerLeftEs: "Obra Maestra Final",
         footerLeftEn: "Final Masterwork",
-        footerRightEs: "PLATE 05 · MMP",
+        footerRightEs: "LÁMINA 05 · MMP",
         footerRightEn: "PLATE 05 · MMP"
       },
       page06: {
@@ -928,12 +909,12 @@ export const galleryItems: Project[] = [
       },
       page07: {
         pageNumber: "PÁG. 07",
-        sectionHeaderEs: "CERTIFICADO DE AUTENTICIDAD",
-        sectionHeaderEn: "CERTIFICATE OF AUTHENTICITY",
-        subHeaderEs: "REGISTRO EDITORIAL & ARCHIVO",
-        subHeaderEn: "EDITORIAL ARCHIVE RECORD",
-        titleEs: "Certificado de Obra y Registro",
-        titleEn: "Certificate of Work & Record",
+        sectionHeaderEs: "FICHA DE PROYECTO",
+        sectionHeaderEn: "PROJECT SHEET",
+        subHeaderEs: "DESCRIPCIÓN & DETALLES TÉCNICOS",
+        subHeaderEn: "DESCRIPTION & TECHNICAL DETAILS",
+        titleEs: "Ficha de Proyecto",
+        titleEn: "Project Sheet",
         imageUrl: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2940&auto=format&fit=crop",
         notesTitleEs: "DECLARACIÓN DE AUTORÍA",
         notesTitleEn: "DECLARATION OF AUTHORSHIP",
@@ -1067,7 +1048,7 @@ export const galleryItems: Project[] = [
         notesEn: "Design of viscous fluids and internal membranes with digestive microvilli.",
         footerLeftEs: "Diseño de Atrezo · Anatomía",
         footerLeftEn: "Prop Design · Anatomy",
-        footerRightEs: "PLATE 01",
+        footerRightEs: "LÁMINA 01",
         footerRightEn: "PLATE 01"
       },
       page03: {
@@ -1092,7 +1073,7 @@ export const galleryItems: Project[] = [
         ],
         footerLeftEs: "Ilustraciones · Lámina I",
         footerLeftEn: "Illustrations · Plate I",
-        footerRightEs: "PLATE 01 · MMP",
+        footerRightEs: "LÁMINA 01 · MMP",
         footerRightEn: "PLATE 01 · MMP"
       },
       page04: {
@@ -1117,13 +1098,13 @@ export const galleryItems: Project[] = [
         ],
         footerLeftEs: "Ilustraciones · Lámina II",
         footerLeftEn: "Illustrations · Plate II",
-        footerRightEs: "PLATE 02 · MMP",
+        footerRightEs: "LÁMINA 02 · MMP",
         footerRightEn: "PLATE 02 · MMP"
       },
       page05: {
         pageNumber: "PÁG. 05",
-        sectionHeaderEs: "LÁMINA FINAL HD",
-        sectionHeaderEn: "FINAL HD PLATE",
+        sectionHeaderEs: "LÁMINA FINAL",
+        sectionHeaderEn: "FINAL PLATE",
         subHeaderEs: "PLACA BOTÁNICA DE EXPEDICIÓN · ALTA RESOLUCIÓN",
         subHeaderEn: "EXPEDITION BOTANICAL PLATE · HIGH RESOLUTION",
         titleEs: "«Flora Nocturna» — Placa Botánica Final",
@@ -1137,7 +1118,7 @@ export const galleryItems: Project[] = [
         notesEn: "Carnivorous pitcher plants that emit a faint, mesmerizing glow to attract their prey. Created in 2024 with Procreate, Photoshop.",
         footerLeftEs: "Obra Maestra Final",
         footerLeftEn: "Final Masterwork",
-        footerRightEs: "PLATE 05 · MMP",
+        footerRightEs: "LÁMINA 05 · MMP",
         footerRightEn: "PLATE 05 · MMP"
       },
       page06: {
@@ -1162,12 +1143,12 @@ export const galleryItems: Project[] = [
       },
       page07: {
         pageNumber: "PÁG. 07",
-        sectionHeaderEs: "CERTIFICADO DE AUTENTICIDAD",
-        sectionHeaderEn: "CERTIFICATE OF AUTHENTICITY",
-        subHeaderEs: "REGISTRO EDITORIAL & ARCHIVO",
-        subHeaderEn: "EDITORIAL ARCHIVE RECORD",
-        titleEs: "Certificado de Obra y Registro",
-        titleEn: "Certificate of Work & Record",
+        sectionHeaderEs: "FICHA DE PROYECTO",
+        sectionHeaderEn: "PROJECT SHEET",
+        subHeaderEs: "DESCRIPCIÓN & DETALLES TÉCNICOS",
+        subHeaderEn: "DESCRIPTION & TECHNICAL DETAILS",
+        titleEs: "Ficha de Proyecto",
+        titleEn: "Project Sheet",
         imageUrl: "https://images.unsplash.com/photo-1550100136-e092101726f4?q=80&w=2800&auto=format&fit=crop",
         notesTitleEs: "DECLARACIÓN DE AUTORÍA",
         notesTitleEn: "DECLARATION OF AUTHORSHIP",
@@ -1301,7 +1282,7 @@ export const galleryItems: Project[] = [
         notesEn: "Successive mist layers to build monumental scale in widescreen format.",
         footerLeftEs: "Diseño de Escena · Atmósfera",
         footerLeftEn: "Scene Design · Atmosphere",
-        footerRightEs: "PLATE 01",
+        footerRightEs: "LÁMINA 01",
         footerRightEn: "PLATE 01"
       },
       page03: {
@@ -1326,7 +1307,7 @@ export const galleryItems: Project[] = [
         ],
         footerLeftEs: "Ilustraciones · Lámina I",
         footerLeftEn: "Illustrations · Plate I",
-        footerRightEs: "PLATE 01 · MMP",
+        footerRightEs: "LÁMINA 01 · MMP",
         footerRightEn: "PLATE 01 · MMP"
       },
       page04: {
@@ -1351,13 +1332,13 @@ export const galleryItems: Project[] = [
         ],
         footerLeftEs: "Ilustraciones · Lámina II",
         footerLeftEn: "Illustrations · Plate II",
-        footerRightEs: "PLATE 02 · MMP",
+        footerRightEs: "LÁMINA 02 · MMP",
         footerRightEn: "PLATE 02 · MMP"
       },
       page05: {
         pageNumber: "PÁG. 05",
-        sectionHeaderEs: "LÁMINA FINAL HD",
-        sectionHeaderEn: "FINAL HD PLATE",
+        sectionHeaderEs: "LÁMINA FINAL",
+        sectionHeaderEn: "FINAL PLATE",
         subHeaderEs: "KEYFRAME PANORÁMICO 2.39:1 · FORMATO MASTER",
         subHeaderEn: "PANORAMIC 2.39:1 KEYFRAME · MASTER FORMAT",
         titleEs: "«Río Estigia» — Keyframe Definitivo",
@@ -1371,7 +1352,7 @@ export const galleryItems: Project[] = [
         notesEn: "The crossing point between the lush living world and the barren afterlife. Created in 2022 with Photoshop.",
         footerLeftEs: "Obra Maestra Final",
         footerLeftEn: "Final Masterwork",
-        footerRightEs: "PLATE 05 · MMP",
+        footerRightEs: "LÁMINA 05 · MMP",
         footerRightEn: "PLATE 05 · MMP"
       },
       page06: {
@@ -1396,12 +1377,12 @@ export const galleryItems: Project[] = [
       },
       page07: {
         pageNumber: "PÁG. 07",
-        sectionHeaderEs: "CERTIFICADO DE AUTENTICIDAD",
-        sectionHeaderEn: "CERTIFICATE OF AUTHENTICITY",
-        subHeaderEs: "REGISTRO EDITORIAL & ARCHIVO",
-        subHeaderEn: "EDITORIAL ARCHIVE RECORD",
-        titleEs: "Certificado de Obra y Registro",
-        titleEn: "Certificate of Work & Record",
+        sectionHeaderEs: "FICHA DE PROYECTO",
+        sectionHeaderEn: "PROJECT SHEET",
+        subHeaderEs: "DESCRIPCIÓN & DETALLES TÉCNICOS",
+        subHeaderEn: "DESCRIPTION & TECHNICAL DETAILS",
+        titleEs: "Ficha de Proyecto",
+        titleEn: "Project Sheet",
         imageUrl: "https://images.unsplash.com/photo-1476231682828-37e571bc172f?q=80&w=2874&auto=format&fit=crop",
         notesTitleEs: "DECLARACIÓN DE AUTORÍA",
         notesTitleEn: "DECLARATION OF AUTHORSHIP",
@@ -1541,7 +1522,7 @@ export const galleryItems: Project[] = [
         notesEn: "Direct brushwork anchoring the focal point on the eye socket and stained lips.",
         footerLeftEs: "Diseño de Personajes · Expresión",
         footerLeftEn: "Character Design · Expression",
-        footerRightEs: "PLATE 01",
+        footerRightEs: "LÁMINA 01",
         footerRightEn: "PLATE 01"
       },
       page03: {
@@ -1566,7 +1547,7 @@ export const galleryItems: Project[] = [
         ],
         footerLeftEs: "Ilustraciones · Lámina I",
         footerLeftEn: "Illustrations · Plate I",
-        footerRightEs: "PLATE 01 · MMP",
+        footerRightEs: "LÁMINA 01 · MMP",
         footerRightEn: "PLATE 01 · MMP"
       },
       page04: {
@@ -1591,15 +1572,15 @@ export const galleryItems: Project[] = [
         ],
         footerLeftEs: "Ilustraciones · Lámina II",
         footerLeftEn: "Illustrations · Plate II",
-        footerRightEs: "PLATE 02 · MMP",
+        footerRightEs: "LÁMINA 02 · MMP",
         footerRightEn: "PLATE 02 · MMP"
       },
       page05: {
         pageNumber: "PÁG. 05",
-        sectionHeaderEs: "LÁMINA FINAL HD",
-        sectionHeaderEn: "FINAL HD PLATE",
-        subHeaderEs: "RETRATO MAESTRO AL ÓLEO DIGITAL · FORMATO HD",
-        subHeaderEn: "DIGITAL OIL MASTER PORTRAIT · HD FORMAT",
+        sectionHeaderEs: "LÁMINA FINAL",
+        sectionHeaderEn: "FINAL PLATE",
+        subHeaderEs: "RETRATO MAESTRO AL ÓLEO DIGITAL",
+        subHeaderEn: "DIGITAL OIL MASTER PORTRAIT",
         titleEs: "«Abrazo de Terciopelo» — Retrato Terminado",
         titleEn: "«Velvet Embrace» — Master Portrait",
         imageUrl: "https://images.unsplash.com/photo-1509927083803-4bd519298ac4?q=80&w=2940&auto=format&fit=crop",
@@ -1611,7 +1592,7 @@ export const galleryItems: Project[] = [
         notesEn: "A creature of elegance and terror, draped in silks the color of dried blood. Created in 2023 with Clip Studio Paint.",
         footerLeftEs: "Obra Maestra Final",
         footerLeftEn: "Final Masterwork",
-        footerRightEs: "PLATE 05 · MMP",
+        footerRightEs: "LÁMINA 05 · MMP",
         footerRightEn: "PLATE 05 · MMP"
       },
       page06: {
@@ -1636,12 +1617,12 @@ export const galleryItems: Project[] = [
       },
       page07: {
         pageNumber: "PÁG. 07",
-        sectionHeaderEs: "CERTIFICADO DE AUTENTICIDAD",
-        sectionHeaderEn: "CERTIFICATE OF AUTHENTICITY",
-        subHeaderEs: "REGISTRO EDITORIAL & ARCHIVO",
-        subHeaderEn: "EDITORIAL ARCHIVE RECORD",
-        titleEs: "Certificado de Obra y Registro",
-        titleEn: "Certificate of Work & Record",
+        sectionHeaderEs: "FICHA DE PROYECTO",
+        sectionHeaderEn: "PROJECT SHEET",
+        subHeaderEs: "DESCRIPCIÓN & DETALLES TÉCNICOS",
+        subHeaderEn: "DESCRIPTION & TECHNICAL DETAILS",
+        titleEs: "Ficha de Proyecto",
+        titleEn: "Project Sheet",
         imageUrl: "https://images.unsplash.com/photo-1509927083803-4bd519298ac4?q=80&w=2940&auto=format&fit=crop",
         notesTitleEs: "DECLARACIÓN DE AUTORÍA",
         notesTitleEn: "DECLARATION OF AUTHORSHIP",
@@ -1756,7 +1737,7 @@ export function getSketchbookPages(project: Project): SketchbookPagesConfig {
       hotspots: project.processImages[3]?.hotspots || [],
       footerLeftEs: "Ilustraciones · Lámina I",
       footerLeftEn: "Illustrations · Plate I",
-      footerRightEs: "PLATE 01 · MMP",
+      footerRightEs: "LÁMINA 01 · MMP",
       footerRightEn: "PLATE 01 · MMP"
     },
     page04: {
@@ -1779,13 +1760,13 @@ export function getSketchbookPages(project: Project): SketchbookPagesConfig {
       hotspots: project.processImages[4]?.hotspots || [],
       footerLeftEs: "Ilustraciones · Lámina II",
       footerLeftEn: "Illustrations · Plate II",
-      footerRightEs: "PLATE 02 · MMP",
+      footerRightEs: "LÁMINA 02 · MMP",
       footerRightEn: "PLATE 02 · MMP"
     },
     page05: {
       pageNumber: "PÁG. 05",
-      sectionHeaderEs: "LÁMINA FINAL HD",
-      sectionHeaderEn: "FINAL HD PLATE",
+      sectionHeaderEs: "LÁMINA FINAL",
+      sectionHeaderEn: "FINAL PLATE",
       subHeaderEs: "OBRA TERMINADA EN ALTA RESOLUCIÓN",
       subHeaderEn: "FINISHED HIGH RESOLUTION WORK",
       titleEs: `«${project.titleEs}» — Ilustración Principal`,
@@ -1799,7 +1780,7 @@ export function getSketchbookPages(project: Project): SketchbookPagesConfig {
       notesEn: `${project.descriptionEn} Created in ${project.year} using ${project.tools}.`,
       footerLeftEs: "Obra Maestra Final",
       footerLeftEn: "Final Masterwork",
-      footerRightEs: "PLATE 05 · MMP",
+      footerRightEs: "LÁMINA 05 · MMP",
       footerRightEn: "PLATE 05 · MMP"
     },
     page06: {
@@ -1824,21 +1805,126 @@ export function getSketchbookPages(project: Project): SketchbookPagesConfig {
     },
     page07: {
       pageNumber: "PÁG. 07",
-      sectionHeaderEs: "CERTIFICADO DE AUTENTICIDAD",
-      sectionHeaderEn: "CERTIFICATE OF AUTHENTICITY",
-      subHeaderEs: "REGISTRO EDITORIAL & ARCHIVO",
-      subHeaderEn: "EDITORIAL ARCHIVE RECORD",
-      titleEs: "Certificado de Obra y Registro",
-      titleEn: "Certificate of Work & Record",
+      sectionHeaderEs: "FICHA DE PROYECTO",
+      sectionHeaderEn: "PROJECT SHEET",
+      subHeaderEs: "DESCRIPCIÓN & ESPECIFICACIONES",
+      subHeaderEn: "DESCRIPTION & SPECIFICATIONS",
+      titleEs: "Ficha de Proyecto",
+      titleEn: "Project Sheet",
       imageUrl: project.imageUrl,
-      notesTitleEs: "DECLARACIÓN DE AUTORÍA",
-      notesTitleEn: "DECLARATION OF AUTHORSHIP",
-      notesEs: `Certifico que todos los bocetos, estudios de siluetas, diseños e ilustraciones terminadas recogidas en este cuaderno forman parte del desarrollo visual original de la artista Marina Martín Prieto para el proyecto "${project.titleEs}".`,
-      notesEn: `I certify that all sketches, silhouette studies, designs and finished illustrations in this sketchbook form part of the original visual development by artist Marina Martín Prieto for "${project.titleEn}".`,
+      notesTitleEs: "DESCRIPCIÓN DEL PROYECTO",
+      notesTitleEn: "PROJECT DESCRIPTION",
+      notesEs: project.descriptionEs,
+      notesEn: project.descriptionEn,
       footerLeftEs: "Marina Martín Prieto",
       footerLeftEn: "Marina Martín Prieto",
-      footerRightEs: "EXPEDIENTE AUTÉNTICO",
-      footerRightEn: "GENUINE ARCHIVE"
+      footerRightEs: `${project.sketchbookVol} · ${project.year}`,
+      footerRightEn: `${project.sketchbookVol} · ${project.year}`
     }
   };
+}
+
+/**
+ * Devuelve la lista ordenada de láminas de obra del cuaderno.
+ * Si el proyecto define `artworkPages`, usa esa lista exacta (cualquier longitud).
+ * En caso contrario, usa las 6 láminas estándar (page00..page05).
+ */
+export function getSketchbookArtworkPages(project: Project): SketchbookPageData[] {
+  if (project.artworkPages && project.artworkPages.length > 0) {
+    return project.artworkPages;
+  }
+  const pages = getSketchbookPages(project);
+  const page05Fallback: SketchbookPageData = pages.page05 || {
+    pageNumber: "PÁG. 05",
+    sectionHeaderEs: "LÁMINA FINAL",
+    sectionHeaderEn: "FINAL PLATE",
+    subHeaderEs: "",
+    subHeaderEn: "",
+    titleEs: project.titleEs,
+    titleEn: project.titleEn,
+    imageUrl: project.imageUrl,
+  };
+  return [
+    pages.page00,
+    pages.page01,
+    pages.page02,
+    pages.page03,
+    pages.page04,
+    page05Fallback,
+  ];
+}
+
+const CATEGORY_PATTERNS: Record<ProjectSectionTag, RegExp> = {
+  environment: /\b(entorno|entornos|escenario|escenarios|environment|environments|arquitect|architecture|landscape|paisaje|biome|interior|ruinas|capilla|chapel|city|ciudad|forest|bosque)\b/i,
+  character: /\b(personaje|personajes|character|characters|silueta|siluetas|silhouette|vestuario|indumentaria|costume|rostro|facial|face|portrait|retrato|anatom|creature|criatura)\b/i,
+  props: /\b(prop|props|atrezo|arma|armas|weapon|objeto|objetos|object|artefacto|artifact|reliquia|relic|item|equipamiento|asset)\b/i,
+  keyframe: /\b(ilustraci|illustration|keyframe|keyframes|escena|escenas|scene|lámina final|final plate|color key|splash|portada|masterwork)\b/i,
+};
+
+/**
+ * Comprueba si una lámina concreta del cuaderno pertenece a una categoría/tag.
+ */
+export function pageMatchesCategory(
+  page: SketchbookPageData,
+  category: ProjectSectionTag
+): boolean {
+  if (page.categoryTags && page.categoryTags.length > 0) {
+    return page.categoryTags.includes(category);
+  }
+  const haystack = `${page.sectionHeaderEs} ${page.sectionHeaderEn} ${page.subHeaderEs} ${page.subHeaderEn} ${page.titleEs} ${page.titleEn}`;
+  return CATEGORY_PATTERNS[category].test(haystack);
+}
+
+/**
+ * Comprueba si un proyecto pertenece a la categoría de filtro (soporta proyectos multi-tag).
+ */
+export function projectMatchesCategory(
+  project: Project,
+  category: GalleryCategoryId
+): boolean {
+  if (category === 'all') return true;
+
+  if (project.filterCategories && project.filterCategories.length > 0) {
+    return project.filterCategories.includes(category);
+  }
+
+  const artworkPages = getSketchbookArtworkPages(project);
+  if (artworkPages.some((page) => pageMatchesCategory(page, category))) {
+    return true;
+  }
+
+  const metaHaystack = [
+    project.categoryEs,
+    project.categoryEn,
+    project.projectTypeEs,
+    project.projectTypeEn,
+    ...project.tags,
+  ].join(' ');
+
+  return CATEGORY_PATTERNS[category].test(metaHaystack);
+}
+
+/**
+ * Devuelve el índice (base 0) de la primera lámina del proyecto correspondiente al tag filtrado.
+ * Permite saltar directamente a la sección específica (ej. Escenarios o Ilustraciones) al abrir el cuaderno.
+ */
+export function findInitialPageIndexForCategory(
+  project: Project,
+  category: GalleryCategoryId
+): number {
+  if (category === 'all') return 0;
+
+  const artworkPages = getSketchbookArtworkPages(project);
+
+  // 1. Prioridad a páginas con categoryTags explícitos
+  const explicitIdx = artworkPages.findIndex(
+    (page) => page.categoryTags && page.categoryTags.includes(category)
+  );
+  if (explicitIdx !== -1) return explicitIdx;
+
+  // 2. Fallback por coincidencia semántica en encabezados y títulos de página
+  const inferredIdx = artworkPages.findIndex((page) =>
+    pageMatchesCategory(page, category)
+  );
+  return inferredIdx !== -1 ? inferredIdx : 0;
 }

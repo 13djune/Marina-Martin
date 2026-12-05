@@ -192,7 +192,7 @@ export const AnimatedSketchbook: React.FC<AnimatedSketchbookProps> = ({
     { es: "Portada", en: "Cover" },
     { es: "I. Ex-Libris & Ficha", en: "I. Ex-Libris & Dossier" },
     { es: "II. Bocetos & Estudios", en: "II. Sketches & Studies" },
-    { es: "III. Lámina Final HD", en: "III. Final Art Plate" },
+    { es: "III. Lámina Final", en: "III. Final Art Plate" },
     { es: "IV. Taller & Certificado", en: "IV. Workshop & Certificate" },
     { es: "Contraportada", en: "Back Cover" }
   ];
@@ -259,15 +259,15 @@ export const AnimatedSketchbook: React.FC<AnimatedSketchbookProps> = ({
 
         {/* Right Toolbar: Specs Drawer & Fullscreen Plate */}
         <div className="flex items-center gap-1.5 sm:gap-2.5">
-          {/* HD Fullscreen Plate Button (Clean, NO lupa icon) */}
+          {/* Fullscreen Plate Button */}
           <button
             type="button"
             onClick={() => setZoomedImage(finalImage)}
             className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl border border-white/10 bg-black/40 hover:bg-white/10 text-bone transition-all flex items-center gap-1.5 text-xs font-mono cursor-pointer"
-            title={t("Lámina en pantalla completa", "Fullscreen plate")}
+            title={t("Ampliar lámina", "Enlarge plate")}
           >
             <Maximize2 size={13} />
-            <span className="hidden sm:inline">{t("LÁMINA HD", "HD PLATE")}</span>
+            <span className="hidden sm:inline">{t("AMPLIAR", "ENLARGE")}</span>
           </button>
 
           {/* Technical Specs Toggle */}

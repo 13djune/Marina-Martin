@@ -364,32 +364,39 @@ export const PageFlipBook: React.FC<PageFlipBookProps> = ({
                 {/* Header */}
                 <div className="flex items-center justify-between pb-1.5 border-b border-[#2b2b2b]/10 text-[9px] sm:text-[10px] font-mono text-[#8c744f] relative z-10">
                   <span className="font-bold tracking-wider uppercase">
-                    {t("V. LÁMINA FINAL HD", "V. FINAL HD PLATE")}
+                    {t("V. LÁMINA FINAL", "V. FINAL PLATE")}
                   </span>
                   <span>{project.sketchbookVol}</span>
                 </div>
 
                 {/* Museum Matting & Archival Plate */}
-                <div className="relative my-auto flex-1 max-h-[75%] rounded-none overflow-hidden bg-black/90 border border-[#2b2b2b]/20 shadow-xl group z-10">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenZoom(project.imageUrl);
+                  }}
+                  className="no-flip relative my-auto flex-1 max-h-[82%] rounded-none overflow-hidden bg-[#fdfbf7] border border-[#2b2b2b]/20 shadow-xl group z-10 cursor-zoom-in"
+                >
                   <img 
                     src={project.imageUrl} 
                     alt={project.titleEs} 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-contain p-1 transition-transform duration-500 group-hover:scale-[1.02]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                   
-                  {/* Clean Fullscreen Expand Button (NO lupa icon!) */}
+                  {/* Clean Fullscreen Expand Button */}
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       onOpenZoom(project.imageUrl);
                     }}
-                    className="no-flip absolute bottom-2 right-2 px-2.5 py-1 rounded-none bg-black/80 hover:bg-vampire-red text-vampire-red hover:text-black text-[9px] sm:text-[10px] font-mono flex items-center gap-1.5 transition-all shadow-lg border border-vampire-red/30 cursor-pointer"
-                    title={t("Ver lámina en pantalla completa", "View full resolution plate")}
+                    className="no-flip absolute bottom-2 right-2 w-8 h-8 rounded-none bg-[#1c1917]/75 hover:bg-[#5b6c4b] text-[#faf7f2] flex items-center justify-center transition-all shadow-lg border border-white/15 cursor-pointer"
+                    aria-label={t("Ampliar imagen", "Enlarge image")}
+                    title={t("Ampliar imagen", "Enlarge image")}
                   >
-                    <Maximize2 size={12} />
-                    <span>{t("PANTALLA COMPLETA", "FULLSCREEN")}</span>
+                    <Maximize2 size={14} />
                   </button>
                 </div>
 
@@ -545,11 +552,19 @@ export const PageFlipBook: React.FC<PageFlipBookProps> = ({
                 </div>
 
                 {/* Secondary Image Plate */}
-                <div className="relative my-auto flex-1 max-h-[70%] rounded-none overflow-hidden bg-black/90 border border-[#2b2b2b]/20 shadow-md">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenZoom(secondaryImage);
+                  }}
+                  className="no-flip relative my-auto flex-1 max-h-[78%] rounded-none overflow-hidden bg-[#fdfbf7] border border-[#2b2b2b]/20 shadow-md cursor-zoom-in"
+                >
                   <img 
                     src={secondaryImage} 
                     alt={t(project.processImages[1]?.labelEs || "Estudio", project.processImages[1]?.labelEn || "Study")}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain p-1"
                   />
                   {/* Clean Fullscreen Expand Button */}
                   <button
@@ -558,11 +573,11 @@ export const PageFlipBook: React.FC<PageFlipBookProps> = ({
                       e.stopPropagation();
                       onOpenZoom(secondaryImage);
                     }}
-                    className="no-flip absolute bottom-2 right-2 px-2 py-0.5 rounded-none bg-black/80 hover:bg-vampire-red text-vampire-red hover:text-black text-[9px] font-mono flex items-center gap-1 transition-all shadow-md border border-vampire-red/30 cursor-pointer"
-                    title={t("Ver lámina en pantalla completa", "View full resolution plate")}
+                    className="no-flip absolute bottom-2 right-2 w-8 h-8 rounded-none bg-[#1c1917]/75 hover:bg-[#5b6c4b] text-[#faf7f2] flex items-center justify-center transition-all shadow-md border border-white/15 cursor-pointer"
+                    aria-label={t("Ampliar imagen", "Enlarge image")}
+                    title={t("Ampliar imagen", "Enlarge image")}
                   >
-                    <Maximize2 size={11} />
-                    <span>HD</span>
+                    <Maximize2 size={13} />
                   </button>
                 </div>
 
@@ -687,11 +702,19 @@ export const PageFlipBook: React.FC<PageFlipBookProps> = ({
                 </div>
 
                 {/* Sketch Plate with Interactive Hotspots */}
-                <div className="relative my-auto flex-1 max-h-[72%] rounded-none overflow-hidden bg-black/90 border border-[#2b2b2b]/20 shadow-md">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenZoom(sketchImage);
+                  }}
+                  className="no-flip relative my-auto flex-1 max-h-[78%] rounded-none overflow-hidden bg-[#fdfbf7] border border-[#2b2b2b]/20 shadow-md cursor-zoom-in"
+                >
                   <img 
                     src={sketchImage} 
                     alt={t(project.processImages[0]?.labelEs || "Boceto", project.processImages[0]?.labelEn || "Sketch")}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain p-1"
                   />
 
                   {/* Hotspots */}
@@ -703,7 +726,7 @@ export const PageFlipBook: React.FC<PageFlipBookProps> = ({
                         e.stopPropagation();
                         setActiveHotspot(hs);
                       }}
-                      className="no-flip absolute w-5 h-5 -translate-x-1/2 -translate-y-1/2 rounded-none border-2 border-[#B8C5A8] bg-black/80 text-[#B8C5A8] flex items-center justify-center text-[10px] font-bold shadow-lg hover:scale-125 transition-transform cursor-pointer"
+                      className="no-flip absolute w-5 h-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#B8C5A8] bg-black/80 text-[#B8C5A8] flex items-center justify-center text-[10px] font-bold shadow-lg hover:scale-125 transition-transform cursor-pointer"
                       style={{ left: `${hs.x}%`, top: `${hs.y}%` }}
                       title={t(hs.titleEs, hs.titleEn)}
                     >
@@ -711,18 +734,18 @@ export const PageFlipBook: React.FC<PageFlipBookProps> = ({
                     </button>
                   ))}
 
-                  {/* Clean Fullscreen Expand Button (NO lupa icon!) */}
+                  {/* Clean Fullscreen Expand Button */}
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       onOpenZoom(sketchImage);
                     }}
-                    className="no-flip absolute bottom-2 right-2 px-2 py-0.5 rounded-none bg-black/80 hover:bg-vampire-red text-vampire-red hover:text-black text-[9px] font-mono flex items-center gap-1 transition-all shadow-md border border-vampire-red/30 cursor-pointer"
-                    title={t("Ver lámina en pantalla completa", "View full resolution plate")}
+                    className="no-flip absolute bottom-2 right-2 w-8 h-8 rounded-none bg-[#1c1917]/75 hover:bg-[#5b6c4b] text-[#faf7f2] flex items-center justify-center transition-all shadow-md border border-white/15 cursor-pointer"
+                    aria-label={t("Ampliar imagen", "Enlarge image")}
+                    title={t("Ampliar imagen", "Enlarge image")}
                   >
-                    <Maximize2 size={11} />
-                    <span>HD</span>
+                    <Maximize2 size={13} />
                   </button>
                 </div>
 

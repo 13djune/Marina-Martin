@@ -213,16 +213,10 @@ export default function Contact() {
         <form 
           ref={formRef}
           onSubmit={handleSubmit} 
-          className="glass-panel p-6 sm:p-10 md:p-12 rounded-3xl space-y-7 relative overflow-hidden shadow-2xl backdrop-blur-2xl bg-white/[0.08] border border-white/25"
+          className="glass-panel p-6 sm:p-10 md:p-12 rounded-3xl space-y-7 relative overflow-hidden shadow-2xl bg-white/[0.08] border border-white/25"
         >
-          {/* Physical Glass Specular Reflections & Internal Light Sheens */}
+          {/* Physical Glass Specular Reflection */}
           <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/60 to-transparent pointer-events-none z-20" aria-hidden="true" />
-          <div className="absolute top-0 left-0 bottom-0 w-[1px] bg-gradient-to-b from-white/30 via-white/10 to-transparent pointer-events-none z-20" aria-hidden="true" />
-          <div className="absolute -top-[100%] -left-[50%] w-[200%] h-[200%] pointer-events-none rotate-12 bg-gradient-to-b from-white/[0.07] via-transparent to-transparent z-0" aria-hidden="true" />
-          
-          {/* Subtle frosted glass atmosphere glows */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#B8C5A8]/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#B8C5A8]/8 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
             <div className="contact-field will-change-transform">
@@ -347,11 +341,11 @@ export default function Contact() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="group relative inline-flex items-center justify-center px-10 py-4 font-bold text-[#263120] bg-[#faf7f2] hover:bg-[#B8C5A8] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] min-w-[220px] cursor-pointer shadow-lg hover:shadow-xl rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="group relative inline-flex items-center justify-center px-10 py-4 font-bold text-[#263120] hover:text-[#263120] bg-[#faf7f2] hover:bg-[#B8C5A8] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] min-w-[220px] cursor-pointer shadow-lg hover:shadow-xl rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <span className="relative z-10 flex items-center tracking-widest uppercase text-sm font-black">
+              <span className="relative z-10 flex items-center tracking-widest uppercase text-sm font-black text-[#263120]">
                 {isSubmitting ? t("Enviando...", "Sending...") : t("Enviar Solicitud", "Send Request")}
-                {!isSubmitting && <Send size={16} className="ml-3 group-hover:translate-x-1 transition-transform" aria-hidden="true" />}
+                {!isSubmitting && <Send size={16} className="ml-3 text-[#263120] group-hover:translate-x-1 transition-transform" aria-hidden="true" />}
               </span>
             </button>
           </div>

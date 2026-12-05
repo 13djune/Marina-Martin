@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BookOpen, Sparkles, Layers } from 'lucide-react';
-import { galleryItems, Project } from '../data';
+import { galleryItems, Project, GalleryCategoryId, projectMatchesCategory } from '../data';
 import { useLanguage } from '../LanguageContext';
 import SketchbookCoverCard from './SketchbookCoverCard';
 import ProjectDetail from './ProjectDetail';
@@ -15,7 +15,7 @@ if (typeof window !== 'undefined') {
 export default function Gallery() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [originRect, setOriginRect] = useState<DOMRect | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [activeCategory, setActiveCategory] = useState<GalleryCategoryId>('all');
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -64,7 +64,7 @@ export default function Gallery() {
     return () => ctx.revert();
   }, []);
 
-  const categories = useMemo(() => [
+  const categories = useMemo<{ id: GalleryCategoryId; labelEs: string; labelEn: string }[]>(() => [
     { id: 'all', labelEs: 'Todos', labelEn: 'All' },
     { id: 'environment', labelEs: 'Entornos', labelEn: 'Environments' },
     { id: 'character', labelEs: 'Personajes', labelEn: 'Characters' },
@@ -73,22 +73,7 @@ export default function Gallery() {
   ], []);
 
   const filteredItems = useMemo(() => {
-    return galleryItems.filter((item) => {
-      if (activeCategory === 'all') return true;
-      if (activeCategory === 'environment') {
-        return item.categoryEs.toLowerCase().includes('entorno') || item.categoryEn.toLowerCase().includes('environment');
-      }
-      if (activeCategory === 'character') {
-        return item.categoryEs.toLowerCase().includes('personaje') || item.categoryEn.toLowerCase().includes('character');
-      }
-      if (activeCategory === 'props') {
-        return item.categoryEs.toLowerCase().includes('atrezo') || item.categoryEn.toLowerCase().includes('prop');
-      }
-      if (activeCategory === 'keyframe') {
-        return item.categoryEs.toLowerCase().includes('ilustraci') || item.categoryEn.toLowerCase().includes('keyframe');
-      }
-      return true;
-    });
+    return galleryItems.filter((item) => projectMatchesCategory(item, activeCategory));
   }, [activeCategory]);
 
   const itemVariants = {
@@ -116,7 +101,7 @@ export default function Gallery() {
         {/* ========================================================================= */}
         {/* EDITORIAL SHOWCASE CARD: Placed above Galería de Proyectos title           */}
         {/* ========================================================================= */}
-        <div className="glass-panel rounded-3xl p-6 sm:p-8 md:p-10 mb-12 relative overflow-hidden backdrop-blur-2xl bg-white/[0.08] border border-white/25 shadow-[0_25px_65px_rgba(28,14,20,0.5),inset_0_1.5px_1.5px_rgba(255,255,255,0.4)]">
+        <div className="glass-panel rounded-3xl p-6 sm:p-8 md:p-10 mb-12 relative overflow-hidden bg-white/[0.08] border border-white/25 shadow-[0_25px_65px_rgba(28,14,20,0.5),inset_0_1.5px_1.5px_rgba(255,255,255,0.4)]">
           {/* Top specular sheen */}
           <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/60 to-transparent pointer-events-none" />
 
@@ -139,10 +124,12 @@ export default function Gallery() {
               <span>{t("CREAMOS", "WE CREATE")}</span>
               
               {/* Inline Image Capsule 1 */}
-              <span className="inline-flex items-center h-8 sm:h-11 md:h-13 px-2 sm:px-2.5 rounded-full bg-white/15 border border-white/30 backdrop-blur-md overflow-hidden shadow-lg transform hover:scale-105 transition-transform align-middle">
+              <span className="inline-flex items-center h-8 sm:h-11 md:h-13 px-2 sm:px-2.5 rounded-full bg-white/15 border border-white/30 overflow-hidden shadow-lg transform hover:scale-105 transition-transform align-middle">
                 <img 
-                  src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=400&auto=format&fit=crop" 
-                  alt="Entorno orgánico" 
+                  src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=75&w=240&auto=format&fit=crop" 
+                  alt={t("Entorno orgánico", "Organic environment")} 
+                  loading="lazy"
+                  decoding="async"
                   className="w-12 sm:w-16 md:w-20 h-5 sm:h-7 md:h-9 object-cover rounded-full"
                 />
                 <span className="text-[10px] font-mono text-[#B8C5A8] ml-1.5 hidden sm:inline">[{t("Entorno", "Environment")}]</span>
@@ -154,8 +141,10 @@ export default function Gallery() {
               {/* Inline Circular Image Lens 2 */}
               <span className="inline-flex items-center justify-center w-8 h-8 sm:w-11 sm:h-11 md:w-13 md:h-13 rounded-full bg-white/20 border-2 border-white/40 overflow-hidden shadow-lg transform hover:scale-110 transition-transform align-middle">
                 <img 
-                  src="/images/hero-sculpture-1.png" 
-                  alt="Estudio 3D" 
+                  src="/images/hero-sculpture-1.webp" 
+                  alt={t("Estudio 3D", "3D study")} 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain p-0.5"
                 />
               </span>
@@ -164,10 +153,12 @@ export default function Gallery() {
               <span>{t("CINE", "CINEMA")}</span>
 
               {/* Inline Image Capsule 3 */}
-              <span className="inline-flex items-center h-8 sm:h-11 md:h-13 px-2 sm:px-2.5 rounded-full bg-white/15 border border-white/30 backdrop-blur-md overflow-hidden shadow-lg transform hover:scale-105 transition-transform align-middle">
+              <span className="inline-flex items-center h-8 sm:h-11 md:h-13 px-2 sm:px-2.5 rounded-full bg-white/15 border border-white/30 overflow-hidden shadow-lg transform hover:scale-105 transition-transform align-middle">
                 <img 
-                  src="https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=400&auto=format&fit=crop" 
-                  alt="Personaje y ropaje" 
+                  src="https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=75&w=240&auto=format&fit=crop" 
+                  alt={t("Personaje y ropaje", "Character and costume")} 
+                  loading="lazy"
+                  decoding="async"
                   className="w-12 sm:w-16 md:w-20 h-5 sm:h-7 md:h-9 object-cover rounded-full"
                 />
                 <span className="text-[10px] font-mono text-[#B8C5A8] ml-1.5 hidden sm:inline">[{t("Personaje", "Character")}]</span>
@@ -309,6 +300,7 @@ export default function Gallery() {
           <ProjectDetail 
             project={selectedProject}
             originRect={originRect}
+            initialCategory={activeCategory}
             onClose={() => {
               setSelectedProject(null);
               setOriginRect(null);

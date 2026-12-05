@@ -196,11 +196,12 @@ export const SideRays: React.FC<SideRaysProps> = ({
     const flipY = origin === 'bottom-right' || origin === 'bottom-left' ? 1.0 : 0.0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      // Soft atmospheric light rays do not need high-DPI fragment shader pixels
+      const dpr = 1;
       const width = canvas.clientWidth || window.innerWidth;
       const height = canvas.clientHeight || window.innerHeight;
-      const displayW = Math.floor(width * dpr);
-      const displayH = Math.floor(height * dpr);
+      const displayW = Math.max(1, Math.floor(width * dpr * 0.75));
+      const displayH = Math.max(1, Math.floor(height * dpr * 0.75));
 
       if (canvas.width !== displayW || canvas.height !== displayH) {
         canvas.width = displayW;
@@ -209,13 +210,16 @@ export const SideRays: React.FC<SideRaysProps> = ({
       }
     };
 
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
     resize();
 
-    // Render loop
+    // Throttled render loop (~30fps) that pauses when off-screen or tab is hidden
+    let lastFrameTime = 0;
     const render = (timeMs: number) => {
       animId = requestAnimationFrame(render);
-      if (!isVisibleRef.current) return;
+      if (!isVisibleRef.current || document.hidden) return;
+      if (timeMs - lastFrameTime < 33) return;
+      lastFrameTime = timeMs;
 
       gl.useProgram(program);
       gl.uniform1f(uTime, timeMs * 0.001);

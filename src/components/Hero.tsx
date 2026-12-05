@@ -152,11 +152,10 @@ export default function Hero() {
       {/* 2. Unified Atmospheric Green Corner Light Emitter & WebGL Rays (#5D6E4D) */}
       {/* High-performance single ambient glow (no muddy overlapping blurs or delayed blend-screen layers) */}
       <div 
-        className="absolute -top-12 -right-12 w-80 sm:w-[480px] h-80 sm:h-[480px] rounded-full pointer-events-none z-0"
+        className="absolute -top-16 -right-16 w-96 sm:w-[540px] h-96 sm:h-[540px] rounded-full pointer-events-none z-0"
         style={{
-          background: 'radial-gradient(circle at center, rgba(184, 197, 168, 0.45) 0%, rgba(93, 110, 77, 0.3) 38%, rgba(50, 65, 40, 0.12) 65%, transparent 80%)',
-          filter: 'blur(30px)',
-          opacity: 0.85,
+          background: 'radial-gradient(circle at center, rgba(184, 197, 168, 0.36) 0%, rgba(93, 110, 77, 0.22) 35%, rgba(50, 65, 40, 0.08) 60%, transparent 78%)',
+          opacity: 0.9,
         }}
         aria-hidden="true"
       />
@@ -185,21 +184,25 @@ export default function Hero() {
         className="absolute -right-2 sm:right-4 md:right-10 lg:right-16 top-20 sm:top-24 md:top-28 z-10 pointer-events-none w-[125px] sm:w-[190px] md:w-[260px] lg:w-[330px] xl:w-[400px] will-change-transform opacity-75 sm:opacity-85 md:opacity-95 transition-opacity"
       >
         <img 
-          src="/images/hero-sculpture-1.png" 
-          alt="Concept Art Classical Form" 
-          className="w-full h-auto object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)] contrast-110 brightness-95 hover:scale-105 transition-transform duration-700 pointer-events-none border-0"
+          src="/images/hero-sculpture-1.webp" 
+          alt={t("Escultura clásica de arte conceptual", "Concept Art Classical Form")} 
+          decoding="async"
+          fetchPriority="high"
+          className="w-full h-auto object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] contrast-110 brightness-95 pointer-events-none border-0"
         />
       </div>
 
-      {/* Left Transparent PNG: Concept Art Figure Silhouette */}
+      {/* Left Transparent WebP: Concept Art Figure Silhouette */}
       <div 
         ref={plateLeftRef}
         className="absolute -left-2 sm:left-4 md:left-8 lg:left-14 bottom-16 sm:bottom-20 md:bottom-24 z-10 pointer-events-none w-[105px] sm:w-[160px] md:w-[220px] lg:w-[280px] xl:w-[340px] will-change-transform opacity-70 sm:opacity-80 md:opacity-90 transition-opacity"
       >
         <img 
-          src="/images/hero-figure-2.png" 
-          alt="Concept Art Anatomical Study" 
-          className="w-full h-auto object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)] contrast-110 brightness-95 hover:scale-105 transition-transform duration-700 pointer-events-none border-0"
+          src="/images/hero-figure-2.webp" 
+          alt={t("Estudio anatómico de arte conceptual", "Concept Art Anatomical Study")} 
+          decoding="async"
+          fetchPriority="high"
+          className="w-full h-auto object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] contrast-110 brightness-95 pointer-events-none border-0"
         />
       </div>
 

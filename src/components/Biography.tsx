@@ -117,11 +117,9 @@ export default function Biography() {
               </div>
 
               {/* Glassmorphism Skills & Specializations Card */}
-              <div className="mt-10 glass-panel p-6 sm:p-8 rounded-3xl relative overflow-hidden backdrop-blur-2xl bg-white/[0.08] border border-white/25 shadow-[0_24px_60px_rgba(28,14,20,0.5),inset_0_1.5px_1px_rgba(255,255,255,0.4)]">
-                {/* Physical Glass Specular Reflections */}
+              <div className="mt-10 glass-panel p-6 sm:p-8 rounded-3xl relative overflow-hidden bg-white/[0.08] border border-white/25 shadow-[0_24px_60px_rgba(28,14,20,0.5),inset_0_1.5px_1px_rgba(255,255,255,0.4)]">
+                {/* Physical Glass Specular Reflection */}
                 <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/60 to-transparent pointer-events-none z-20" aria-hidden="true" />
-                <div className="absolute -top-[100%] -left-[50%] w-[200%] h-[200%] pointer-events-none rotate-12 bg-gradient-to-b from-white/[0.07] via-transparent to-transparent z-0" aria-hidden="true" />
-                <div className="absolute top-0 right-0 w-44 h-44 bg-[#B8C5A8]/10 rounded-full blur-2xl pointer-events-none" aria-hidden="true" />
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative z-10">
                   <div className="space-y-7">
@@ -155,7 +153,7 @@ export default function Biography() {
                           contentStyle={{ backgroundColor: 'rgba(56, 30, 38, 0.95)', borderColor: '#B8C5A8', color: '#faf7f2', borderRadius: '12px' }}
                           itemStyle={{ color: '#B8C5A8' }}
                         />
-                        <Radar name="Skills" dataKey="A" stroke="#B8C5A8" fill="#B8C5A8" fillOpacity={0.35} />
+                        <Radar name={t("Habilidades", "Skills")} dataKey="A" stroke="#B8C5A8" fill="#B8C5A8" fillOpacity={0.35} />
                       </RadarChart>
                     </ResponsiveContainer>
                   </div>
@@ -261,9 +259,9 @@ export default function Biography() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10 relative z-10">
-                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-white/[0.08] text-bone border border-white/10">Portadas de Libros</span>
-                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-white/[0.08] text-bone border border-white/10">Ilustración Editorial</span>
-                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-white/[0.08] text-bone border border-white/10">Comisiones</span>
+                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-white/[0.08] text-bone border border-white/10">{t("Portadas de Libros", "Book Covers")}</span>
+                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-white/[0.08] text-bone border border-white/10">{t("Ilustración Editorial", "Editorial Illustration")}</span>
+                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-white/[0.08] text-bone border border-white/10">{t("Comisiones", "Commissions")}</span>
                 </div>
               </div>
 
@@ -298,8 +296,8 @@ export default function Biography() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#B8C5A8]/20 relative z-10">
-                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-[#25311f]/90 text-[#faf7f2] border border-[#B8C5A8]/30">Personajes</span>
-                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-[#25311f]/90 text-[#faf7f2] border border-[#B8C5A8]/30">Entornos & Props</span>
+                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-[#25311f]/90 text-[#faf7f2] border border-[#B8C5A8]/30">{t("Personajes", "Characters")}</span>
+                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-[#25311f]/90 text-[#faf7f2] border border-[#B8C5A8]/30">{t("Entornos & Props", "Environments & Props")}</span>
                   <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-[#25311f]/90 text-[#faf7f2] border border-[#B8C5A8]/30">Photoshop</span>
                   <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-[#25311f]/90 text-[#faf7f2] border border-[#B8C5A8]/30">Procreate</span>
                 </div>
@@ -326,8 +324,8 @@ export default function Biography() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10 relative z-10">
-                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-white/[0.08] text-bone border border-white/10">Representación</span>
-                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-white/[0.08] text-bone border border-white/10">Orientación Artística</span>
+                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-white/[0.08] text-bone border border-white/10">{t("Representación", "Representation")}</span>
+                  <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-white/[0.08] text-bone border border-white/10">{t("Orientación Artística", "Artistic Guidance")}</span>
                   <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-white/[0.08] text-bone border border-white/10">AULA Madrid</span>
                 </div>
               </div>
@@ -392,7 +390,7 @@ export default function Biography() {
                     </span>
                   </div>
                   <div className="text-xs uppercase tracking-wider text-[#B8C5A8] font-mono font-semibold mb-2">
-                    Universidad de Granada
+                    {t("Universidad de Granada", "University of Granada")}
                   </div>
                   <p className="text-sm text-bone-muted font-normal leading-relaxed font-sans">
                     {t(
@@ -501,7 +499,7 @@ export default function Biography() {
                     >
                       <img 
                         src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=500&auto=format&fit=crop" 
-                        alt="Obra galardonada Plaza Berrocal"
+                        alt={t("Obra galardonada Plaza Berrocal", "Award-winning artwork Plaza Berrocal")}
                         className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-black/40 group-hover/thumb:bg-black/15 transition-colors flex items-center justify-center">
@@ -566,7 +564,7 @@ export default function Biography() {
                     >
                       <img 
                         src="https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=500&auto=format&fit=crop" 
-                        alt="Ilustración Ganadora Speed Painting 2022"
+                        alt={t("Ilustración Ganadora Speed Painting 2022", "Winning Illustration Speed Painting 2022")}
                         className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-black/40 group-hover/thumb:bg-black/15 transition-colors flex items-center justify-center">

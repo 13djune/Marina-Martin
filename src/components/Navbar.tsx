@@ -92,7 +92,7 @@ export default function Navbar() {
             href="#" 
             onClick={(e) => handleNavClick(e, '#')}
             className="text-lg sm:text-xl md:text-2xl font-bold tracking-tighter uppercase border-b-2 border-[#B8C5A8] pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8] text-[#faf7f2] hover:text-[#ffd8dc] transition-colors"
-            aria-label="Marina Martín Prieto · Inicio"
+            aria-label={t("Marina Martín Prieto · Inicio", "Marina Martín Prieto · Home")}
           >
             MARINA • MARTÍN PRIETO
           </a>
@@ -114,7 +114,7 @@ export default function Navbar() {
               onClick={toggleLang}
               className="flex items-center gap-1.5 transition-colors ml-2 border border-white/25 hover:border-[#ffd8dc] px-3.5 min-h-[44px] rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8] cursor-pointer font-bold text-[#faf7f2] backdrop-blur-md bg-white/10 hover:bg-white/20"
               aria-label={lang === 'es' ? 'Cambiar idioma a Inglés (EN)' : 'Switch language to Spanish (ES)'}
-              title={lang === 'es' ? 'Cambiar a English' : 'Cambiar a Español'}
+              title={lang === 'es' ? 'Cambiar a Inglés' : 'Switch to Spanish'}
             >
               <Globe size={14} className="text-[#B8C5A8]" aria-hidden="true" />
               <span className={`text-[11px] font-mono ${lang === 'es' ? 'text-[#B8C5A8] font-black underline underline-offset-2' : 'text-white/60 hover:text-[#ffd8dc]'}`}>ES</span>
@@ -281,10 +281,10 @@ export default function Navbar() {
                   <a
                     href="#contact"
                     onClick={(e) => handleNavClick(e, '#contact')}
-                    className="flex items-center justify-center gap-2 p-3 rounded-xl bg-[#faf7f2] hover:bg-[#B8C5A8] text-xs font-mono uppercase tracking-wider text-[#263120] font-black transition-all active:scale-95 shadow-md"
+                    className="flex items-center justify-center gap-2 p-3 rounded-xl bg-[#faf7f2] hover:bg-[#B8C5A8] text-xs font-mono uppercase tracking-wider text-[#263120] hover:text-[#263120] font-black transition-all active:scale-95 shadow-md"
                   >
-                    <span>{t("CONTACTO", "CONTACT")}</span>
-                    <ArrowRight size={14} />
+                    <span className="text-[#263120]">{t("CONTACTO", "CONTACT")}</span>
+                    <ArrowRight size={14} className="text-[#263120]" />
                   </a>
                 </div>
 

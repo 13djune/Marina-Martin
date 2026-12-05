@@ -1,237 +1,210 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
+const INTERACTIVE_SELECTOR =
+  'a, button, input, textarea, select, [role="button"], .cursor-pointer';
+
+/**
+ * Zero-React-rerender GPU-accelerated Custom Cursor.
+ * - Updates transforms strictly via DOM refs (never overwritten by React re-renders).
+ * - Uses delta-time-normalized exponential smoothing for identical feel on 60Hz–144Hz displays.
+ * - Automatically pauses requestAnimationFrame when idle to consume 0% CPU.
+ */
 export default function CustomCursor() {
-  const [isHovering, setIsHovering] = useState(false);
-  const [isClicking, setIsClicking] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-
   const dotRef = useRef<HTMLDivElement>(null);
   const trailRef = useRef<HTMLDivElement>(null);
-
-  // Mouse coordinates
-  const mouse = useRef({ x: -100, y: -100 });
-  const prevMouse = useRef({ x: -100, y: -100 });
-
-  // Physics positions
-  const dot = useRef({ x: -100, y: -100 });
-  const trail = useRef({ x: -100, y: -100 });
-
-  // Directional physics: angle & gentle deformation
-  const angle = useRef(0);
-  const targetAngle = useRef(0);
-  const stretch = useRef(1);
-  const squash = useRef(1);
-
-  const isHoveringRef = useRef(false);
-  isHoveringRef.current = isHovering;
-
-  const isClickingRef = useRef(false);
-  isClickingRef.current = isClicking;
+  const starPathRef = useRef<SVGPathElement>(null);
+  const auraCircleRef = useRef<SVGCircleElement>(null);
 
   useEffect(() => {
-    // Only enable on devices with a fine pointer (mouse / trackpad)
-    if (window.matchMedia('(pointer: coarse)').matches) {
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       return;
     }
 
-    const onMouseMove = (e: MouseEvent) => {
-      mouse.current.x = e.clientX;
-      mouse.current.y = e.clientY;
-      if (!isVisible) {
-        setIsVisible(true);
-        dot.current.x = e.clientX;
-        dot.current.y = e.clientY;
-        trail.current.x = e.clientX;
-        trail.current.y = e.clientY;
-        prevMouse.current.x = e.clientX;
-        prevMouse.current.y = e.clientY;
+    const dotEl = dotRef.current;
+    const trailEl = trailRef.current;
+    if (!dotEl || !trailEl) return;
+
+    let mouseX = -100;
+    let mouseY = -100;
+    let trailX = -100;
+    let trailY = -100;
+    let isVisible = false;
+    let isHovering = false;
+    let isClicking = false;
+    let rafId: number | null = null;
+    let lastTime = 0;
+
+    const applyVisualState = () => {
+      const opacity = isVisible ? '1' : '0';
+      dotEl.style.opacity = opacity;
+      trailEl.style.opacity = isVisible ? (isHovering ? '0.92' : '0.7') : '0';
+
+      if (starPathRef.current) {
+        starPathRef.current.setAttribute('fill', isHovering ? '#ffffff' : '#B8C5A8');
       }
+      if (auraCircleRef.current) {
+        auraCircleRef.current.setAttribute('fill-opacity', isHovering ? '0.45' : '0.26');
+      }
+
+      trailEl.dataset.hover = isHovering ? 'true' : 'false';
+      dotEl.dataset.hover = isHovering ? 'true' : 'false';
     };
 
-    const onMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (!target) return;
-      const shouldHover = Boolean(
-        target.tagName.toLowerCase() === 'button' ||
-        target.tagName.toLowerCase() === 'a' ||
-        target.closest('button') ||
-        target.closest('a') ||
-        target.classList?.contains('cursor-pointer') ||
-        target.closest('.cursor-pointer') ||
-        target.getAttribute?.('role') === 'button' ||
-        target.tagName.toLowerCase() === 'input' ||
-        target.tagName.toLowerCase() === 'textarea'
-      );
-      if (isHoveringRef.current !== shouldHover) {
-        setIsHovering(shouldHover);
-      }
-    };
+    const tick = (now: number) => {
+      rafId = null;
+      if (!isVisible) return;
 
-    const onMouseDown = () => setIsClicking(true);
-    const onMouseUp = () => setIsClicking(false);
-    const onMouseLeave = () => setIsVisible(false);
-    const onMouseEnter = () => setIsVisible(true);
+      const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+      lastTime = now;
 
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-    window.addEventListener('mouseover', onMouseOver, { passive: true });
-    window.addEventListener('mousedown', onMouseDown);
-    window.addEventListener('mouseup', onMouseUp);
-    document.addEventListener('mouseleave', onMouseLeave);
-    document.addEventListener('mouseenter', onMouseEnter);
+      // Frame-rate independent exponential smoothing
+      const followRate = isHovering ? 22 : 15;
+      const alpha = 1 - Math.exp(-followRate * dt);
+      trailX += (mouseX - trailX) * alpha;
+      trailY += (mouseY - trailY) * alpha;
 
-    let animationFrameId: number;
+      const clickScale = isClicking ? 0.86 : 1;
+      const dotScale = (isHovering ? 1.18 : 1) * clickScale;
+      const trailScale = (isHovering ? 1.45 : 1) * clickScale;
 
-    // Smooth, controlled 120Hz RAF Physics Loop
-    const renderPhysics = (time: number) => {
-      const hovering = isHoveringRef.current;
-      const clicking = isClickingRef.current;
+      dotEl.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(${dotScale})`;
+      trailEl.style.transform = `translate3d(${trailX.toFixed(2)}px, ${trailY.toFixed(2)}px, 0) translate(-50%, -50%) scale(${trailScale})`;
 
-      // Calculate instantaneous mouse delta (velocity)
-      const vx = mouse.current.x - prevMouse.current.x;
-      const vy = mouse.current.y - prevMouse.current.y;
-      prevMouse.current.x = mouse.current.x;
-      prevMouse.current.y = mouse.current.y;
-
-      const speed = Math.hypot(vx, vy);
-
-      // 1. Inner core dot follows cursor directly for crisp responsiveness
-      dot.current.x = mouse.current.x;
-      dot.current.y = mouse.current.y;
-
-      if (hovering) {
-        // IN HOVER:
-        // Outer circle snaps statically right to the cursor position (no outward runaway drift!)
-        trail.current.x += (mouse.current.x - trail.current.x) * 0.35;
-        trail.current.y += (mouse.current.y - trail.current.y) * 0.35;
-
-        // Reset stretch and angle smoothly to neutral
-        stretch.current += (1 - stretch.current) * 0.2;
-        squash.current += (1 - squash.current) * 0.2;
-        targetAngle.current = 0;
-        angle.current += (0 - angle.current) * 0.15;
-
-        // Very subtle, calm organic breathing (2.5% breathing wave)
-        const organicBreath = 1 + Math.sin(time * 0.0035) * 0.025;
-        const clickScale = clicking ? 0.88 : 1;
-
-        if (dotRef.current) {
-          dotRef.current.style.transform = `translate3d(${dot.current.x}px, ${dot.current.y}px, 0) translate(-50%, -50%) scale(${clickScale})`;
-        }
-
-        if (trailRef.current) {
-          trailRef.current.style.transform = `translate3d(${trail.current.x}px, ${trail.current.y}px, 0) translate(-50%, -50%) scale(${organicBreath * clickScale})`;
-        }
+      // Keep running only while trail is still catching up
+      const distSq = (mouseX - trailX) ** 2 + (mouseY - trailY) ** 2;
+      if (distSq > 0.08) {
+        rafId = requestAnimationFrame(tick);
       } else {
-        // IN REGULAR MOVEMENT:
-        // Smooth controlled follow (calm lerp, no runaway swings)
-        trail.current.x += (mouse.current.x - trail.current.x) * 0.22;
-        trail.current.y += (mouse.current.y - trail.current.y) * 0.22;
-
-        // Directional angle only updates when moving meaningfully (> 1.2px)
-        if (speed > 1.2) {
-          const rad = Math.atan2(vy, vx);
-          targetAngle.current = rad * (180 / Math.PI);
-        }
-
-        // Shortest arc angle interpolation
-        let angleDiff = targetAngle.current - angle.current;
-        while (angleDiff < -180) angleDiff += 360;
-        while (angleDiff > 180) angleDiff -= 360;
-        angle.current += angleDiff * 0.15;
-
-        // Controlled, refined stretch (capped at 1.22 max, subtle organic fluid droplet)
-        const targetStretch = 1 + Math.min(speed * 0.012, 0.22);
-        stretch.current += (targetStretch - stretch.current) * 0.18;
-        squash.current = 1 / Math.sqrt(stretch.current);
-
-        const clickScale = clicking ? 0.85 : 1;
-
-        if (dotRef.current) {
-          dotRef.current.style.transform = `translate3d(${dot.current.x}px, ${dot.current.y}px, 0) translate(-50%, -50%) rotate(${angle.current}deg) scale(${stretch.current * clickScale}, ${squash.current * clickScale})`;
-        }
-
-        if (trailRef.current) {
-          const outerStretch = 1 + (stretch.current - 1) * 1.15;
-          const outerSquash = 1 / Math.sqrt(outerStretch);
-          trailRef.current.style.transform = `translate3d(${trail.current.x}px, ${trail.current.y}px, 0) translate(-50%, -50%) rotate(${angle.current}deg) scale(${outerStretch * clickScale}, ${outerSquash * clickScale})`;
-        }
+        // Snap cleanly to final rest position and sleep until next mousemove
+        trailX = mouseX;
+        trailY = mouseY;
+        trailEl.style.transform = `translate3d(${trailX}px, ${trailY}px, 0) translate(-50%, -50%) scale(${trailScale})`;
+        lastTime = 0;
       }
-
-      animationFrameId = requestAnimationFrame(renderPhysics);
     };
 
-    animationFrameId = requestAnimationFrame(renderPhysics);
+    const scheduleTick = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      if (!isVisible) {
+        isVisible = true;
+        trailX = mouseX;
+        trailY = mouseY;
+        applyVisualState();
+      }
+
+      // Immediate zero-latency inner dot update directly in pointermove
+      const clickScale = isClicking ? 0.86 : 1;
+      const dotScale = (isHovering ? 1.18 : 1) * clickScale;
+      dotEl.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(${dotScale})`;
+
+      scheduleTick();
+    };
+
+    const onPointerOver = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      const target = e.target as Element | null;
+      const nextHover = Boolean(target && target.closest(INTERACTIVE_SELECTOR));
+      if (nextHover !== isHovering) {
+        isHovering = nextHover;
+        applyVisualState();
+        scheduleTick();
+      }
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      isClicking = true;
+      scheduleTick();
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      isClicking = false;
+      scheduleTick();
+    };
+
+    const onMouseLeave = () => {
+      isVisible = false;
+      applyVisualState();
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastTime = 0;
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerover', onPointerOver, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('pointerup', onPointerUp, { passive: true });
+    document.addEventListener('mouseleave', onMouseLeave);
 
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('mouseover', onMouseOver);
-      window.removeEventListener('mousedown', onMouseDown);
-      window.removeEventListener('mouseup', onMouseUp);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerover', onPointerOver);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
       document.removeEventListener('mouseleave', onMouseLeave);
-      document.removeEventListener('mouseenter', onMouseEnter);
-      cancelAnimationFrame(animationFrameId);
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, [isVisible]);
-
-  if (!isVisible) return null;
+  }, []);
 
   return (
     <>
-      {/* Primary Inner Core Luminous Destello / Crystal Flare */}
+      {/* Inner Core Luminous Flare — GPU-only transform, no filter drop-shadow thrashing */}
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 pointer-events-none z-[100] hidden md:block will-change-transform"
-        style={{
-          transform: `translate3d(-100px, -100px, 0) translate(-50%, -50%)`,
-        }}
+        className="fixed top-0 left-0 pointer-events-none z-[120] hidden md:block will-change-transform opacity-0 transition-opacity duration-150"
+        aria-hidden="true"
       >
-        <div className={`relative flex items-center justify-center transition-transform duration-200 ${
-          isHovering ? 'scale-125' : 'scale-100'
-        }`}>
-          {/* 4-point radiant flare / destello with light rays and soft crystal glow */}
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="filter drop-shadow-[0_0_8px_rgba(184,197,168,0.95)] drop-shadow-[0_0_2px_rgba(255,255,255,0.9)]"
-            aria-hidden="true"
-          >
-            {/* Ambient soft glow aura */}
-            <circle cx="12" cy="12" r="5" fill="#B8C5A8" fillOpacity={isHovering ? 0.45 : 0.3} />
-            
-            {/* 4-point Primary Destello starburst rays */}
-            <path
-              d="M12 0.5 Q12 12 0.5 12 Q12 12 12 23.5 Q12 12 23.5 12 Q12 12 12 0.5 Z"
-              fill={isHovering ? "#ffffff" : "#B8C5A8"}
-            />
-            
-            {/* Secondary diagonal micro-glint rays */}
-            <path
-              d="M12 4.5 Q12 12 4.5 12 Q12 12 12 19.5 Q12 12 19.5 12 Q12 12 12 4.5 Z"
-              fill="#ffffff"
-              fillOpacity="0.45"
-              transform="rotate(45 12 12)"
-            />
-
-            {/* Intense white center point */}
-            <circle cx="12" cy="12" r="1.8" fill="#ffffff" />
-          </svg>
-        </div>
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <radialGradient id="cursor-core-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.85" />
+              <stop offset="45%" stopColor="#B8C5A8" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#B8C5A8" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <circle ref={auraCircleRef} cx="12" cy="12" r="9.5" fill="url(#cursor-core-glow)" fillOpacity="0.26" />
+          <path
+            ref={starPathRef}
+            d="M12 1.5 Q12 12 1.5 12 Q12 12 12 22.5 Q12 12 22.5 12 Q12 12 12 1.5 Z"
+            fill="#B8C5A8"
+          />
+          <path
+            d="M12 5 Q12 12 5 12 Q12 12 12 19 Q12 12 19 12 Q12 12 12 5 Z"
+            fill="#ffffff"
+            fillOpacity="0.45"
+            transform="rotate(45 12 12)"
+          />
+          <circle cx="12" cy="12" r="1.8" fill="#ffffff" />
+        </svg>
       </div>
 
-      {/* Secondary Outer Organic Aura Ring */}
+      {/* Outer Ring — lightweight border/background only (zero backdrop-blur) */}
       <div
         ref={trailRef}
-        className={`fixed top-0 left-0 pointer-events-none z-[100] hidden md:block will-change-transform transition-[width,height,border-color,border-radius,background-color,opacity] duration-250 ${
-          isHovering
-            ? 'w-14 h-14 border border-[#B8C5A8] bg-[#B8C5A8]/15 backdrop-blur-[1px] opacity-95 rounded-[46%_54%_52%_48%_/_50%_48%_52%_50%]'
-            : 'w-9 h-9 border border-[#B8C5A8]/60 shadow-[0_0_15px_rgba(184,197,168,0.4)] opacity-75 rounded-[58%_42%_52%_48%_/_48%_52%_48%_52%]'
-        }`}
-        style={{
-          transform: `translate3d(-100px, -100px, 0) translate(-50%, -50%)`,
-        }}
+        className="fixed top-0 left-0 pointer-events-none z-[119] hidden md:block will-change-transform opacity-0 w-9 h-9 rounded-full border border-[#B8C5A8]/65 data-[hover=true]:border-[#B8C5A8] data-[hover=true]:bg-[#B8C5A8]/15 transition-[opacity,background-color,border-color] duration-150"
+        aria-hidden="true"
       />
     </>
   );

@@ -217,15 +217,15 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[95] bg-black/96 backdrop-blur-3xl flex flex-col justify-between overflow-hidden select-none"
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-[95] bg-black/97 flex flex-col justify-between overflow-hidden select-none"
       onClick={handleBackdropClick}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
     >
       {/* Top Floating Control Bar */}
       <header 
-        className="relative z-50 w-full px-4 sm:px-6 py-3 pt-[max(env(safe-area-inset-top),0.75rem)] flex items-center justify-between border-b border-white/10 bg-black/70 backdrop-blur-xl shrink-0"
+        className="relative z-50 w-full px-4 sm:px-6 py-3 pt-[max(env(safe-area-inset-top),0.75rem)] flex items-center justify-between border-b border-white/10 bg-black/85 shrink-0"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left: Project title & metadata info */}
@@ -235,7 +235,7 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
           </div>
           <div className="flex flex-col">
             <span className="text-[10px] font-mono tracking-widest text-bone-muted uppercase">
-              {sketchbookVol || 'ARCHIVADO'} · {year || '2024'}
+              {sketchbookVol || t('ARCHIVADO', 'ARCHIVED')} · {year || '2024'}
             </span>
             <h3 className="text-xs sm:text-sm font-serif italic font-bold text-bone truncate max-w-[200px] sm:max-w-md">
               {t(titleEs, titleEn)}
@@ -287,7 +287,7 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
               x: isDragging ? { duration: 0 } : { duration: 0.22 },
               y: isDragging ? { duration: 0 } : { duration: 0.22 },
             }}
-            className="relative flex items-center justify-center rounded-xl overflow-hidden border border-white/15 shadow-[0_20px_70px_rgba(0,0,0,0.9)] bg-black/90 max-w-[92vw] max-h-[76vh]"
+            className="relative flex items-center justify-center rounded-xl overflow-hidden border border-white/20 shadow-[0_20px_70px_rgba(0,0,0,0.9)] bg-[#fdfbf7] p-2 sm:p-3 max-w-[94vw] max-h-[80vh]"
           >
             <img 
               src={getOptimizedImageUrl(imageUrl, 2400, 88)} 

@@ -23,7 +23,7 @@ export default function Footer() {
               target="_blank" 
               rel="noopener noreferrer" 
               className="text-[#B8C5A8] hover:text-[#ffd8dc] font-semibold transition-colors min-h-[44px] flex items-center px-1 underline decoration-[#B8C5A8]/50 hover:decoration-[#ffd8dc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8]"
-              aria-label="Instagram de Marina Martín Prieto (abre en pestaña nueva)"
+              aria-label={t("Instagram de Marina Martín Prieto (abre en pestaña nueva)", "Marina Martín Prieto's Instagram (opens in new tab)")}
             >
               Instagram ↗
             </a>
@@ -32,12 +32,12 @@ export default function Footer() {
               target="_blank" 
               rel="noopener noreferrer" 
               className="text-[#B8C5A8] hover:text-[#ffd8dc] font-semibold transition-colors min-h-[44px] flex items-center px-1 underline decoration-[#B8C5A8]/50 hover:decoration-[#ffd8dc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8]"
-              aria-label="LinkedIn de Marina Martín Prieto (abre en pestaña nueva)"
+              aria-label={t("LinkedIn de Marina Martín Prieto (abre en pestaña nueva)", "Marina Martín Prieto's LinkedIn (opens in new tab)")}
             >
               LinkedIn ↗
             </a>
           </div>
-          <div className="text-[#B8C5A8] font-bold">{t("Concept Artist", "Concept Artist")}</div>
+          <div className="text-[#B8C5A8] font-bold">{t("Artista Conceptual", "Concept Artist")}</div>
         </div>
       </div>
     </footer>
