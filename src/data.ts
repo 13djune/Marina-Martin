@@ -92,6 +92,7 @@ export interface Project {
   year: string;
   imageUrl: string;
   coverPosition?: string;
+  categoryCovers?: Partial<Record<ProjectSectionTag, { imageUrl: string; coverPosition?: string }>>;
   descriptionEs: string;
   descriptionEn: string;
   tags: string[];
@@ -475,6 +476,16 @@ export const galleryItems: Project[] = [
     year: "2024",
     imageUrl: "/assets/aistudio/pino_01_8483b60a.webp",
     coverPosition: "50% 50%",
+    categoryCovers: {
+      character: {
+        imageUrl: "/assets/aistudio/ilustracion_freya_cf8ca32a.webp",
+        coverPosition: "50% 48%",
+      },
+      environment: {
+        imageUrl: "/assets/aistudio/pino_01_8483b60a.webp",
+        coverPosition: "50% 50%",
+      },
+    },
     descriptionEs: "Desarrollo visual para Solsticio de invierno, abarcando el diseño integral de Freya —desde la exploración de siluetas y rasgos faciales hasta su ilustración de personaje— junto al diseño de entornos nevados costeros desde thumbnails hasta el paisaje final.",
     descriptionEn: "Visual development for Winter Solstice, covering Freya's full character design—from silhouette exploration and facial studies to character illustration—alongside snowy coastal environment design from thumbnails to the final landscape.",
     tags: ["Personajes", "Entornos", "Solsticio de invierno", "Freya", "Concept Art"],
@@ -693,239 +704,195 @@ export const galleryItems: Project[] = [
   },
   {
     id: 3,
-    titleEs: "Sanctum Cubierto",
-    titleEn: "Overgrown Sanctorum",
-    categoryEs: "Diseño de Entorno",
-    categoryEn: "Environment",
-    projectTypeEs: "Ilustración de Entorno",
-    projectTypeEn: "Environment Illustration",
-    roleEs: "Artista de Entornos",
-    roleEn: "Environment Artist",
-    tools: "Unreal Engine, Maya",
-    year: "2023",
-    imageUrl: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2940&auto=format&fit=crop",
-    descriptionEs: "La naturaleza reclama los templos olvidados, convirtiendo arcos de piedra en esculturas de raíces retorcidas.",
-    descriptionEn: "Nature reclaims the forgotten temples, turning stone arches into twisted root sculptures.",
-    tags: ["Environment", "Ruins", "Nature", "Atmospheric"],
-    sketchbookVol: "LIBRO III · EXP. 08",
-    coverColor: "#17221b",
-    spineColor: "#0d1611",
-    accentColor: "#10b981",
+    titleEs: "Templo abandonado",
+    titleEn: "Abandoned Temple",
+    categoryEs: "Diseño de Entornos",
+    categoryEn: "Environment Design",
+    projectTypeEs: "Arte Conceptual · Diseño de Entornos",
+    projectTypeEn: "Concept Art · Environment Design",
+    filterCategories: ["environment"],
+    roleEs: "Concept Artist de Entornos",
+    roleEn: "Environment Concept Artist",
+    tools: "Photoshop, Procreate",
+    year: "2024",
+    imageUrl: "/assets/aistudio/templo_04_cd37f2b2.webp",
+    coverPosition: "48% 50%",
+    descriptionEs: "Desarrollo visual de un templo gótico subterráneo abandonado, explorando desde thumbnails de luz y color hasta el diseño arquitectónico interior, las puertas rituales y la integración progresiva de vegetación y cristales luminiscentes.",
+    descriptionEn: "Visual development of an abandoned subterranean gothic temple, spanning lighting and color thumbnails, interior architectural layout, ritual doors, and the gradual overgrowth of foliage and luminescent crystals.",
+    tags: ["Entornos", "Arquitectura", "Templo abandonado", "Concept Art", "Iluminación"],
+    sketchbookVol: "LIBRO III · EXP. 03",
+    coverColor: "#112224",
+    spineColor: "#0a1517",
+    accentColor: "#2dd4bf",
     palette: [
-      { nameEs: "Musgo Fósil", nameEn: "Fossil Moss", hex: "#2b4c36" },
-      { nameEs: "Piedra de Catedral", nameEn: "Cathedral Stone", hex: "#4b5563" },
-      { nameEs: "Filtración Solar", nameEn: "Solar Leak", hex: "#fde047" },
-      { nameEs: "Tierra Virgen", nameEn: "Virgin Earth", hex: "#29211a" }
+      { nameEs: "Luz Esmeralda", nameEn: "Emerald Glow", hex: "#2be3c6" },
+      { nameEs: "Piedra Musgosa", nameEn: "Mossy Stone", hex: "#1d4b4a" },
+      { nameEs: "Cristal Amatista", nameEn: "Amethyst Crystal", hex: "#d296dd" },
+      { nameEs: "Sombra de Cripta", nameEn: "Crypt Shadow", hex: "#152427" }
     ],
-    techniqueEs: "Composición basada en la arquitectura cisterciense francesa, con pasadas de luz godrays simuladas en motor 3D y sobrepintura al temple.",
-    techniqueEn: "Composition grounded in French Cistercian architecture, with simulated godray lighting passes in 3D and tempera overpainting.",
-    notesEs: "El silencio debe poder olerse. La piedra fría contrastada con el musgo mullido evoca siglos de quietud ininterrumpida.",
-    notesEn: "The silence should be palpable. Cold stone against soft moss evokes centuries of uninterrupted stillness.",
+    techniqueEs: "Exploración inicial mediante thumbnails de valores y color, construcción arquitectónica en línea y pintura digital por capas separando piedra, iluminación ambiental y vegetación orgánica.",
+    techniqueEn: "Initial exploration through value and color thumbnails, linear architectural drafting, and layered digital painting separating stone, ambient lighting, and organic foliage.",
+    notesEs: "El contraste entre la luz fría verdosa que desciende por la brecha superior y el resplandor amatista de los cristales y cirios guía la mirada a través de la nave y la entrada del santuario.",
+    notesEn: "The contrast between cold emerald light pouring down the upper breach and the amethyst glow of crystals and candles guides the eye through the nave and sanctuary entrance.",
     processImages: [
-      { 
-        url: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2940&auto=format&fit=crop", 
-        labelEs: "Estudio Lumínico Final", 
-        labelEn: "Final Light Study",
-        hotspots: [
-          { x: 35, y: 60, titleEs: "Ruinas Antiguas", titleEn: "Ancient Ruins", descriptionEs: "Detalle del musgo creciendo en la arquitectura de piedra.", descriptionEn: "Detail of moss growing on the stone architecture." },
-          { x: 70, y: 45, titleEs: "Luz Filtrada", titleEn: "Filtered Light", descriptionEs: "Efecto de rayos de sol penetrando el denso dosel.", descriptionEn: "Effect of sunbeams penetrating the dense canopy." }
-        ]
+      {
+        url: "/assets/aistudio/templo_01_145a0328.webp",
+        labelEs: "Thumbnails",
+        labelEn: "Thumbnails"
+      },
+      {
+        url: "/assets/aistudio/templo_02_30bd8ae1.webp",
+        labelEs: "Vista general — Boceto",
+        labelEn: "General View — Sketch"
+      },
+      {
+        url: "/assets/aistudio/templo_04_cd37f2b2.webp",
+        labelEs: "Vista general — Vegetación",
+        labelEn: "General View — Vegetation"
+      },
+      {
+        url: "/assets/aistudio/templo_entrada_02_3da6bda8.webp",
+        labelEs: "Vista entrada",
+        labelEn: "Entrance View"
       }
     ],
     // =========================================================================
-    // CONFIGURACIÓN PÁGINA A PÁGINA: SANCTUM CUBIERTO
-    // Edita aquí directamente textos, imágenes, citas, notas y hotspots
+    // SECUENCIA DE LÁMINAS: TEMPLO ABANDONADO (PÁGS. 1–7 ENTORNOS)
     // =========================================================================
-    sketchbookPages: {
-      page00: {
-        pageNumber: "PÁG. 00",
-        sectionHeaderEs: "BÚSQUEDA DE SILUETAS",
-        sectionHeaderEn: "SILHOUETTE EXPLORATION",
-        subHeaderEs: "ESTRUCTURA ARQUITECTÓNICA & MASAS",
-        subHeaderEn: "ARCHITECTURAL STRUCTURE & MASSING",
-        titleEs: "«Sanctum Cubierto» — Siluetas Arquitectónicas",
-        titleEn: "«Overgrown Sanctorum» — Architectural Silhouettes",
-        imageUrl: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2727&auto=format&fit=crop",
-        imageAltEs: "Estudio de siluetas de arcos y contrafuertes góticos",
-        imageAltEn: "Silhouette study of gothic arches and buttresses",
-        quoteEs: "Composición basada en la arquitectura cisterciense francesa y arcos de piedra gótica.",
-        quoteEn: "Composition grounded in French Cistercian architecture and gothic stone arches.",
-        notesTitleEs: "NOTAS DE ARQUITECTURA",
-        notesTitleEn: "ARCHITECTURE NOTES",
-        notesEs: "Equilibrio entre la geometría vertical del templo y el crecimiento orgánico desordenado de las raíces.",
-        notesEn: "Balance between vertical geometry of the temple and messy organic root growth.",
-        hotspots: [
-          { x: 45, y: 35, titleEs: "Arco Ojival", titleEn: "Pointed Arch", descriptionEs: "Estructura original gótica fracturada por el paso del tiempo.", descriptionEn: "Original gothic structure fractured by centuries of decay." }
-        ],
-        footerLeftEs: "Búsqueda de Siluetas · Sanctum Cubierto",
-        footerLeftEn: "Silhouette Exploration · Overgrown Sanctorum",
-        footerRightEs: "LIBRO III · EXP. 08",
-        footerRightEn: "BOOK III · EXP. 08"
-      },
-      page01: {
+    artworkPages: [
+      {
         pageNumber: "PÁG. 01",
-        sectionHeaderEs: "DISEÑO DE LOS ELEMENTOS",
-        sectionHeaderEn: "ENVIRONMENT ASSET DESIGN",
-        subHeaderEs: "EL ALTAR ENRAIZADO · ELEMENTO CENTRAL",
-        subHeaderEn: "THE ROOTED ALTAR · CENTRAL ASSET",
-        titleEs: "Sanctum Cubierto — El Altar Vegetal",
-        titleEn: "Overgrown Sanctorum — The Vegetal Altar",
-        imageUrl: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2940&auto=format&fit=crop",
-        imageAltEs: "Diseño del altar principal cubierto por vegetación",
-        imageAltEn: "Main altar design overgrown by wild flora",
-        notesTitleEs: "NOTAS DE ENTORNO: VEGETACIÓN",
-        notesTitleEn: "ENVIRONMENT NOTES: VEGETATION",
-        notesEs: "El silencio debe poder olerse. La piedra fría contrastada con el musgo mullido evoca siglos de quietud ininterrumpida.",
-        notesEn: "The silence should be palpable. Cold stone against soft moss evokes centuries of uninterrupted stillness.",
-        palette: [
-          { nameEs: "Musgo Fósil", nameEn: "Fossil Moss", hex: "#2b4c36" },
-          { nameEs: "Piedra de Catedral", nameEn: "Cathedral Stone", hex: "#4b5563" },
-          { nameEs: "Filtración Solar", nameEn: "Solar Leak", hex: "#fde047" },
-          { nameEs: "Tierra Virgen", nameEn: "Virgin Earth", hex: "#29211a" }
-        ],
-        hotspots: [
-          { x: 35, y: 60, titleEs: "Ruinas Antiguas", titleEn: "Ancient Ruins", descriptionEs: "Detalle del musgo creciendo en la arquitectura de piedra.", descriptionEn: "Detail of moss growing on the stone architecture." },
-          { x: 70, y: 45, titleEs: "Luz Filtrada", titleEn: "Filtered Light", descriptionEs: "Efecto de rayos de sol penetrando el denso dosel.", descriptionEn: "Effect of sunbeams penetrating the dense canopy." }
-        ],
-        footerLeftEs: "Diseño de Entornos · Sanctum Cubierto",
-        footerLeftEn: "Environment Design · Overgrown Sanctorum",
-        footerRightEs: "EXP. LIBRO III",
-        footerRightEn: "EXP. BOOK III"
-      },
-      page02: {
-        pageNumber: "PÁG. 02",
-        sectionHeaderEs: "DISEÑO DE ENTORNO",
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
         sectionHeaderEn: "ENVIRONMENT DESIGN",
-        subHeaderEs: "BOTÁNICA DE CATEDRAL & RAÍCES PARÁSITAS",
-        subHeaderEn: "CATHEDRAL BOTANY & PARASITIC ROOTS",
-        titleEs: "«Sanctum Cubierto» — Flora Rupestre",
-        titleEn: "«Overgrown Sanctorum» — Rock Flora",
-        imageUrl: "https://images.unsplash.com/photo-1550100136-e092101726f4?q=80&w=2800&auto=format&fit=crop",
-        imageAltEs: "Estudio de flora silvestre en los capiteles",
-        imageAltEn: "Wild flora study on cathedral capitals",
-        quoteEs: "La vegetación no destruye el santuario; se convierte en su nueva bóveda viva.",
-        quoteEn: "Vegetation does not destroy the sanctuary; it becomes its new living vault.",
-        hotspots: [
-          { x: 50, y: 40, titleEs: "Micelio & Líquenes", titleEn: "Mycelium & Lichen", descriptionEs: "Variedad de especies adaptadas a la oscuridad húmeda del templo.", descriptionEn: "Variety of species adapted to the temple's damp darkness." }
-        ],
-        notesTitleEs: "ESTUDIO DE PROPAGACIÓN",
-        notesTitleEn: "PROPAGATION STUDY",
-        notesEs: "Texturizado de esporas y humedad condensada sobre los capiteles labrados.",
-        notesEn: "Texturing of spores and condensed dampness on carved capitals.",
-        footerLeftEs: "Diseño de Entorno · Botánica",
-        footerLeftEn: "Environment Design · Botany",
-        footerRightEs: "LÁMINA 01",
-        footerRightEn: "PLATE 01"
+        subHeaderEs: "EXPLORACIÓN DE VALORES & COLOR",
+        subHeaderEn: "VALUE & COLOR EXPLORATION",
+        titleEs: "✦ Thumbnails",
+        titleEn: "✦ Thumbnails",
+        imageUrl: "/assets/aistudio/templo_01_145a0328.webp",
+        imageAltEs: "Cuatro thumbnails de composición, valores y claves de color del templo abandonado",
+        imageAltEn: "Four composition, value, and color key thumbnails of the abandoned temple",
+        quoteEs: "Pruebas de encuadre, escala arquitectónica y atmósfera cromática entre turquesa y amatista.",
+        quoteEn: "Framing, architectural scale, and teal-versus-amethyst color mood explorations.",
+        categoryTags: ["environment"],
+        footerLeftEs: "Thumbnails",
+        footerLeftEn: "Thumbnails",
+        footerRightEs: "LÁMINA 01"
       },
-      page03: {
+      {
+        pageNumber: "PÁG. 02",
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "ARQUITECTURA INTERIOR · LÍNEA",
+        subHeaderEn: "INTERIOR ARCHITECTURE · LINEWORK",
+        titleEs: "Vista general — Boceto",
+        titleEn: "General View — Sketch",
+        imageUrl: "/assets/aistudio/templo_02_30bd8ae1.webp",
+        imageAltEs: "Boceto lineal en perspectiva elevada del interior del templo abandonado",
+        imageAltEn: "Elevated perspective line sketch of the abandoned temple interior",
+        quoteEs: "Construcción espacial de arcos ojivales, hornacinas, escalinata y cámara interior.",
+        quoteEn: "Spatial construction of pointed arches, alcoves, stairway, and inner chamber.",
+        categoryTags: ["environment"],
+        footerLeftEs: "Vista general — Boceto",
+        footerLeftEn: "General View — Sketch",
+        footerRightEs: "LÁMINA 02"
+      },
+      {
         pageNumber: "PÁG. 03",
-        sectionHeaderEs: "ILUSTRACIONES",
-        sectionHeaderEn: "ILLUSTRATIONS",
-        subHeaderEs: "LÁMINA I · EL ATRIO SUMERGIDO EN SOMBRAS",
-        subHeaderEn: "PLATE I · THE SHADOWED ATRIUM",
-        titleEs: "«Sanctum Cubierto» — Lámina I",
-        titleEn: "«Overgrown Sanctorum» — Plate I",
-        imageUrl: "https://images.unsplash.com/photo-1476231682828-37e571bc172f?q=80&w=2874&auto=format&fit=crop",
-        imageAltEs: "Atrio de la catedral en penumbra",
-        imageAltEn: "Cathedral atrium in dim shadow",
-        quoteEs: "La naturaleza reclama los templos olvidados, convirtiendo arcos de piedra en esculturas de raíces retorcidas.",
-        quoteEn: "Nature reclaims the forgotten temples, turning stone arches into twisted root sculptures.",
-        notesTitleEs: "COMPOSICIÓN LUMÍNICA",
-        notesTitleEn: "LIGHTING COMPOSITION",
-        notesEs: "Pasadas de luz godrays simuladas en motor 3D y sobrepintura al temple.",
-        notesEn: "Simulated godray lighting passes in 3D with tempera overpainting.",
-        hotspots: [
-          { x: 40, y: 50, titleEs: "Claroscuro Natural", titleEn: "Natural Chiaroscuro", descriptionEs: "Juego de volúmenes lumínicos entre el dosel vegetal y el suelo pétreo.", descriptionEn: "Interplay of light volumes between tree canopy and stone floor." }
-        ],
-        footerLeftEs: "Ilustraciones · Lámina I",
-        footerLeftEn: "Illustrations · Plate I",
-        footerRightEs: "LÁMINA 01 · MMP",
-        footerRightEn: "PLATE 01 · MMP"
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "ILUMINACIÓN & MATERIALES BASE",
+        subHeaderEn: "LIGHTING & BASE MATERIALS",
+        titleEs: "Vista general — Sin vegetación",
+        titleEn: "General View — No Vegetation",
+        imageUrl: "/assets/aistudio/templo_03_1173462b.webp",
+        imageAltEs: "Pintura de iluminación y piedra del interior del templo sin vegetación",
+        imageAltEn: "Lighting and stone pass of the temple interior without vegetation",
+        quoteEs: "Pase de color y luz cenital verde esmeralda contrastado con cristales violetas y cirios.",
+        quoteEn: "Color and overhead emerald light pass contrasted with violet crystals and candles.",
+        categoryTags: ["environment"],
+        footerLeftEs: "Vista general — Sin vegetación",
+        footerLeftEn: "General View — No Vegetation",
+        footerRightEs: "LÁMINA 03"
       },
-      page04: {
+      {
         pageNumber: "PÁG. 04",
-        sectionHeaderEs: "ILUSTRACIONES",
-        sectionHeaderEn: "ILLUSTRATIONS",
-        subHeaderEs: "LÁMINA II · LA NAVE CENTRAL ILUMINADA",
-        subHeaderEn: "PLATE II · THE ILLUMINATED NAVE",
-        titleEs: "«Sanctum Cubierto» — Lámina II",
-        titleEn: "«Overgrown Sanctorum» — Plate II",
-        imageUrl: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2940&auto=format&fit=crop",
-        imageAltEs: "Nave central bañada por luz solar",
-        imageAltEn: "Central nave bathed in solar rays",
-        quoteEs: "Rayos solares rasantes que penetran las grietas de la cúpula al atardecer.",
-        quoteEn: "Raking sunlight piercing dome fissures at twilight.",
-        notesTitleEs: "ATMÓSFERA VOLUMÉTRICA",
-        notesTitleEn: "VOLUMETRIC ATMOSPHERE",
-        notesEs: "Simulación de niebla baja y motas de polen en suspensión.",
-        notesEn: "Simulation of ground mist and suspended airborne pollen specs.",
-        hotspots: [
-          { x: 60, y: 35, titleEs: "Rayos de Dios (Godrays)", titleEn: "Godrays", descriptionEs: "Dispersión atmosférica volumétrica a través del polvo en suspensión.", descriptionEn: "Volumetric atmospheric scattering through suspended dust." }
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "VISTA GENERAL · ACABADO FINAL",
+        subHeaderEn: "GENERAL VIEW · FINAL PASS",
+        titleEs: "Vista general — Vegetación",
+        titleEn: "General View — Vegetation",
+        imageUrl: "/assets/aistudio/templo_04_cd37f2b2.webp",
+        imageAltEs: "Vista general terminada del templo abandonado cubierto de enredaderas y hojas",
+        imageAltEn: "Finished general view of the abandoned temple overgrown with vines and fallen leaves",
+        quoteEs: "Integración de enredaderas, hojas caídas y erosión orgánica reclamando la piedra antigua.",
+        quoteEn: "Integration of climbing vines, fallen leaves, and organic decay reclaiming ancient stone.",
+        palette: [
+          { nameEs: "Luz Esmeralda", nameEn: "Emerald Glow", hex: "#2be3c6" },
+          { nameEs: "Piedra Musgosa", nameEn: "Mossy Stone", hex: "#1d4b4a" },
+          { nameEs: "Cristal Amatista", nameEn: "Amethyst Crystal", hex: "#d296dd" },
+          { nameEs: "Sombra de Cripta", nameEn: "Crypt Shadow", hex: "#152427" }
         ],
-        footerLeftEs: "Ilustraciones · Lámina II",
-        footerLeftEn: "Illustrations · Plate II",
-        footerRightEs: "LÁMINA 02 · MMP",
-        footerRightEn: "PLATE 02 · MMP"
+        categoryTags: ["environment"],
+        footerLeftEs: "Vista general — Vegetación",
+        footerLeftEn: "General View — Vegetation",
+        footerRightEs: "LÁMINA 04"
       },
-      page05: {
+      {
         pageNumber: "PÁG. 05",
-        sectionHeaderEs: "LÁMINA FINAL",
-        sectionHeaderEn: "FINAL PLATE",
-        subHeaderEs: "PANORÁMICA DE ENTORNO · GRAN FORMATO",
-        subHeaderEn: "ENVIRONMENT PANORAMA · LARGE FORMAT",
-        titleEs: "«Sanctum Cubierto» — Ilustración Principal",
-        titleEn: "«Overgrown Sanctorum» — Master Artwork",
-        imageUrl: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2940&auto=format&fit=crop",
-        imageAltEs: "Lámina final terminada de Sanctum Cubierto",
-        imageAltEn: "Finished master plate of Overgrown Sanctorum",
-        notesTitleEs: "FICHA TÉCNICA DE LA OBRA",
-        notesTitleEn: "ARTWORK TECHNICAL SHEET",
-        notesEs: "La naturaleza reclama los templos olvidados, convirtiendo arcos de piedra en esculturas de raíces retorcidas. Creado en 2023 con Unreal Engine, Maya.",
-        notesEn: "Nature reclaims the forgotten temples, turning stone arches into twisted root sculptures. Created in 2023 with Unreal Engine, Maya.",
-        footerLeftEs: "Obra Maestra Final",
-        footerLeftEn: "Final Masterwork",
-        footerRightEs: "LÁMINA 05 · MMP",
-        footerRightEn: "PLATE 05 · MMP"
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "ACCESO AL TEMPLO · LÍNEA",
+        subHeaderEn: "TEMPLE ENTRANCE · LINEWORK",
+        titleEs: "Vista entrada — Boceto",
+        titleEn: "Entrance View — Sketch",
+        imageUrl: "/assets/aistudio/templo_entrada_01_b8ea0e0e.webp",
+        imageAltEs: "Boceto lineal de la entrada del templo con escalones, columnas y referencia de escala humana",
+        imageAltEn: "Line sketch of the temple entrance with steps, columns, and human scale figure",
+        quoteEs: "Planteamiento de perspectiva frontal y escala humana frente al umbral de la nave.",
+        quoteEn: "Frontal perspective and human scale study before the sanctuary threshold.",
+        categoryTags: ["environment"],
+        footerLeftEs: "Vista entrada — Boceto",
+        footerLeftEn: "Entrance View — Sketch",
+        footerRightEs: "LÁMINA 05"
       },
-      page06: {
+      {
         pageNumber: "PÁG. 06",
-        sectionHeaderEs: "REVISIÓN DE TALLER",
-        sectionHeaderEn: "WORKSHOP REVIEW",
-        subHeaderEs: "BITÁCORA DE PRODUCCIÓN & REFERENCIAS",
-        subHeaderEn: "PRODUCTION LOG & REFERENCES",
-        titleEs: "Bitácora de Taller & Proceso",
-        titleEn: "Workshop Log & Process",
-        imageUrl: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2940&auto=format&fit=crop",
-        quoteEs: "Composición basada en la arquitectura cisterciense francesa, con pasadas de luz godrays simuladas en motor 3D y sobrepintura al temple.",
-        quoteEn: "Composition grounded in French Cistercian architecture, with simulated godray lighting passes in 3D and tempera overpainting.",
-        notesTitleEs: "APUNTES DE TALLER",
-        notesTitleEn: "WORKSHOP NOTES",
-        notesEs: "Desarrollo artístico completado con Unreal Engine, Maya. Rol: Artista de Entornos.",
-        notesEn: "Artistic development completed with Unreal Engine, Maya. Role: Environment Artist.",
-        footerLeftEs: "Revisión de Taller",
-        footerLeftEn: "Workshop Review",
-        footerRightEs: "REGISTRO TÉCNICO",
-        footerRightEn: "TECHNICAL LOG"
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "VARIACIONES ARQUITECTÓNICAS",
+        subHeaderEn: "ARCHITECTURAL VARIATIONS",
+        titleEs: "Vista entrada — Puertas",
+        titleEn: "Entrance View — Doors",
+        imageUrl: "/assets/aistudio/puertas_templo_44e3fcd7.webp",
+        imageAltEs: "Tres propuestas de diseño para las puertas y arcos ornamentales del templo",
+        imageAltEn: "Three design proposals for the temple doors and ornamental gothic arches",
+        quoteEs: "Iteraciones de arcos góticos, escultura tallada y umbrales con energía amatista.",
+        quoteEn: "Iterations of gothic arches, carved stone motifs, and amethyst-lit thresholds.",
+        categoryTags: ["environment"],
+        footerLeftEs: "Vista entrada — Puertas",
+        footerLeftEn: "Entrance View — Doors",
+        footerRightEs: "LÁMINA 06"
       },
-      page07: {
+      {
         pageNumber: "PÁG. 07",
-        sectionHeaderEs: "FICHA DE PROYECTO",
-        sectionHeaderEn: "PROJECT SHEET",
-        subHeaderEs: "DESCRIPCIÓN & DETALLES TÉCNICOS",
-        subHeaderEn: "DESCRIPTION & TECHNICAL DETAILS",
-        titleEs: "Ficha de Proyecto",
-        titleEn: "Project Sheet",
-        imageUrl: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2940&auto=format&fit=crop",
-        notesTitleEs: "DECLARACIÓN DE AUTORÍA",
-        notesTitleEn: "DECLARATION OF AUTHORSHIP",
-        notesEs: "Certifico que todos los bocetos, estudios de siluetas, diseños e ilustraciones terminadas recogidas en este cuaderno forman parte del desarrollo visual original de la artista Marina Martín Prieto para el proyecto \"Sanctum Cubierto\".",
-        notesEn: "I certify that all sketches, silhouette studies, designs and finished illustrations in this sketchbook form part of the original visual development by artist Marina Martín Prieto for \"Overgrown Sanctorum\".",
-        footerLeftEs: "Marina Martín Prieto",
-        footerLeftEn: "Marina Martín Prieto",
-        footerRightEs: "EXPEDIENTE AUTÉNTICO",
-        footerRightEn: "GENUINE ARCHIVE"
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "ACCESO AL TEMPLO · ACABADO FINAL",
+        subHeaderEn: "TEMPLE ENTRANCE · FINAL PASS",
+        titleEs: "Vista entrada",
+        titleEn: "Entrance View",
+        imageUrl: "/assets/aistudio/templo_entrada_02_3da6bda8.webp",
+        imageAltEs: "Ilustración final a color de la vista de entrada del templo abandonado",
+        imageAltEn: "Finished color concept painting of the abandoned temple entrance view",
+        quoteEs: "Atmósfera final de la entrada entre columnas derruidas, enredaderas y luz de cristales.",
+        quoteEn: "Final entrance atmosphere framed by weathered columns, vines, and crystal glow.",
+        categoryTags: ["environment"],
+        footerLeftEs: "Vista entrada",
+        footerLeftEn: "Entrance View",
+        footerRightEs: "LÁMINA 07"
       }
-    }
+    ]
   },
   {
     id: 4,
@@ -1928,3 +1895,25 @@ export function findInitialPageIndexForCategory(
   );
   return inferredIdx !== -1 ? inferredIdx : 0;
 }
+
+/**
+ * Devuelve la portada y encuadre adecuados para un proyecto según el filtro/tag activo.
+ * Si el proyecto define `categoryCovers` para esa categoría, usa la portada alternativa.
+ */
+export function getProjectCoverForCategory(
+  project: Project,
+  category: GalleryCategoryId = 'all'
+): { imageUrl: string; coverPosition: string } {
+  if (category !== 'all' && project.categoryCovers?.[category]) {
+    const override = project.categoryCovers[category]!;
+    return {
+      imageUrl: override.imageUrl,
+      coverPosition: override.coverPosition || project.coverPosition || '50% 25%',
+    };
+  }
+  return {
+    imageUrl: project.imageUrl,
+    coverPosition: project.coverPosition || '50% 25%',
+  };
+}
+

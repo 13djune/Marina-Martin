@@ -15,7 +15,7 @@ interface ArtworkZoomModalProps {
   titleEs: string;
   titleEn: string;
   sketchbookVol?: string;
-  year?: number;
+  year?: string | number;
   accentColor?: string;
   onClose: () => void;
 }
@@ -35,6 +35,7 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const dragStartRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const dragOriginRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const hasDraggedRef = useRef<boolean>(false);
 
   // Safe close that strictly stops propagation and stays in sketchbook
@@ -125,9 +126,10 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
 
   // Mouse drag pan when zoomed in
   const handleMouseDown = (e: React.MouseEvent) => {
+    hasDraggedRef.current = false;
+    dragOriginRef.current = { x: e.clientX, y: e.clientY };
     if (scale <= 1) return;
     setIsDragging(true);
-    hasDraggedRef.current = false;
     dragStartRef.current = {
       x: e.clientX - position.x,
       y: e.clientY - position.y,
@@ -136,7 +138,14 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!isDragging || scale <= 1) return;
-    hasDraggedRef.current = true;
+    if (
+      Math.hypot(
+        e.clientX - dragOriginRef.current.x,
+        e.clientY - dragOriginRef.current.y
+      ) > 5
+    ) {
+      hasDraggedRef.current = true;
+    }
     const maxBound = (scale - 1) * 450;
     const newX = e.clientX - dragStartRef.current.x;
     const newY = e.clientY - dragStartRef.current.y;
@@ -202,12 +211,14 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
     touchStartDistRef.current = null;
   };
 
-  // Backdrop click closes only if scale is 1 and user didn't drag
+  // Clicking anywhere on the dark backdrop outside the photo closes the zoom view
   const handleBackdropClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!hasDraggedRef.current && scale === 1) {
-      handleSafeClose();
+    if (hasDraggedRef.current) {
+      hasDraggedRef.current = false;
+      return;
     }
+    handleSafeClose(e);
   };
 
   const zoomPercent = Math.round(scale * 100);
@@ -258,23 +269,27 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
         </button>
       </header>
 
-      {/* Main Interactive Zoom Stage */}
+      {/* Main Interactive Zoom Stage — clicking dark area around photo closes modal */}
       <main 
         ref={containerRef}
-        className="relative flex-1 min-h-0 w-full flex items-center justify-center p-2 sm:p-6 md:p-8 overflow-hidden touch-none"
+        className="relative flex-1 min-h-0 w-full flex items-center justify-center p-3 sm:p-6 md:p-8 overflow-hidden touch-none"
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
         style={{
-          cursor: scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in',
+          cursor: scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'pointer',
         }}
-        onClick={(e) => e.stopPropagation()}
+        onClick={handleBackdropClick}
       >
         <div 
           className="relative max-w-full max-h-full flex items-center justify-center"
+          onClick={(e) => e.stopPropagation()}
           onDoubleClick={handleDoubleClick}
+          style={{
+            cursor: scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in',
+          }}
         >
           <motion.div
             animate={{
@@ -287,14 +302,14 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
               x: isDragging ? { duration: 0 } : { duration: 0.22 },
               y: isDragging ? { duration: 0 } : { duration: 0.22 },
             }}
-            className="relative flex items-center justify-center rounded-xl overflow-hidden border border-white/20 shadow-[0_20px_70px_rgba(0,0,0,0.9)] bg-[#fdfbf7] p-2 sm:p-3 max-w-[94vw] max-h-[80vh]"
+            className="relative flex items-center justify-center rounded-2xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.92)] max-w-[94vw] max-h-[80vh]"
           >
             <img 
               src={getOptimizedImageUrl(imageUrl, 2400, 88)} 
               alt={`${t("Lámina ampliada:", "Enlarged artwork:")} ${t(titleEs, titleEn)}`} 
               loading="eager"
               decoding="async"
-              className="w-auto h-auto max-w-full max-h-[76vh] object-contain pointer-events-none select-none"
+              className="block w-auto h-auto max-w-[94vw] max-h-[80vh] rounded-2xl bg-[#fdfbf7] object-contain pointer-events-none select-none"
               draggable={false}
             />
           </motion.div>
@@ -311,8 +326,8 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
           <span className="inline-block w-2 h-2 rounded-full bg-vampire-red animate-pulse" aria-hidden="true" />
           <span>
             {scale > 1
-              ? t("Arrastra para mover la lámina · Rueda del ratón para zoom", "Drag to pan image · Mouse wheel to zoom")
-              : t("Rueda del ratón o doble clic para ampliar · Botones de zoom abajo", "Mouse wheel or double click to zoom · Zoom controls below")
+              ? t("Arrastra para mover la lámina · Clic en lo negro o Esc para volver", "Drag to pan image · Click dark backdrop or Esc to return")
+              : t("Clic fuera de la imagen o Esc para volver · Rueda o doble clic para zoom", "Click outside image or Esc to return · Wheel or double click to zoom")
             }
           </span>
         </div>

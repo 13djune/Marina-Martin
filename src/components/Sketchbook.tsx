@@ -14,6 +14,7 @@ import {
   getSketchbookPages,
   getSketchbookArtworkPages,
   findInitialPageIndexForCategory,
+  getProjectCoverForCategory,
 } from '../data';
 import { useLanguage } from '../LanguageContext';
 import { soundManager } from '../utils/audio';
@@ -220,6 +221,10 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
     return lang === 'en' ? raw.replace(/PÁG\./gi, 'P.') : raw;
   };
   const localizedVol = formatVol(project.sketchbookVol);
+  const activeCover = useMemo(
+    () => getProjectCoverForCategory(project, initialCategory),
+    [project, initialCategory]
+  );
 
   const pages = useMemo(() => getSketchbookPages(project), [project]);
   const artworkPages = useMemo(() => getSketchbookArtworkPages(project), [project]);
@@ -875,11 +880,11 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
             <div className="p-1 rounded-xl bg-black/70 border border-white/20 shadow-xl">
               <div className="aspect-[4/3] w-full rounded-lg overflow-hidden bg-black/90">
                 <ProgressiveImage
-                  src={project.imageUrl}
+                  src={activeCover.imageUrl}
                   alt={`${t('Lámina de portada de', 'Cover artwork of')} ${t(project.titleEs, project.titleEn)}`}
                   widthParam={900}
                   priority={true}
-                  style={{ objectPosition: project.coverPosition || '50% 25%' }}
+                  style={{ objectPosition: activeCover.coverPosition }}
                   className="w-full h-full object-cover"
                   containerClassName="w-full h-full"
                 />
@@ -1358,11 +1363,11 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
                           <div className="relative p-1.5 rounded-none bg-black/70 border border-white/20 shadow-2xl">
                             <div className="relative aspect-[4/3] w-full rounded-none overflow-hidden bg-black/90">
                               <ProgressiveImage
-                                src={project.imageUrl}
+                                src={activeCover.imageUrl}
                                 alt={`${t('Lámina de portada de', 'Cover artwork of')} ${t(project.titleEs, project.titleEn)}`}
                                 widthParam={900}
                                 priority={true}
-                                style={{ objectPosition: project.coverPosition || '50% 25%' }}
+                                style={{ objectPosition: activeCover.coverPosition }}
                                 className="w-full h-full object-cover"
                                 containerClassName="w-full h-full"
                               />

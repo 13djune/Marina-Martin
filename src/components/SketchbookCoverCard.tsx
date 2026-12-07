@@ -1,18 +1,20 @@
 import React, { useState, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
-import { Project } from '../data';
+import { Project, GalleryCategoryId, getProjectCoverForCategory } from '../data';
 import { useLanguage } from '../LanguageContext';
 import ProgressiveImage from './ui/ProgressiveImage';
 
 interface SketchbookCoverCardProps {
   project: Project;
   index: number;
+  activeCategory?: GalleryCategoryId;
   onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
-export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.memo(({ project, index, onClick }) => {
+export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.memo(({ project, index, activeCategory = 'all' as GalleryCategoryId, onClick }) => {
   const { lang, t } = useLanguage();
   const localizedVol = lang === 'en' ? project.sketchbookVol.replace(/\bLIBRO\b/gi, 'BOOK') : project.sketchbookVol;
+  const activeCover = getProjectCoverForCategory(project, activeCategory);
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -152,11 +154,12 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.mem
             <div className="relative p-1 rounded-none bg-black/60 border border-white/20 shadow-xl group-hover:border-white/40 group-hover:shadow-[0_12px_30px_rgba(0,0,0,0.95)] transition-all duration-500">
               <div className="relative aspect-[4/3] w-full rounded-none overflow-hidden bg-black/80">
                 <ProgressiveImage 
-                  src={project.imageUrl} 
+                  key={activeCover.imageUrl}
+                  src={activeCover.imageUrl} 
                   alt={`${t("Portada de", "Cover of")} ${t(project.titleEs, project.titleEn)}`} 
                   widthParam={800}
                   priority={index === 0}
-                  style={{ objectPosition: project.coverPosition || '50% 25%' }}
+                  style={{ objectPosition: activeCover.coverPosition }}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   containerClassName="w-full h-full"
                 />

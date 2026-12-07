@@ -281,6 +281,7 @@ export default function Gallery() {
                   <SketchbookCoverCard
                     project={item}
                     index={index}
+                    activeCategory={activeCategory}
                     onClick={(e) => {
                       const rect = e.currentTarget.getBoundingClientRect();
                       setOriginRect(rect);

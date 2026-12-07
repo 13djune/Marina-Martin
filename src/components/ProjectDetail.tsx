@@ -7,6 +7,7 @@ import {
   GalleryCategoryId,
   getSketchbookArtworkPages,
   findInitialPageIndexForCategory,
+  getProjectCoverForCategory,
 } from '../data';
 import { useLanguage } from '../LanguageContext';
 import Sketchbook from './Sketchbook';
@@ -41,15 +42,16 @@ export default function ProjectDetail({
 
   // Preload project images immediately so page flips and views are instant
   useEffect(() => {
+    const activeCover = getProjectCoverForCategory(project, initialCategory);
     const artworkUrls = getSketchbookArtworkPages(project)
       .map((p) => p.imageUrl)
       .filter(Boolean);
     const uniqueRawUrls = Array.from(
-      new Set([project.imageUrl, ...artworkUrls, ...project.processImages.map((p) => p.url)].filter(Boolean))
+      new Set([activeCover.imageUrl, project.imageUrl, ...artworkUrls, ...project.processImages.map((p) => p.url)].filter(Boolean))
     );
     const urlsToPreload = uniqueRawUrls.map((url) => getOptimizedImageUrl(url, 1100, 82));
     preloadImages(urlsToPreload, 2500);
-  }, [project]);
+  }, [project, initialCategory]);
 
   // Safe Lenis & scroll freeze handler
   useEffect(() => {
