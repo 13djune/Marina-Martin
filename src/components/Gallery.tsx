@@ -68,29 +68,13 @@ export default function Gallery() {
     { id: 'all', labelEs: 'Todos', labelEn: 'All' },
     { id: 'environment', labelEs: 'Entornos', labelEn: 'Environments' },
     { id: 'character', labelEs: 'Personajes', labelEn: 'Characters' },
-    { id: 'props', labelEs: 'Atrezo & Props', labelEn: 'Props' },
-    { id: 'keyframe', labelEs: 'Keyframe & Escenas', labelEn: 'Keyframe' },
+    { id: 'props', labelEs: 'Props', labelEn: 'Props' },
     { id: 'zenith', labelEs: 'Proyecto Zenith', labelEn: 'Project Zenith' },
   ], []);
 
   const filteredItems = useMemo(() => {
     return galleryItems.filter((item) => projectMatchesCategory(item, activeCategory));
   }, [activeCategory]);
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.96 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      scale: 1,
-      transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } 
-    },
-    exit: {
-      opacity: 0,
-      scale: 0.94,
-      transition: { duration: 0.35, ease: 'easeOut' },
-    },
-  };
 
   return (
     <section 
@@ -256,44 +240,43 @@ export default function Gallery() {
           </div>
         </div>
 
-        {/* Sketchbook Covers Grid - With Smooth Staggered Transitions */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 min-h-[380px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeCategory}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              className="contents"
-            >
-              {filteredItems.map((item, index) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: Math.min(index * 0.04, 0.2),
-                    ease: [0.16, 1, 0.3, 1],
+        {/* Sketchbook Covers Grid - With Scroll-Triggered Fade-In & Vertical Slide */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 min-h-[380px]"
+          >
+            {filteredItems.map((item, index) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 36, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  duration: 0.65,
+                  delay: (index % 3) * 0.09,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="w-full will-change-transform"
+              >
+                <SketchbookCoverCard
+                  project={item}
+                  index={index}
+                  activeCategory={activeCategory}
+                  onClick={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    setOriginRect(rect);
+                    setSelectedProject(item);
                   }}
-                  className="w-full"
-                >
-                  <SketchbookCoverCard
-                    project={item}
-                    index={index}
-                    activeCategory={activeCategory}
-                    onClick={(e) => {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      setOriginRect(rect);
-                      setSelectedProject(item);
-                    }}
-                  />
-                </motion.div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Full-Screen Immersive Sketchbook Studio Modal */}

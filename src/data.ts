@@ -25,7 +25,7 @@ export interface ProcessImage {
 // Permite modificar títulos, subtítulos, citas, notas, imágenes y hotspots
 // de cada página por separado directamente desde este archivo.
 // =============================================================================
-export type GalleryCategoryId = 'all' | 'environment' | 'character' | 'props' | 'keyframe' | 'zenith';
+export type GalleryCategoryId = 'all' | 'environment' | 'character' | 'props' | 'zenith';
 export type ProjectSectionTag = Exclude<GalleryCategoryId, 'all'>;
 
 export interface SketchbookPageData {
@@ -134,7 +134,7 @@ export const galleryItems: Project[] = [
     descriptionEs: "Reinterpretación visual de 'Carmilla', obra precursora de la literatura vampírica de Sheridan Le Fanu, a través del diseño de sus personajes y la creación de ilustraciones.",
     descriptionEn: "Visual reinterpretation of 'Carmilla', Sheridan Le Fanu's pioneering gothic vampire masterpiece, through character design and finished illustrations.",
     tags: ["Character Design", "Concept Art", "Ilustraciones", "Dark Fantasy", "Gothic"],
-    filterCategories: ["character", "keyframe"],
+    filterCategories: ["character"],
     sketchbookVol: "LIBRO I · EXP. 01",
     coverColor: "#221717",
     spineColor: "#150d0d",
@@ -309,7 +309,7 @@ export const galleryItems: Project[] = [
         imageAltEn: "Illustration I: monochrome compositional study of Carmilla and Laura",
         quoteEs: "Planteamiento de tensión, miradas y equilibrio entre ambas protagonistas.",
         quoteEn: "Framing tension, gazes, and balance between both protagonists.",
-        categoryTags: ["keyframe"]
+        categoryTags: ["character"]
       },
       {
         pageNumber: "PÁG. 08",
@@ -324,7 +324,7 @@ export const galleryItems: Project[] = [
         imageAltEn: "Illustration II: full-color painted artwork of Carmilla and Laura",
         quoteEs: "Acabado pictórico a color con atmósfera crepuscular y claroscuro gótico.",
         quoteEn: "Full-color painterly finish with twilight atmosphere and gothic chiaroscuro.",
-        categoryTags: ["keyframe"]
+        categoryTags: ["character"]
       },
       {
         pageNumber: "PÁG. 09",
@@ -339,7 +339,7 @@ export const galleryItems: Project[] = [
         imageAltEn: "Red and black gothic illustration of Carmilla framed by flowers",
         quoteEs: "Ilustración ornamental en tinta negra y carmesí con motivo floral.",
         quoteEn: "Ornamental illustration in black ink and crimson with floral motif.",
-        categoryTags: ["keyframe"]
+        categoryTags: ["character"]
       }
     ],
     sketchbookPages: {
@@ -896,237 +896,282 @@ export const galleryItems: Project[] = [
   },
   {
     id: 4,
-    titleEs: "Flora Nocturna",
-    titleEn: "Nocturnal Flora",
-    categoryEs: "Diseño de Atrezo",
-    categoryEn: "Prop Design",
-    projectTypeEs: "Diseño de Atrezo Botánico",
-    projectTypeEn: "Botanical Prop Design",
-    roleEs: "Diseñadora de Atrezo",
-    roleEn: "Prop Designer",
-    tools: "Procreate, Photoshop",
-    year: "2024",
-    imageUrl: "https://images.unsplash.com/photo-1550100136-e092101726f4?q=80&w=2800&auto=format&fit=crop",
-    descriptionEs: "Plantas jarra carnívoras que emiten un tenue y fascinante resplandor para atraer a sus presas.",
-    descriptionEn: "Carnivorous pitcher plants that emit a faint, mesmerizing glow to attract their prey.",
-    tags: ["Props", "Botany", "Bioluminescence", "Creature"],
-    sketchbookVol: "LIBRO IV · EXP. 12",
-    coverColor: "#172026",
-    spineColor: "#0f151a",
-    accentColor: "#06b6d4",
+    titleEs: "Capilla",
+    titleEn: "Chapel",
+    categoryEs: "Entornos & Props",
+    categoryEn: "Environments & Props",
+    projectTypeEs: "Proyecto Zenith · Entornos y Props",
+    projectTypeEn: "Project Zenith · Environments & Props",
+    filterCategories: ["environment", "props", "zenith"],
+    roleEs: "Concept Artist (Entornos & Props)",
+    roleEn: "Concept Artist (Environments & Props)",
+    tools: "Photoshop, Procreate",
+    year: "",
+    imageUrl: "/assets/aistudio/vidriera_2f281ff0.webp",
+    coverPosition: "50% 42%",
+    categoryCovers: {
+      props: {
+        imageUrl: "/assets/aistudio/vidriera_2f281ff0.webp",
+        coverPosition: "50% 42%",
+      },
+      environment: {
+        imageUrl: "/assets/aistudio/capilla_f3a3dfb1.webp",
+        coverPosition: "50% 45%",
+      },
+      zenith: {
+        imageUrl: "/assets/aistudio/vidriera_2f281ff0.webp",
+        coverPosition: "50% 42%",
+      },
+    },
+    descriptionEs: "Desarrollo visual de props y arquitectura para la capilla del Proyecto Zenith, abarcando el diseño completo de la vidriera principal —desde bocetos y lineart hasta pruebas de color y acabado final—, las perspectivas de la nave y la entrada secreta, y una colección modular de esculturas y arquerías góticas.",
+    descriptionEn: "Visual development of props and architecture for the Project Zenith chapel, spanning the complete stained-glass window process—from thumbnails and lineart to color keys and final render—alongside interior nave perspectives, the secret entrance chamber, and modular gothic sculptures and arcades.",
+    tags: ["Props", "Entornos", "Proyecto Zenith", "Vidriera", "Arquitectura Gótica", "Concept Art"],
+    sketchbookVol: "LIBRO IV · EXP. 04",
+    coverColor: "#141826",
+    spineColor: "#0c0f18",
+    accentColor: "#B8C5A8",
     palette: [
-      { nameEs: "Luz de Espora", nameEn: "Spore Light", hex: "#06b6d4" },
-      { nameEs: "Cutícula Venenosa", nameEn: "Venomous Cuticle", hex: "#7c3aed" },
-      { nameEs: "Cáliz Nocturno", nameEn: "Night Calyx", hex: "#0f172a" },
-      { nameEs: "Pergamino Botánico", nameEn: "Botanical Parchment", hex: "#e2e8f0" }
+      { nameEs: "Azul Medianoche", nameEn: "Midnight Blue", hex: "#1b284d" },
+      { nameEs: "Esmeralda Vidriera", nameEn: "Stained Emerald", hex: "#4a9b8e" },
+      { nameEs: "Oro Antiguo", nameEn: "Antique Gold", hex: "#e5c158" },
+      { nameEs: "Lirio Marfil", nameEn: "Ivory Lily", hex: "#e8efe6" }
     ],
-    techniqueEs: "Estilo tratado como cuaderno de expedición botánica del siglo XIX, con caligrafía técnica y secciones transversales coloreadas.",
-    techniqueEn: "Treated as a 19th-century botanical field expedition notebook, with technical calligraphy and colored cross-sections.",
-    notesEs: "Diseñé los bordes de la flor como membranas translúcidas para dar la sensación de que palpitan al compás de la respiración del bosque.",
-    notesEn: "I designed the flower edges as translucent membranes to feel like they pulsate with the breathing rhythm of the forest.",
+    techniqueEs: "Exploración compositiva de la vidriera en boceto, lineart limpio y pruebas cromáticas digitales, combinada con dibujo técnico en perspectiva arquitectónica y estudios modulares de props en Photoshop y Procreate.",
+    techniqueEn: "Compositional stained-glass exploration in rough sketches, clean lineart, and digital color keys, paired with architectural perspective drafting and modular prop studies in Photoshop and Procreate.",
+    notesEs: "La vidriera actúa como pieza narrativa central de la capilla en Proyecto Zenith, integrando iconografía floral y lunar sobre una arquitectura gótica descompuesta en módulos reutilizables.",
+    notesEn: "The stained-glass window serves as the narrative centerpiece of the Project Zenith chapel, weaving floral and lunar iconography into modular gothic architecture.",
     processImages: [
-      { 
-        url: "https://images.unsplash.com/photo-1550100136-e092101726f4?q=80&w=2800&auto=format&fit=crop", 
-        labelEs: "Placa Botánica Final", 
-        labelEn: "Final Botanical Plate",
-        hotspots: [
-          { x: 50, y: 50, titleEs: "Bioluminiscencia", titleEn: "Bioluminescence", descriptionEs: "Simulación de dispersión de luz subsuperficial.", descriptionEn: "Simulation of subsurface light scattering." }
-        ]
+      {
+        url: "/assets/aistudio/bocetos_b60ca085.webp",
+        labelEs: "Vidriera — Bocetos",
+        labelEn: "Stained Glass — Sketches"
+      },
+      {
+        url: "/assets/aistudio/vidriera_2f281ff0.webp",
+        labelEs: "Vidriera",
+        labelEn: "Stained Glass"
+      },
+      {
+        url: "/assets/aistudio/capilla_f3a3dfb1.webp",
+        labelEs: "Capilla",
+        labelEn: "Chapel"
+      },
+      {
+        url: "/assets/aistudio/props_04_801c130e.webp",
+        labelEs: "Estatua — Props",
+        labelEn: "Statue — Props"
       }
     ],
     // =========================================================================
-    // CONFIGURACIÓN PÁGINA A PÁGINA: FLORA NOCTURNA
-    // Edita aquí directamente textos, imágenes, citas, notas y hotspots
+    // SECUENCIA DE LÁMINAS: CAPILLA · PROYECTO ZENITH
+    // PÁGS. 1–4 PROPS (VIDRIERA) · PÁGS. 5–7 ENTORNOS · PÁGS. 8–11 PROPS
     // =========================================================================
-    sketchbookPages: {
-      page00: {
-        pageNumber: "PÁG. 00",
-        sectionHeaderEs: "BÚSQUEDA DE SILUETAS",
-        sectionHeaderEn: "SILHOUETTE EXPLORATION",
-        subHeaderEs: "MORFOLOGÍA BOTÁNICA & SILUETA",
-        subHeaderEn: "BOTANICAL MORPHOLOGY & SILHOUETTE",
-        titleEs: "«Flora Nocturna» — Siluetas Botánicas",
-        titleEn: "«Nocturnal Flora» — Botanical Silhouettes",
-        imageUrl: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2727&auto=format&fit=crop",
-        imageAltEs: "Siluetas y proporciones de cálices carnívoros",
-        imageAltEn: "Silhouettes and proportions of carnivorous calyxes",
-        quoteEs: "Diseñé los bordes de la flor como membranas translúcidas para dar la sensación de que palpitan al compás del bosque.",
-        quoteEn: "I designed the flower edges as translucent membranes to feel like they pulsate with the forest rhythm.",
-        notesTitleEs: "MORFOLOGÍA VEGETAL",
-        notesTitleEn: "PLANT MORPHOLOGY",
-        notesEs: "Estudio de siluetas de plantas jarra carnívoras con cálices cerrados y espinas carnosas protectoras.",
-        notesEn: "Silhouette study of carnivorous pitcher plants with closed calyxes and protective fleshy thorns.",
-        hotspots: [
-          { x: 48, y: 40, titleEs: "Cáliz de Jarra", titleEn: "Pitcher Calyx", descriptionEs: "Silueta curvada diseñada para retener rocío y néctar atrayente.", descriptionEn: "Curved silhouette designed to hold dew and alluring nectar." }
-        ],
-        footerLeftEs: "Búsqueda de Siluetas · Flora Nocturna",
-        footerLeftEn: "Silhouette Exploration · Nocturnal Flora",
-        footerRightEs: "LIBRO IV · EXP. 12",
-        footerRightEn: "BOOK IV · EXP. 12"
-      },
-      page01: {
+    artworkPages: [
+      {
         pageNumber: "PÁG. 01",
-        sectionHeaderEs: "DISEÑO DE LOS ELEMENTOS",
-        sectionHeaderEn: "PROP ASSET DESIGN",
-        subHeaderEs: "ESPECIE: NEPENTHES NOCTURNA · BIOLUMINISCENCIA",
-        subHeaderEn: "SPECIES: NEPENTHES NOCTURNA · BIOLUMINESCENCE",
-        titleEs: "Flora Nocturna — Diseño de Atrezo",
-        titleEn: "Nocturnal Flora — Prop Design",
-        imageUrl: "https://images.unsplash.com/photo-1550100136-e092101726f4?q=80&w=2800&auto=format&fit=crop",
-        imageAltEs: "Diseño botánico de la planta jarra bioluminiscente",
-        imageAltEn: "Botanical design of the bioluminescent pitcher plant",
-        notesTitleEs: "NOTAS DE ATREZO: BOTÁNICA",
-        notesTitleEn: "PROP NOTES: BOTANY",
-        notesEs: "Plantas jarra carnívoras que emiten un tenue y fascinante resplandor para atraer a sus presas en la noche profunda.",
-        notesEn: "Carnivorous pitcher plants that emit a faint, mesmerizing glow to attract their prey in the deep night.",
-        palette: [
-          { nameEs: "Luz de Espora", nameEn: "Spore Light", hex: "#06b6d4" },
-          { nameEs: "Cutícula Venenosa", nameEn: "Venomous Cuticle", hex: "#7c3aed" },
-          { nameEs: "Cáliz Nocturno", nameEn: "Night Calyx", hex: "#0f172a" },
-          { nameEs: "Pergamino Botánico", nameEn: "Botanical Parchment", hex: "#e2e8f0" }
-        ],
-        hotspots: [
-          { x: 50, y: 50, titleEs: "Bioluminiscencia", titleEn: "Bioluminescence", descriptionEs: "Simulación de dispersión de luz subsuperficial en cutícula celular.", descriptionEn: "Subsurface light scattering simulation across cell cuticle." }
-        ],
-        footerLeftEs: "Diseño de Atrezo · Flora Nocturna",
-        footerLeftEn: "Prop Design · Nocturnal Flora",
-        footerRightEs: "EXP. LIBRO IV",
-        footerRightEn: "EXP. BOOK IV"
-      },
-      page02: {
-        pageNumber: "PÁG. 02",
-        sectionHeaderEs: "DISEÑO DE ATREZO",
+        sectionHeaderEs: "DISEÑO DE PROPS",
         sectionHeaderEn: "PROP DESIGN",
-        subHeaderEs: "ANATOMÍA SECCIONAL & VENENOS",
-        subHeaderEn: "SECTIONAL ANATOMY & VENOMS",
-        titleEs: "«Flora Nocturna» — Sección Transversal",
-        titleEn: "«Nocturnal Flora» — Cross Section",
-        imageUrl: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2940&auto=format&fit=crop",
-        imageAltEs: "Sección anatómica de la jarra carnívora",
-        imageAltEn: "Anatomical cross section of the carnivorous pitcher",
-        quoteEs: "Tratado como cuaderno de expedición botánica del siglo XIX, con caligrafía técnica y secciones transversales coloreadas.",
-        quoteEn: "Treated as a 19th-century botanical field expedition notebook, with technical calligraphy and colored cross-sections.",
-        hotspots: [
-          { x: 52, y: 48, titleEs: "Glándula de Enzimas", titleEn: "Enzyme Gland", descriptionEs: "Depósito interno de jugo digestivo con fluorescencia azul.", descriptionEn: "Internal digestive fluid reservoir with blue fluorescence." }
-        ],
-        notesTitleEs: "REGISTRO DISOLVENTE",
-        notesTitleEn: "SOLVENT LOG",
-        notesEs: "Diseño de fluidos viscosos y membranas interiores con vellosidades digestivas.",
-        notesEn: "Design of viscous fluids and internal membranes with digestive microvilli.",
-        footerLeftEs: "Diseño de Atrezo · Anatomía",
-        footerLeftEn: "Prop Design · Anatomy",
-        footerRightEs: "LÁMINA 01",
-        footerRightEn: "PLATE 01"
+        subHeaderEs: "PROYECTO ZENITH · VIDRIERA",
+        subHeaderEn: "PROJECT ZENITH · STAINED GLASS",
+        titleEs: "✦ Vidriera — Bocetos",
+        titleEn: "✦ Stained Glass — Sketches",
+        imageUrl: "/assets/aistudio/bocetos_b60ca085.webp",
+        imageAltEs: "Tres bocetos compositivos para la vidriera gótica de cinco paneles",
+        imageAltEn: "Three compositional sketches for the five-panel gothic stained-glass window",
+        quoteEs: "Exploración de poses, ritmo de plomos y encuadre simétrico en cinco ojivas.",
+        quoteEn: "Exploration of poses, leadwork rhythm, and symmetrical framing across five lancets.",
+        categoryTags: ["props", "zenith"],
+        footerLeftEs: "Vidriera — Bocetos",
+        footerLeftEn: "Stained Glass — Sketches",
+        footerRightEs: "LÁMINA 01"
       },
-      page03: {
+      {
+        pageNumber: "PÁG. 02",
+        sectionHeaderEs: "DISEÑO DE PROPS",
+        sectionHeaderEn: "PROP DESIGN",
+        subHeaderEs: "PROYECTO ZENITH · VIDRIERA",
+        subHeaderEn: "PROJECT ZENITH · STAINED GLASS",
+        titleEs: "✦ Vidriera — Lineart",
+        titleEn: "✦ Stained Glass — Lineart",
+        imageUrl: "/assets/aistudio/lineart_3b262419.webp",
+        imageAltEs: "Lineart definitivo de la vidriera con figura central, espada, luna y lirios",
+        imageAltEn: "Final lineart of the stained-glass window featuring the central figure, sword, moon, and lilies",
+        quoteEs: "Trazado limpio de la emplomadura, armadura, espada y enredaderas de lirios.",
+        quoteEn: "Clean leadwork lineart detailing armor, sword, and climbing lily vines.",
+        categoryTags: ["props", "zenith"],
+        footerLeftEs: "Vidriera — Lineart",
+        footerLeftEn: "Stained Glass — Lineart",
+        footerRightEs: "LÁMINA 02"
+      },
+      {
         pageNumber: "PÁG. 03",
-        sectionHeaderEs: "ILUSTRACIONES",
-        sectionHeaderEn: "ILLUSTRATIONS",
-        subHeaderEs: "LÁMINA I · EL ENJAMBRE NOCTURNO",
-        subHeaderEn: "PLATE I · THE NIGHT SWARM",
-        titleEs: "«Flora Nocturna» — Lámina I",
-        titleEn: "«Nocturnal Flora» — Plate I",
-        imageUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=2800&auto=format&fit=crop",
-        imageAltEs: "Polillas atraídas por la flor resplandeciente",
-        imageAltEn: "Moths attracted by the glowing flower",
-        quoteEs: "Polillas de terciopelo atraídas hacia el resplandor de esporas cian en el sotobosque.",
-        quoteEn: "Velvet moths drawn toward the cyan spore glow within the understory.",
-        notesTitleEs: "COMPOSICIÓN DE CONTRASTE",
-        notesTitleEn: "CONTRAST COMPOSITION",
-        notesEs: "Luces bioluminiscentes cian contrastando con la oscuridad vegetal del fondo.",
-        notesEn: "Bioluminescent cyan lights contrasting with deep botanical dark backdrop.",
-        hotspots: [
-          { x: 45, y: 40, titleEs: "Atracción Fatal", titleEn: "Fatal Attraction", descriptionEs: "Efecto óptico de halo en torno a la corona floral.", descriptionEn: "Optical glow halo effect around the floral rim." }
-        ],
-        footerLeftEs: "Ilustraciones · Lámina I",
-        footerLeftEn: "Illustrations · Plate I",
-        footerRightEs: "LÁMINA 01 · MMP",
-        footerRightEn: "PLATE 01 · MMP"
+        sectionHeaderEs: "DISEÑO DE PROPS",
+        sectionHeaderEn: "PROP DESIGN",
+        subHeaderEs: "PROYECTO ZENITH · VIDRIERA",
+        subHeaderEn: "PROJECT ZENITH · STAINED GLASS",
+        titleEs: "✦ Vidriera — Pruebas de color",
+        titleEn: "✦ Stained Glass — Color Studies",
+        imageUrl: "/assets/aistudio/pruebas_color_85ee87d3.webp",
+        imageAltEs: "Dos pruebas de color en gamas aguamarina y azul celeste para la vidriera",
+        imageAltEn: "Two color studies in aquamarine and cerulean palettes for the stained-glass window",
+        quoteEs: "Comparativa de atmósferas cromáticas y luminosidad del vidrio traslúcido.",
+        quoteEn: "Comparison of chromatic atmospheres and translucent glass luminosity.",
+        categoryTags: ["props", "zenith"],
+        footerLeftEs: "Vidriera — Pruebas de color",
+        footerLeftEn: "Stained Glass — Color Studies",
+        footerRightEs: "LÁMINA 03"
       },
-      page04: {
+      {
         pageNumber: "PÁG. 04",
-        sectionHeaderEs: "ILUSTRACIONES",
-        sectionHeaderEn: "ILLUSTRATIONS",
-        subHeaderEs: "LÁMINA II · LA DISPERSIÓN DE ESPORAS",
-        subHeaderEn: "PLATE II · SPORE DISPERSION",
-        titleEs: "«Flora Nocturna» — Lámina II",
-        titleEn: "«Nocturnal Flora» — Plate II",
-        imageUrl: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?q=80&w=2800&auto=format&fit=crop",
-        imageAltEs: "Nube de esporas nocturnas en suspensión",
-        imageAltEn: "Suspended nocturnal spore cloud",
-        quoteEs: "El clímax biológico: liberación de esporas venenosas cuando el cáliz se colmata.",
-        quoteEn: "The biological climax: venomous spore release once the calyx fills.",
-        notesTitleEs: "DISPERSIÓN DE LUZ",
-        notesTitleEn: "LIGHT DISPERSION",
-        notesEs: "Gotas suspendidas con índice de refracción elevado.",
-        notesEn: "Suspended droplets with elevated refractive index.",
-        hotspots: [
-          { x: 50, y: 55, titleEs: "Dispersión Cian", titleEn: "Cyan Dispersion", descriptionEs: "Nube de esporas luminiscentes flotando en corrientes de aire frío.", descriptionEn: "Luminescent spore cloud drifting on cold air currents." }
+        sectionHeaderEs: "DISEÑO DE PROPS",
+        sectionHeaderEn: "PROP DESIGN",
+        subHeaderEs: "PROYECTO ZENITH · ACABADO FINAL",
+        subHeaderEn: "PROJECT ZENITH · FINAL RENDER",
+        titleEs: "✦ Vidriera",
+        titleEn: "✦ Stained Glass",
+        imageUrl: "/assets/aistudio/vidriera_2f281ff0.webp",
+        imageAltEs: "Diseño final a color de la vidriera nocturna con luna llena, figura armada y lirios blancos",
+        imageAltEn: "Final color render of the nocturnal stained-glass window with full moon, armored figure, and white lilies",
+        quoteEs: "Versión nocturna definitiva en azul profundo, oro antiguo y reflejos esmeralda.",
+        quoteEn: "Final nocturnal version in deep midnight blue, antique gold, and emerald reflections.",
+        palette: [
+          { nameEs: "Azul Medianoche", nameEn: "Midnight Blue", hex: "#1b284d" },
+          { nameEs: "Esmeralda Vidriera", nameEn: "Stained Emerald", hex: "#4a9b8e" },
+          { nameEs: "Oro Antiguo", nameEn: "Antique Gold", hex: "#e5c158" },
+          { nameEs: "Lirio Marfil", nameEn: "Ivory Lily", hex: "#e8efe6" }
         ],
-        footerLeftEs: "Ilustraciones · Lámina II",
-        footerLeftEn: "Illustrations · Plate II",
-        footerRightEs: "LÁMINA 02 · MMP",
-        footerRightEn: "PLATE 02 · MMP"
+        categoryTags: ["props", "zenith"],
+        footerLeftEs: "Vidriera",
+        footerLeftEn: "Stained Glass",
+        footerRightEs: "LÁMINA 04"
       },
-      page05: {
+      {
         pageNumber: "PÁG. 05",
-        sectionHeaderEs: "LÁMINA FINAL",
-        sectionHeaderEn: "FINAL PLATE",
-        subHeaderEs: "PLACA BOTÁNICA DE EXPEDICIÓN · ALTA RESOLUCIÓN",
-        subHeaderEn: "EXPEDITION BOTANICAL PLATE · HIGH RESOLUTION",
-        titleEs: "«Flora Nocturna» — Placa Botánica Final",
-        titleEn: "«Nocturnal Flora» — Final Botanical Plate",
-        imageUrl: "https://images.unsplash.com/photo-1550100136-e092101726f4?q=80&w=2800&auto=format&fit=crop",
-        imageAltEs: "Placa botánica terminada de Flora Nocturna",
-        imageAltEn: "Finished botanical plate of Nocturnal Flora",
-        notesTitleEs: "FICHA TÉCNICA DE LA OBRA",
-        notesTitleEn: "ARTWORK TECHNICAL SHEET",
-        notesEs: "Plantas jarra carnívoras que emiten un tenue y fascinante resplandor para atraer a sus presas. Creado en 2024 con Procreate, Photoshop.",
-        notesEn: "Carnivorous pitcher plants that emit a faint, mesmerizing glow to attract their prey. Created in 2024 with Procreate, Photoshop.",
-        footerLeftEs: "Obra Maestra Final",
-        footerLeftEn: "Final Masterwork",
-        footerRightEs: "LÁMINA 05 · MMP",
-        footerRightEn: "PLATE 05 · MMP"
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "PROYECTO ZENITH · PERSPECTIVA INTERIOR",
+        subHeaderEn: "PROJECT ZENITH · INTERIOR PERSPECTIVE",
+        titleEs: "✦ Capilla — Rejas",
+        titleEn: "✦ Chapel — Iron Screens",
+        imageUrl: "/assets/aistudio/capilla_rejas_28cf16da.webp",
+        imageAltEs: "Perspectiva arquitectónica de la capilla gótica con rejas ornamentales, bancos y candelabros",
+        imageAltEn: "Architectural perspective of the gothic chapel with ornate iron screens, pews, and chandeliers",
+        quoteEs: "Nave principal con verjas forjadas, candelabros de pie y mobiliario ritual integrado.",
+        quoteEn: "Main nave featuring wrought-iron screens, standing candelabra, and ritual furnishings.",
+        categoryTags: ["environment", "zenith"],
+        footerLeftEs: "Capilla — Rejas",
+        footerLeftEn: "Chapel — Iron Screens",
+        footerRightEs: "LÁMINA 05"
       },
-      page06: {
+      {
         pageNumber: "PÁG. 06",
-        sectionHeaderEs: "REVISIÓN DE TALLER",
-        sectionHeaderEn: "WORKSHOP REVIEW",
-        subHeaderEs: "BITÁCORA DE PRODUCCIÓN & REFERENCIAS",
-        subHeaderEn: "PRODUCTION LOG & REFERENCES",
-        titleEs: "Bitácora de Taller & Proceso",
-        titleEn: "Workshop Log & Process",
-        imageUrl: "https://images.unsplash.com/photo-1550100136-e092101726f4?q=80&w=2800&auto=format&fit=crop",
-        quoteEs: "Estilo tratado como cuaderno de expedición botánica del siglo XIX, con caligrafía técnica y secciones transversales coloreadas.",
-        quoteEn: "Treated as a 19th-century botanical field expedition notebook, with technical calligraphy and colored cross-sections.",
-        notesTitleEs: "APUNTES DE TALLER",
-        notesTitleEn: "WORKSHOP NOTES",
-        notesEs: "Desarrollo artístico completado con Procreate, Photoshop. Rol: Diseñadora de Atrezo.",
-        notesEn: "Artistic development completed with Procreate, Photoshop. Role: Prop Designer.",
-        footerLeftEs: "Revisión de Taller",
-        footerLeftEn: "Workshop Review",
-        footerRightEs: "REGISTRO TÉCNICO",
-        footerRightEn: "TECHNICAL LOG"
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "PROYECTO ZENITH · ESTRUCTURA DE NAVE",
+        subHeaderEn: "PROJECT ZENITH · NAVE STRUCTURE",
+        titleEs: "✦ Capilla",
+        titleEn: "✦ Chapel",
+        imageUrl: "/assets/aistudio/capilla_f3a3dfb1.webp",
+        imageAltEs: "Vista arquitectónica limpia del interior de la capilla gótica, altar y sarcófago",
+        imageAltEn: "Clean architectural view of the gothic chapel interior, altar, and sarcophagus",
+        quoteEs: "Lectura estructural limpia de la nave, galería de rosetones, altar y acceso lateral.",
+        quoteEn: "Clean structural breakdown of the nave, rose-tracery gallery, altar, and side portal.",
+        categoryTags: ["environment", "zenith"],
+        footerLeftEs: "Capilla",
+        footerLeftEn: "Chapel",
+        footerRightEs: "LÁMINA 06"
       },
-      page07: {
+      {
         pageNumber: "PÁG. 07",
-        sectionHeaderEs: "FICHA DE PROYECTO",
-        sectionHeaderEn: "PROJECT SHEET",
-        subHeaderEs: "DESCRIPCIÓN & DETALLES TÉCNICOS",
-        subHeaderEn: "DESCRIPTION & TECHNICAL DETAILS",
-        titleEs: "Ficha de Proyecto",
-        titleEn: "Project Sheet",
-        imageUrl: "https://images.unsplash.com/photo-1550100136-e092101726f4?q=80&w=2800&auto=format&fit=crop",
-        notesTitleEs: "DECLARACIÓN DE AUTORÍA",
-        notesTitleEn: "DECLARATION OF AUTHORSHIP",
-        notesEs: "Certifico que todos los bocetos, estudios de siluetas, diseños e ilustraciones terminadas recogidas en este cuaderno forman parte del desarrollo visual original de la artista Marina Martín Prieto para el proyecto \"Flora Nocturna\".",
-        notesEn: "I certify that all sketches, silhouette studies, designs and finished illustrations in this sketchbook form part of the original visual development by artist Marina Martín Prieto for \"Nocturnal Flora\".",
-        footerLeftEs: "Marina Martín Prieto",
-        footerLeftEn: "Marina Martín Prieto",
-        footerRightEs: "EXPEDIENTE AUTÉNTICO",
-        footerRightEn: "GENUINE ARCHIVE"
+        sectionHeaderEs: "DISEÑO DE ENTORNOS",
+        sectionHeaderEn: "ENVIRONMENT DESIGN",
+        subHeaderEs: "PROYECTO ZENITH · CÁMARA SUBTERRÁNEA",
+        subHeaderEn: "PROJECT ZENITH · SUBTERRANEAN CHAMBER",
+        titleEs: "✦ Entrada secreta",
+        titleEn: "✦ Secret Entrance",
+        imageUrl: "/assets/aistudio/entrada_secreta_abf4aa00.webp",
+        imageAltEs: "Vista en corte isométrico de la cámara circular en ruinas con escalera de caracol y entrada secreta",
+        imageAltEn: "Isometric cutaway view of the ruined circular chamber with spiral staircase and secret entrance",
+        quoteEs: "Cámara circular semiderruida con columna central y escalinata envolvente hacia el pasaje oculto.",
+        quoteEn: "Half-ruined circular chamber with central column and wraparound steps leading to the hidden passage.",
+        categoryTags: ["environment", "zenith"],
+        footerLeftEs: "Entrada secreta",
+        footerLeftEn: "Secret Entrance",
+        footerRightEs: "LÁMINA 07"
+      },
+      {
+        pageNumber: "PÁG. 08",
+        sectionHeaderEs: "DISEÑO DE PROPS",
+        sectionHeaderEn: "PROP DESIGN",
+        subHeaderEs: "PROYECTO ZENITH · ESCULTURA DE CAPILLA",
+        subHeaderEn: "PROJECT ZENITH · CHAPEL SCULPTURE",
+        titleEs: "✦ Estatua — Props",
+        titleEn: "✦ Statue — Props",
+        imageUrl: "/assets/aistudio/props_04_801c130e.webp",
+        imageAltEs: "Dos variantes de estatua gótica encapuchada y con los ojos vendados sosteniendo una espada sobre pedestal",
+        imageAltEn: "Two variants of a hooded, blindfolded gothic stone statue holding a sword on a pedestal",
+        quoteEs: "Estudio escultórico de la figura velada con espada sobre pedestal erosionado.",
+        quoteEn: "Sculptural study of the veiled sword-bearing figure upon a weathered stone plinth.",
+        categoryTags: ["props", "zenith"],
+        footerLeftEs: "Estatua — Props",
+        footerLeftEn: "Statue — Props",
+        footerRightEs: "LÁMINA 08"
+      },
+      {
+        pageNumber: "PÁG. 09",
+        sectionHeaderEs: "DISEÑO DE PROPS",
+        sectionHeaderEn: "PROP DESIGN",
+        subHeaderEs: "PROYECTO ZENITH · DETALLE ESCULTÓRICO",
+        subHeaderEn: "PROJECT ZENITH · SCULPTURAL DETAIL",
+        titleEs: "✦ Columna y altorrelieve",
+        titleEn: "✦ Column & Bas-Relief",
+        imageUrl: "/assets/aistudio/columna_y_altorrelieve_ff204414.webp",
+        imageAltEs: "Diseño de columna gótica acanalada con cirios y estudio lineal y en valores de su altorrelieve",
+        imageAltEn: "Fluted gothic column design with melted candles and linework plus value study of its bas-relief",
+        quoteEs: "Columna acanalada con variante de velas derretidas y desarrollo del altorrelieve ritual.",
+        quoteEn: "Fluted column with melted-candle variant and carved ritual bas-relief study.",
+        categoryTags: ["props", "zenith"],
+        footerLeftEs: "Columna y altorrelieve",
+        footerLeftEn: "Column & Bas-Relief",
+        footerRightEs: "LÁMINA 09"
+      },
+      {
+        pageNumber: "PÁG. 10",
+        sectionHeaderEs: "DISEÑO DE PROPS",
+        sectionHeaderEn: "PROP DESIGN",
+        subHeaderEs: "PROYECTO ZENITH · KIT ARQUITECTÓNICO I",
+        subHeaderEn: "PROJECT ZENITH · ARCHITECTURAL KIT I",
+        titleEs: "✦ Arquerías góticas — Props I",
+        titleEn: "✦ Gothic Arcades — Props I",
+        imageUrl: "/assets/aistudio/props_02_27ca7b4c.webp",
+        imageAltEs: "Lámina modular de arcos ojivales, columnas y basamentos góticos",
+        imageAltEn: "Modular sheet of gothic pointed arches, columns, and carved pedestals",
+        quoteEs: "Módulos de arcos ojivales y columnatas preparados para ensamblaje de escenarios.",
+        quoteEn: "Pointed arch and colonnade modules built for architectural kitbashing.",
+        categoryTags: ["props", "zenith"],
+        footerLeftEs: "Arquerías góticas — Props I",
+        footerLeftEn: "Gothic Arcades — Props I",
+        footerRightEs: "LÁMINA 10"
+      },
+      {
+        pageNumber: "PÁG. 11",
+        sectionHeaderEs: "DISEÑO DE PROPS",
+        sectionHeaderEn: "PROP DESIGN",
+        subHeaderEs: "PROYECTO ZENITH · KIT ARQUITECTÓNICO II",
+        subHeaderEn: "PROJECT ZENITH · ARCHITECTURAL KIT II",
+        titleEs: "✦ Pórticos y celosías — Props II",
+        titleEn: "✦ Portals & Tracery — Props II",
+        imageUrl: "/assets/aistudio/props_03_3ab33241.webp",
+        imageAltEs: "Lámina de pórticos góticos con rosetón cuatrifolio y friso arquitectónico",
+        imageAltEn: "Sheet of gothic portals with quatrefoil rose tracery and carved frieze",
+        quoteEs: "Pórticos con rosetón cuatrifolio y friso ornamental complementario de la nave.",
+        quoteEn: "Quatrefoil rose-window portals and ornamental nave frieze modules.",
+        categoryTags: ["props", "zenith"],
+        footerLeftEs: "Pórticos y celosías — Props II",
+        footerLeftEn: "Portals & Tracery — Props II",
+        footerRightEs: "LÁMINA 11"
       }
-    }
+    ]
   },
   {
     id: 5,
@@ -1824,8 +1869,7 @@ export function getSketchbookArtworkPages(project: Project): SketchbookPageData[
 const CATEGORY_PATTERNS: Record<ProjectSectionTag, RegExp> = {
   environment: /\b(entorno|entornos|escenario|escenarios|environment|environments|arquitect|architecture|landscape|paisaje|biome|interior|ruinas|capilla|chapel|city|ciudad|forest|bosque)\b/i,
   character: /\b(personaje|personajes|character|characters|silueta|siluetas|silhouette|vestuario|indumentaria|costume|rostro|facial|face|portrait|retrato|anatom|creature|criatura)\b/i,
-  props: /\b(prop|props|atrezo|arma|armas|weapon|objeto|objetos|object|artefacto|artifact|reliquia|relic|item|equipamiento|asset)\b/i,
-  keyframe: /\b(ilustraci|illustration|keyframe|keyframes|escena|escenas|scene|lámina final|final plate|color key|splash|portada|masterwork)\b/i,
+  props: /\b(prop|props|arma|armas|weapon|objeto|objetos|object|artefacto|artifact|reliquia|relic|item|equipamiento|asset|estatua|columna|arquer|pórtico)\b/i,
   zenith: /\b(zenith)\b/i,
 };
 

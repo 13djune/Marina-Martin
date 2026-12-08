@@ -553,7 +553,7 @@ export default function Biography() {
                     <button
                       type="button"
                       onClick={() => setExpandedAwardImage({
-                        url: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=1600&auto=format&fit=crop",
+                        url: "/assets/aistudio/concurso_speedpainting_4a4a4311.webp",
                         titleEs: "VI Edición Speed Painting — 1º Premio 2022",
                         titleEn: "VI Speed Painting Edition — 1st Prize 2022",
                         subtitleEs: "Ilustración Japón Medieval · Lightbox Academy & NVIDIA",
@@ -563,9 +563,11 @@ export default function Biography() {
                       title={t("Clic para ampliar fotografía de la obra", "Click to enlarge artwork photograph")}
                     >
                       <img 
-                        src="https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=500&auto=format&fit=crop" 
+                        src="/assets/aistudio/concurso_speedpainting_4a4a4311.webp" 
                         alt={t("Ilustración Ganadora Speed Painting 2022", "Winning Illustration Speed Painting 2022")}
-                        className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-[56%_32%] group-hover/thumb:scale-110 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-black/40 group-hover/thumb:bg-black/15 transition-colors flex items-center justify-center">
                         <div className="w-7 h-7 rounded-full bg-black/60 backdrop-blur-sm border border-white/30 flex items-center justify-center text-bone group-hover/thumb:text-[#B8C5A8] group-hover/thumb:scale-110 transition-all shadow-md">
