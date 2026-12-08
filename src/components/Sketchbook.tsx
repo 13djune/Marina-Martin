@@ -680,10 +680,10 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
           </div>
 
           <div>
-            <h3 className={`font-serif italic font-bold text-[#1c1917] ${compact ? 'text-base mb-1.5' : 'text-base sm:text-lg md:text-xl mb-2'}`}>
+            <h3 className={`font-serif italic font-bold text-[#1c1917] ${compact ? 'text-lg mb-2' : 'text-lg sm:text-xl md:text-2xl mb-2.5'}`}>
               {t(pages.page06?.titleEs || 'Metodología & Paleta', pages.page06?.titleEn || 'Methodology & Palette')}
             </h3>
-            <p className={`font-serif italic text-[#332e26] leading-relaxed ${compact ? 'text-xs line-clamp-5' : 'text-xs sm:text-sm'}`}>
+            <p className={`font-serif italic text-[#332e26] leading-relaxed ${compact ? 'text-sm' : 'text-sm sm:text-base'}`}>
               {t(pages.page06?.notesEs || project.techniqueEs, pages.page06?.notesEn || project.techniqueEn)}
             </p>
           </div>
@@ -734,7 +734,7 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
 
         <div className="pt-2 border-t border-[#2b2b2b]/15 flex items-center justify-between text-[10px] sm:text-xs font-mono text-[#54422b] shrink-0">
           <span className="font-semibold">{t('DESARROLLO VISUAL', 'VISUAL DEVELOPMENT')}</span>
-          <span className="font-bold">MMP · {project.year}</span>
+          <span className="font-bold">MMP · {localizedVol}</span>
         </div>
       </div>
     );
@@ -747,7 +747,7 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
     const artisticNotes = t(project.notesEs, project.notesEn);
 
     return (
-      <div className="flex-1 min-h-0 flex flex-col justify-between relative z-10 gap-2.5 sm:gap-3">
+      <div className="flex-1 min-h-0 flex flex-col justify-between relative z-10 gap-2.5 sm:gap-3.5">
         {/* Header Bar */}
         <div className="flex items-center justify-between pb-1.5 border-b border-[#2b2b2b]/15 text-[10px] sm:text-xs font-mono text-[#54422b] shrink-0">
           <span className="font-bold uppercase tracking-[0.18em]">
@@ -756,62 +756,50 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
           <span className="font-bold">{sheetPageNum}</span>
         </div>
 
-        {/* Project Title & Description */}
-        <div className={`flex-1 min-h-0 flex flex-col justify-center bg-[#fcfaf4] border border-[#3d362e]/20 p-3 sm:p-4 shadow-inner overflow-y-auto ${compact ? 'rounded-xl' : 'rounded-none'}`}>
-          <div className="pb-2 mb-2 border-b border-[#3d362e]/15">
-            <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.18em] text-[#54422b] font-bold block">
+        {/* Project Title & Enlarged Readable Description */}
+        <div className={`flex-1 min-h-0 flex flex-col justify-center bg-[#fcfaf4] border border-[#3d362e]/20 p-3.5 sm:p-5 shadow-inner overflow-y-auto ${compact ? 'rounded-xl' : 'rounded-none'}`}>
+          <div className="pb-2.5 mb-3 border-b border-[#3d362e]/15">
+            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-[#54422b] font-bold block">
               {t(project.projectTypeEs, project.projectTypeEn)}
             </span>
-            <h3 className={`font-serif italic font-bold text-[#1c1917] leading-tight mt-0.5 ${compact ? 'text-base' : 'text-base sm:text-lg md:text-xl'}`}>
+            <h3 className={`font-serif italic font-bold text-[#1c1917] leading-tight mt-1 ${compact ? 'text-lg' : 'text-lg sm:text-xl md:text-2xl'}`}>
               {t(project.titleEs, project.titleEn)}
             </h3>
           </div>
 
-          <p className={`font-serif text-[#2b2620] leading-relaxed ${compact ? 'text-xs' : 'text-xs sm:text-sm'}`}>
+          <p className={`font-serif text-[#26211c] leading-relaxed ${compact ? 'text-sm' : 'text-sm sm:text-base md:text-[17px]'}`}>
             {description}
           </p>
 
           {artisticNotes && artisticNotes !== description && (
-            <p className={`font-serif italic text-[#4a4237] leading-relaxed mt-2 pt-2 border-t border-[#3d362e]/10 ${compact ? 'text-[11px] line-clamp-3' : 'text-[11px] sm:text-xs'}`}>
+            <p className={`font-serif italic text-[#423a30] leading-relaxed mt-3 pt-3 border-t border-[#3d362e]/12 ${compact ? 'text-xs' : 'text-xs sm:text-sm md:text-[15px]'}`}>
               {artisticNotes}
             </p>
           )}
         </div>
 
-        {/* Technical Details Grid (Software, Rol, Categoría, Año, Expediente, Láminas) */}
-        <div className={`grid grid-cols-2 gap-x-3 gap-y-2 p-3 sm:p-3.5 bg-[#efe9d9]/90 border border-[#3d362e]/20 text-[11px] sm:text-xs font-mono text-[#1c1917] shrink-0 ${compact ? 'rounded-xl' : 'rounded-none'}`}>
+        {/* Technical Details Grid (Software, Rol, Categoría, Láminas) */}
+        <div className={`grid grid-cols-2 gap-x-4 gap-y-2.5 p-3.5 sm:p-4 bg-[#efe9d9]/90 border border-[#3d362e]/20 text-xs sm:text-[13px] font-mono text-[#1c1917] shrink-0 ${compact ? 'rounded-xl' : 'rounded-none'}`}>
           <div>
-            <span className="text-[#54422b] font-bold block text-[9px] sm:text-[10px] uppercase tracking-wider">
+            <span className="text-[#54422b] font-bold block text-[10px] sm:text-[11px] uppercase tracking-wider">
               {t('Software', 'Software')}
             </span>
             <span className="font-semibold block leading-snug">{project.tools}</span>
           </div>
           <div>
-            <span className="text-[#54422b] font-bold block text-[9px] sm:text-[10px] uppercase tracking-wider">
+            <span className="text-[#54422b] font-bold block text-[10px] sm:text-[11px] uppercase tracking-wider">
               {t('Rol', 'Role')}
             </span>
             <span className="font-semibold block leading-snug">{t(project.roleEs, project.roleEn)}</span>
           </div>
           <div>
-            <span className="text-[#54422b] font-bold block text-[9px] sm:text-[10px] uppercase tracking-wider">
+            <span className="text-[#54422b] font-bold block text-[10px] sm:text-[11px] uppercase tracking-wider">
               {t('Categoría', 'Category')}
             </span>
             <span className="font-semibold block truncate">{t(project.categoryEs, project.categoryEn)}</span>
           </div>
           <div>
-            <span className="text-[#54422b] font-bold block text-[9px] sm:text-[10px] uppercase tracking-wider">
-              {t('Año', 'Year')}
-            </span>
-            <span className="font-semibold block">{project.year}</span>
-          </div>
-          <div>
-            <span className="text-[#54422b] font-bold block text-[9px] sm:text-[10px] uppercase tracking-wider">
-              {t('Expediente', 'Dossier')}
-            </span>
-            <span className="font-semibold block truncate">{localizedVol}</span>
-          </div>
-          <div>
-            <span className="text-[#54422b] font-bold block text-[9px] sm:text-[10px] uppercase tracking-wider">
+            <span className="text-[#54422b] font-bold block text-[10px] sm:text-[11px] uppercase tracking-wider">
               {t('Láminas', 'Plates')}
             </span>
             <span className="font-semibold block">
@@ -826,7 +814,7 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
             Marina Martín Prieto
           </span>
           <span className="font-bold uppercase tracking-wider">
-            {localizedVol} · {project.year}
+            {localizedVol}
           </span>
         </div>
       </div>
@@ -873,7 +861,6 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
           <div className="absolute inset-2 rounded-xl border border-white/[0.08] pointer-events-none" />
           <div className="flex items-center justify-between text-xs font-mono tracking-widest text-bone relative z-10">
             <span className="uppercase font-semibold tracking-[0.2em]">{localizedVol}</span>
-            <span className="font-semibold text-bone-muted">{project.year}</span>
           </div>
 
           <div className="my-auto py-1 relative z-10">
@@ -924,7 +911,7 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
         >
           <div className="absolute inset-2 rounded-xl border border-white/[0.08] pointer-events-none" />
           <div className="text-right text-[10px] font-mono text-bone-muted uppercase relative z-10">
-            {localizedVol} · {project.year}
+            {localizedVol}
           </div>
           <div className="my-auto text-center flex flex-col items-center relative z-10">
             <div className="w-14 h-14 rounded-2xl border border-white/20 flex items-center justify-center text-bone font-serif italic text-xl shadow-inner mb-3 bg-black/40">
@@ -1355,7 +1342,6 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
                         {/* Cover Header */}
                         <div className="relative z-10 pl-10 sm:pl-14 pr-2 sm:pr-4 pt-1 sm:pt-2 flex items-center justify-between text-xs sm:text-sm font-mono tracking-widest text-bone">
                           <span className="uppercase font-semibold tracking-[0.2em]">{localizedVol}</span>
-                          <span className="font-semibold text-bone-muted">{project.year}</span>
                         </div>
 
                         {/* Center Artwork Plate */}
@@ -1481,7 +1467,7 @@ export const Sketchbook: React.FC<SketchbookProps> = ({
 
                         <div className="z-10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-bone-muted border-t border-white/15 pt-2.5">
                           <span>{t('ARCHIVO VISUAL · MMP', 'VISUAL ARCHIVE · MMP')}</span>
-                          <span>{project.year}</span>
+                          <span>{localizedVol}</span>
                         </div>
                       </figure>
                     ) : (

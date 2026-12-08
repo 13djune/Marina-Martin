@@ -25,7 +25,7 @@ export interface ProcessImage {
 // Permite modificar títulos, subtítulos, citas, notas, imágenes y hotspots
 // de cada página por separado directamente desde este archivo.
 // =============================================================================
-export type GalleryCategoryId = 'all' | 'environment' | 'character' | 'props' | 'keyframe';
+export type GalleryCategoryId = 'all' | 'environment' | 'character' | 'props' | 'keyframe' | 'zenith';
 export type ProjectSectionTag = Exclude<GalleryCategoryId, 'all'>;
 
 export interface SketchbookPageData {
@@ -710,7 +710,7 @@ export const galleryItems: Project[] = [
     categoryEn: "Environment Design",
     projectTypeEs: "Arte Conceptual · Diseño de Entornos",
     projectTypeEn: "Concept Art · Environment Design",
-    filterCategories: ["environment"],
+    filterCategories: ["environment", "zenith"],
     roleEs: "Concept Artist de Entornos",
     roleEn: "Environment Concept Artist",
     tools: "Photoshop, Procreate",
@@ -719,7 +719,7 @@ export const galleryItems: Project[] = [
     coverPosition: "48% 50%",
     descriptionEs: "Desarrollo visual de un templo gótico subterráneo abandonado, explorando desde thumbnails de luz y color hasta el diseño arquitectónico interior, las puertas rituales y la integración progresiva de vegetación y cristales luminiscentes.",
     descriptionEn: "Visual development of an abandoned subterranean gothic temple, spanning lighting and color thumbnails, interior architectural layout, ritual doors, and the gradual overgrowth of foliage and luminescent crystals.",
-    tags: ["Entornos", "Arquitectura", "Templo abandonado", "Concept Art", "Iluminación"],
+    tags: ["Entornos", "Proyecto Zenith", "Arquitectura", "Templo abandonado", "Concept Art", "Iluminación"],
     sketchbookVol: "LIBRO III · EXP. 03",
     coverColor: "#112224",
     spineColor: "#0a1517",
@@ -773,7 +773,7 @@ export const galleryItems: Project[] = [
         imageAltEn: "Four composition, value, and color key thumbnails of the abandoned temple",
         quoteEs: "Pruebas de encuadre, escala arquitectónica y atmósfera cromática entre turquesa y amatista.",
         quoteEn: "Framing, architectural scale, and teal-versus-amethyst color mood explorations.",
-        categoryTags: ["environment"],
+        categoryTags: ["environment", "zenith"],
         footerLeftEs: "Thumbnails",
         footerLeftEn: "Thumbnails",
         footerRightEs: "LÁMINA 01"
@@ -791,7 +791,7 @@ export const galleryItems: Project[] = [
         imageAltEn: "Elevated perspective line sketch of the abandoned temple interior",
         quoteEs: "Construcción espacial de arcos ojivales, hornacinas, escalinata y cámara interior.",
         quoteEn: "Spatial construction of pointed arches, alcoves, stairway, and inner chamber.",
-        categoryTags: ["environment"],
+        categoryTags: ["environment", "zenith"],
         footerLeftEs: "Vista general — Boceto",
         footerLeftEn: "General View — Sketch",
         footerRightEs: "LÁMINA 02"
@@ -809,7 +809,7 @@ export const galleryItems: Project[] = [
         imageAltEn: "Lighting and stone pass of the temple interior without vegetation",
         quoteEs: "Pase de color y luz cenital verde esmeralda contrastado con cristales violetas y cirios.",
         quoteEn: "Color and overhead emerald light pass contrasted with violet crystals and candles.",
-        categoryTags: ["environment"],
+        categoryTags: ["environment", "zenith"],
         footerLeftEs: "Vista general — Sin vegetación",
         footerLeftEn: "General View — No Vegetation",
         footerRightEs: "LÁMINA 03"
@@ -833,7 +833,7 @@ export const galleryItems: Project[] = [
           { nameEs: "Cristal Amatista", nameEn: "Amethyst Crystal", hex: "#d296dd" },
           { nameEs: "Sombra de Cripta", nameEn: "Crypt Shadow", hex: "#152427" }
         ],
-        categoryTags: ["environment"],
+        categoryTags: ["environment", "zenith"],
         footerLeftEs: "Vista general — Vegetación",
         footerLeftEn: "General View — Vegetation",
         footerRightEs: "LÁMINA 04"
@@ -851,7 +851,7 @@ export const galleryItems: Project[] = [
         imageAltEn: "Line sketch of the temple entrance with steps, columns, and human scale figure",
         quoteEs: "Planteamiento de perspectiva frontal y escala humana frente al umbral de la nave.",
         quoteEn: "Frontal perspective and human scale study before the sanctuary threshold.",
-        categoryTags: ["environment"],
+        categoryTags: ["environment", "zenith"],
         footerLeftEs: "Vista entrada — Boceto",
         footerLeftEn: "Entrance View — Sketch",
         footerRightEs: "LÁMINA 05"
@@ -869,7 +869,7 @@ export const galleryItems: Project[] = [
         imageAltEn: "Three design proposals for the temple doors and ornamental gothic arches",
         quoteEs: "Iteraciones de arcos góticos, escultura tallada y umbrales con energía amatista.",
         quoteEn: "Iterations of gothic arches, carved stone motifs, and amethyst-lit thresholds.",
-        categoryTags: ["environment"],
+        categoryTags: ["environment", "zenith"],
         footerLeftEs: "Vista entrada — Puertas",
         footerLeftEn: "Entrance View — Doors",
         footerRightEs: "LÁMINA 06"
@@ -887,7 +887,7 @@ export const galleryItems: Project[] = [
         imageAltEn: "Finished color concept painting of the abandoned temple entrance view",
         quoteEs: "Atmósfera final de la entrada entre columnas derruidas, enredaderas y luz de cristales.",
         quoteEn: "Final entrance atmosphere framed by weathered columns, vines, and crystal glow.",
-        categoryTags: ["environment"],
+        categoryTags: ["environment", "zenith"],
         footerLeftEs: "Vista entrada",
         footerLeftEn: "Entrance View",
         footerRightEs: "LÁMINA 07"
@@ -1643,8 +1643,8 @@ export function getSketchbookPages(project: Project): SketchbookPagesConfig {
       pageNumber: "PÁG. 01",
       sectionHeaderEs: "DISEÑO DE LOS PERSONAJES",
       sectionHeaderEn: "CHARACTER DESIGN",
-      subHeaderEs: `${project.categoryEs} · ${project.year}`,
-      subHeaderEn: `${project.categoryEn} · ${project.year}`,
+      subHeaderEs: `${project.categoryEs}`,
+      subHeaderEn: `${project.categoryEn}`,
       titleEs: `${project.titleEs} — Diseño de personaje`,
       titleEn: `${project.titleEn} — Character Design`,
       imageUrl: project.processImages[1]?.url || project.imageUrl,
@@ -1743,8 +1743,8 @@ export function getSketchbookPages(project: Project): SketchbookPagesConfig {
       imageAltEn: `Finished work of ${project.titleEn}`,
       notesTitleEs: "FICHA TÉCNICA DE LA OBRA",
       notesTitleEn: "ARTWORK TECHNICAL SHEET",
-      notesEs: `${project.descriptionEs} Creado en ${project.year} con ${project.tools}.`,
-      notesEn: `${project.descriptionEn} Created in ${project.year} using ${project.tools}.`,
+      notesEs: `${project.descriptionEs} Realizado con ${project.tools}.`,
+      notesEn: `${project.descriptionEn} Created using ${project.tools}.`,
       footerLeftEs: "Obra Maestra Final",
       footerLeftEn: "Final Masterwork",
       footerRightEs: "LÁMINA 05 · MMP",
@@ -1785,8 +1785,8 @@ export function getSketchbookPages(project: Project): SketchbookPagesConfig {
       notesEn: project.descriptionEn,
       footerLeftEs: "Marina Martín Prieto",
       footerLeftEn: "Marina Martín Prieto",
-      footerRightEs: `${project.sketchbookVol} · ${project.year}`,
-      footerRightEn: `${project.sketchbookVol} · ${project.year}`
+      footerRightEs: `${project.sketchbookVol}`,
+      footerRightEn: `${project.sketchbookVol}`
     }
   };
 }
@@ -1826,6 +1826,7 @@ const CATEGORY_PATTERNS: Record<ProjectSectionTag, RegExp> = {
   character: /\b(personaje|personajes|character|characters|silueta|siluetas|silhouette|vestuario|indumentaria|costume|rostro|facial|face|portrait|retrato|anatom|creature|criatura)\b/i,
   props: /\b(prop|props|atrezo|arma|armas|weapon|objeto|objetos|object|artefacto|artifact|reliquia|relic|item|equipamiento|asset)\b/i,
   keyframe: /\b(ilustraci|illustration|keyframe|keyframes|escena|escenas|scene|lámina final|final plate|color key|splash|portada|masterwork)\b/i,
+  zenith: /\b(zenith)\b/i,
 };
 
 /**

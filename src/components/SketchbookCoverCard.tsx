@@ -146,7 +146,6 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.mem
           {/* Cover Header Details */}
           <div className="relative z-10 pl-10 sm:pl-11 md:pl-12 pr-4 pt-3 sm:pt-3.5 flex items-center justify-between text-[10px] font-mono tracking-widest text-bone-muted">
             <span className="uppercase font-medium text-bone">{localizedVol}</span>
-            <span className="font-medium text-bone-muted">{project.year}</span>
           </div>
 
           {/* Center Artwork Plate (Square / Crisp) */}

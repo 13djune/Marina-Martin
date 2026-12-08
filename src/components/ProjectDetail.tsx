@@ -162,7 +162,7 @@ export default function ProjectDetail({
         <div className="flex flex-col items-center text-center max-w-[48vw] sm:max-w-none">
           <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] uppercase font-mono tracking-[0.2em] text-bone-muted font-semibold">
             <BookOpen size={12} style={{ color: project.accentColor }} aria-hidden="true" />
-            <span>{localizedVol} · {project.year}</span>
+            <span>{localizedVol}</span>
             {jumpedSectionLabel && (
               <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#5b6c4b]/35 border border-[#B8C5A8]/40 text-[#B8C5A8] text-[9px] tracking-wider">
                 ↳ {jumpedSectionLabel}
@@ -208,7 +208,6 @@ export default function ProjectDetail({
             titleEs={project.titleEs}
             titleEn={project.titleEn}
             sketchbookVol={localizedVol}
-            year={project.year}
             accentColor={project.accentColor}
             onClose={() => setZoomedImage(null)}
           />

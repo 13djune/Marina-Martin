@@ -70,6 +70,7 @@ export default function Gallery() {
     { id: 'character', labelEs: 'Personajes', labelEn: 'Characters' },
     { id: 'props', labelEs: 'Atrezo & Props', labelEn: 'Props' },
     { id: 'keyframe', labelEs: 'Keyframe & Escenas', labelEn: 'Keyframe' },
+    { id: 'zenith', labelEs: 'Proyecto Zenith', labelEn: 'Project Zenith' },
   ], []);
 
   const filteredItems = useMemo(() => {

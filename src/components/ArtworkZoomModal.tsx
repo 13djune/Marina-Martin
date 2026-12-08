@@ -246,7 +246,7 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
           </div>
           <div className="flex flex-col">
             <span className="text-[10px] font-mono tracking-widest text-bone-muted uppercase">
-              {sketchbookVol || t('ARCHIVADO', 'ARCHIVED')} · {year || '2024'}
+              {sketchbookVol || t('ARCHIVADO', 'ARCHIVED')}
             </span>
             <h3 className="text-xs sm:text-sm font-serif italic font-bold text-bone truncate max-w-[200px] sm:max-w-md">
               {t(titleEs, titleEn)}
