@@ -81,30 +81,30 @@ export default function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-[80] transition-all duration-300 ${
+        className={`site-navbar fixed top-0 left-0 right-0 z-[80] transition-all duration-300 ${
           isScrolled 
-            ? 'bg-[#5E3F47]/92 backdrop-blur-xl py-3.5 sm:py-4 border-b border-white/20 shadow-[0_4px_30px_rgba(28,14,20,0.5)]' 
-            : 'bg-transparent py-5 sm:py-6'
+            ? 'bg-[#5E3F47]/92 backdrop-blur-xl pt-[max(env(safe-area-inset-top),0.75rem)] pb-3 sm:pb-3.5 border-b border-white/20 shadow-[0_4px_30px_rgba(28,14,20,0.5)]' 
+            : 'bg-transparent pt-[max(env(safe-area-inset-top),1.1rem)] pb-3.5 sm:pb-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex justify-between items-center">
+        <div className="max-w-[1440px] mx-auto pl-[max(env(safe-area-inset-left),1rem)] pr-[max(env(safe-area-inset-right),1rem)] sm:px-6 lg:px-12 flex justify-between items-center gap-3">
           <a 
             href="#" 
             onClick={(e) => handleNavClick(e, '#')}
-            className="text-lg sm:text-xl md:text-2xl font-bold tracking-tighter uppercase border-b-2 border-[#B8C5A8] pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8] text-[#faf7f2] hover:text-[#ffd8dc] transition-colors"
+            className="text-[clamp(0.875rem,3vw,1.35rem)] whitespace-nowrap min-h-[44px] inline-flex items-center font-serif font-bold tracking-[0.04em] uppercase border-b-2 border-[#B8C5A8] pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8] text-[#faf7f2] hover:text-[#ffd8dc] transition-colors shrink-0"
             aria-label={t("Marina Martín Prieto · Inicio", "Marina Martín Prieto · Home")}
           >
             MARINA • MARTÍN PRIETO
           </a>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.25em] font-sans text-[#faf7f2] font-semibold">
+          {/* Desktop Nav (lg+ to prevent tablet crowding) */}
+          <div className="hidden lg:flex items-center gap-6 xl:gap-8 text-xs uppercase tracking-[0.18em] font-sans text-[#faf7f2] font-semibold">
             {navLinks.map((link) => (
               <a
                 key={link.nameEn}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="hover:text-[#ffd8dc] transition-colors min-h-[44px] flex items-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8]"
+                className="hover:text-[#ffd8dc] transition-colors min-h-[44px] flex items-center px-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8]"
               >
                 {t(link.nameEs, link.nameEn)}
               </a>
@@ -112,21 +112,21 @@ export default function Navbar() {
             <button 
               type="button"
               onClick={toggleLang}
-              className="flex items-center gap-1.5 transition-colors ml-2 border border-white/25 hover:border-[#ffd8dc] px-3.5 min-h-[44px] rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8] cursor-pointer font-bold text-[#faf7f2] backdrop-blur-md bg-white/10 hover:bg-white/20"
+              className="flex items-center gap-1.5 transition-colors ml-1 border border-white/30 hover:border-[#ffd8dc] px-3.5 min-h-[44px] min-w-[44px] rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8] cursor-pointer font-sans font-bold text-[#faf7f2] backdrop-blur-md bg-white/12 hover:bg-white/22 shrink-0 whitespace-nowrap"
               aria-label={lang === 'es' ? 'Cambiar idioma a Inglés (EN)' : 'Switch language to Spanish (ES)'}
               title={lang === 'es' ? 'Cambiar a Inglés' : 'Switch to Spanish'}
             >
-              <Globe size={14} className="text-[#B8C5A8]" aria-hidden="true" />
-              <span className={`text-[11px] font-mono ${lang === 'es' ? 'text-[#B8C5A8] font-black underline underline-offset-2' : 'text-white/60 hover:text-[#ffd8dc]'}`}>ES</span>
-              <span className="text-white/30 text-[10px]">/</span>
-              <span className={`text-[11px] font-mono ${lang === 'en' ? 'text-[#B8C5A8] font-black underline underline-offset-2' : 'text-white/60 hover:text-[#ffd8dc]'}`}>EN</span>
+              <Globe size={14} className="text-[#B8C5A8] shrink-0" aria-hidden="true" />
+              <span className={`text-xs font-sans tracking-[0.08em] ${lang === 'es' ? 'text-[#B8C5A8] font-extrabold underline underline-offset-2' : 'text-[#faf7f2]/80 hover:text-[#ffd8dc] font-semibold'}`}>ES</span>
+              <span className="text-white/40 text-xs">/</span>
+              <span className={`text-xs font-sans tracking-[0.08em] ${lang === 'en' ? 'text-[#B8C5A8] font-extrabold underline underline-offset-2' : 'text-[#faf7f2]/80 hover:text-[#ffd8dc] font-semibold'}`}>EN</span>
             </button>
           </div>
 
-          {/* Mobile Hamburguer Toggle Button (Min 44x44px for WCAG AAA) */}
+          {/* Mobile & Tablet Hamburger Toggle Button (Min 44x44px) */}
           <button
             type="button"
-            className="md:hidden flex items-center justify-center w-11 h-11 relative group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8] rounded-xl"
+            className="lg:hidden flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] relative group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8] rounded-xl shrink-0 touch-manipulation"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
             aria-label={isMobileMenuOpen ? t("Cerrar menú de navegación", "Close navigation menu") : t("Abrir menú de navegación", "Open navigation menu")}
@@ -156,10 +156,10 @@ export default function Navbar() {
         </div>
       </motion.nav>
 
-      {/* Fullscreen Mobile Drawer Menu */}
+      {/* Fullscreen Mobile & Tablet Drawer Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <div className="fixed inset-0 z-[85] md:hidden">
+          <div className="fixed inset-0 z-[85] lg:hidden">
             {/* Backdrop Blur Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -177,24 +177,24 @@ export default function Navbar() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -20, opacity: 0 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-h-[100dvh] overflow-y-auto bg-[#5E3F47] border-b border-white/20 shadow-[0_20px_50px_rgba(28,14,20,0.5)] px-6 pt-safe pb-8 flex flex-col justify-between text-[#faf7f2]"
+              className="mobile-drawer-panel relative w-full max-h-[100dvh] overflow-y-auto overscroll-contain bg-[#5E3F47] border-b border-white/20 shadow-[0_20px_50px_rgba(28,14,20,0.5)] pl-[max(env(safe-area-inset-left),1.25rem)] pr-[max(env(safe-area-inset-right),1.25rem)] sm:px-8 pt-[max(env(safe-area-inset-top),0.75rem)] pb-[max(env(safe-area-inset-bottom),1.5rem)] flex flex-col justify-between text-[#faf7f2]"
             >
               {/* Drawer Header */}
-              <div className="flex items-center justify-between pt-4 pb-5 border-b border-white/15">
-                <div className="flex flex-col">
-                  <span className="text-sm font-serif font-bold text-[#faf7f2] uppercase tracking-wider">
+              <div className="flex items-center justify-between gap-3 pt-2 pb-4 border-b border-white/15">
+                <div className="flex flex-col min-w-0">
+                  <span className="text-sm sm:text-base font-serif font-bold text-[#faf7f2] uppercase tracking-[0.05em] truncate">
                     MARINA MARTÍN PRIETO
                   </span>
-                  <span className="text-[10px] font-mono tracking-widest text-[#B8C5A8] uppercase flex items-center gap-1 mt-0.5">
-                    <Sparkles size={11} className="text-[#B8C5A8]" />
-                    {t("Concept Art & Bellas Artes", "Concept Art & Fine Arts")}
+                  <span className="text-[11px] font-sans font-semibold tracking-[0.16em] text-[#B8C5A8] uppercase flex items-center gap-1 mt-0.5">
+                    <Sparkles size={11} className="text-[#B8C5A8] shrink-0" />
+                    <span className="truncate">{t("Concept Art & Bellas Artes", "Concept Art & Fine Arts")}</span>
                   </span>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-[#faf7f2] hover:text-[#B8C5A8] hover:border-[#B8C5A8] transition-all cursor-pointer"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-[#faf7f2] hover:text-[#B8C5A8] hover:border-[#B8C5A8] transition-all cursor-pointer shrink-0 touch-manipulation"
                   aria-label={t("Cerrar menú", "Close menu")}
                 >
                   <X size={20} />
@@ -202,7 +202,7 @@ export default function Navbar() {
               </div>
 
               {/* Navigation Links with Numbers */}
-              <nav className="py-6 flex flex-col gap-2">
+              <nav className="drawer-nav py-5 flex flex-col gap-1.5" aria-label={t("Navegación móvil", "Mobile navigation")}>
                 {navLinks.map((link, index) => (
                   <motion.a
                     key={link.nameEn}
@@ -211,26 +211,26 @@ export default function Navbar() {
                     initial={{ opacity: 0, x: -15 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 * (index + 1), duration: 0.3 }}
-                    className="flex items-center justify-between p-3.5 rounded-2xl hover:bg-white/10 border border-transparent hover:border-white/20 transition-all group min-h-[52px]"
+                    className="flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-white/10 border border-transparent hover:border-white/20 transition-all group min-h-[48px] touch-manipulation"
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs font-mono text-[#B8C5A8] font-bold">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="text-xs font-mono text-[#B8C5A8] font-bold shrink-0">
                         {link.number}
                       </span>
-                      <span className="text-xl font-serif font-bold text-[#faf7f2] group-hover:text-[#ffd8dc] transition-colors italic">
+                      <span className="text-lg sm:text-xl font-serif font-bold text-[#faf7f2] group-hover:text-[#ffd8dc] transition-colors italic truncate">
                         {t(link.nameEs, link.nameEn)}
                       </span>
                     </div>
-                    <ArrowRight size={18} className="text-[#eedbe1] group-hover:text-[#ffd8dc] group-hover:translate-x-1 transition-all" />
+                    <ArrowRight size={18} className="text-[#eedbe1] group-hover:text-[#ffd8dc] group-hover:translate-x-1 transition-all shrink-0" />
                   </motion.a>
                 ))}
               </nav>
 
               {/* Bottom Actions & Language Selector */}
-              <div className="pt-5 border-t border-white/15 space-y-4">
+              <div className="pt-4 border-t border-white/15 space-y-3.5">
                 {/* Language Switcher */}
-                <div className="flex items-center justify-between p-2 rounded-2xl bg-white/[0.06] border border-white/15">
-                  <span className="text-xs font-mono uppercase tracking-widest text-[#eedbe1] pl-2 flex items-center gap-1.5 font-bold">
+                <div className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-2xl bg-white/[0.06] border border-white/15">
+                  <span className="text-xs font-sans uppercase tracking-[0.14em] text-[#eedbe1] pl-2 flex items-center gap-1.5 font-semibold">
                     <Globe size={14} className="text-[#B8C5A8]" />
                     {t("Idioma", "Language")}:
                   </span>
@@ -240,7 +240,7 @@ export default function Navbar() {
                       onClick={() => {
                         if (lang !== 'es') toggleLang();
                       }}
-                      className={`text-xs font-mono px-3 py-1.5 rounded-xl font-bold transition-all ${
+                      className={`text-xs font-sans tracking-[0.08em] px-3.5 min-h-[44px] rounded-xl font-bold transition-all touch-manipulation ${
                         lang === 'es'
                           ? 'bg-[#5b6c4b] text-[#faf7f2] border border-[#7e946a] shadow-md'
                           : 'text-[#faf7f2] hover:text-[#B8C5A8] bg-white/10'
@@ -253,7 +253,7 @@ export default function Navbar() {
                       onClick={() => {
                         if (lang !== 'en') toggleLang();
                       }}
-                      className={`text-xs font-mono px-3 py-1.5 rounded-xl font-bold transition-all ${
+                      className={`text-xs font-sans tracking-[0.08em] px-3.5 min-h-[44px] rounded-xl font-bold transition-all touch-manipulation ${
                         lang === 'en'
                           ? 'bg-[#5b6c4b] text-[#faf7f2] border border-[#7e946a] shadow-md'
                           : 'text-[#faf7f2] hover:text-[#B8C5A8] bg-white/10'
@@ -265,31 +265,31 @@ export default function Navbar() {
                 </div>
 
                 {/* Direct Action Buttons */}
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => {
                       setIsMobileMenuOpen(false);
                       downloadCV();
                     }}
-                    className="flex items-center justify-center gap-2 p-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-mono uppercase tracking-wider text-[#faf7f2] font-bold transition-all active:scale-95 shadow-sm"
+                    className="flex items-center justify-center gap-2 px-4 min-h-[46px] rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-sans uppercase tracking-[0.08em] text-[#faf7f2] font-bold transition-colors active:scale-95 shadow-sm touch-manipulation whitespace-nowrap"
                   >
-                    <Download size={14} className="text-[#B8C5A8]" />
-                    <span>{t("CURRÍCULUM", "RESUME")}</span>
+                    <Download size={14} className="text-[#B8C5A8] shrink-0" aria-hidden="true" />
+                    <span>{t("Currículum", "Resume")}</span>
                   </button>
 
                   <a
                     href="#contact"
                     onClick={(e) => handleNavClick(e, '#contact')}
-                    className="flex items-center justify-center gap-2 p-3 rounded-xl bg-[#faf7f2] hover:bg-[#B8C5A8] text-xs font-mono uppercase tracking-wider text-[#263120] hover:text-[#263120] font-black transition-all active:scale-95 shadow-md"
+                    className="flex items-center justify-center gap-2 px-4 min-h-[46px] rounded-xl bg-[#faf7f2] hover:bg-[#B8C5A8] text-xs font-sans uppercase tracking-[0.08em] text-[#1a2216] hover:text-[#1a2216] font-extrabold transition-colors active:scale-95 shadow-md touch-manipulation whitespace-nowrap"
                   >
-                    <span className="text-[#263120]">{t("CONTACTO", "CONTACT")}</span>
-                    <ArrowRight size={14} className="text-[#263120]" />
+                    <span className="text-[#1a2216]">{t("Contacto", "Contact")}</span>
+                    <ArrowRight size={14} className="text-[#1a2216] shrink-0" aria-hidden="true" />
                   </a>
                 </div>
 
                 {/* Subtle Status Line */}
-                <p className="text-[11px] font-mono text-center text-[#eedbe1] pt-2 font-medium">
+                <p className="text-xs font-sans text-center text-[#eedbe1] pt-1 font-medium">
                   ✦ {t("Disponible para comisiones & estudios de arte", "Available for commissions & art studios")}
                 </p>
               </div>

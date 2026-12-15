@@ -88,7 +88,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
         </motion.div>
         
         {/* Loading Text */}
-        <div className="text-vampire-red font-mono text-xs uppercase tracking-[0.4em] font-bold mb-4">
+        <div className="text-vampire-red font-sans text-xs uppercase tracking-[0.3em] font-semibold mb-4">
           {t("Cargando", "Loading")}
         </div>
         

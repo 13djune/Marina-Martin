@@ -41,7 +41,7 @@ export default function Divider() {
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full flex items-center justify-center py-16 opacity-75 overflow-hidden">
+    <div ref={containerRef} className="w-full flex items-center justify-center py-6 sm:py-10 lg:py-14 opacity-75 overflow-x-clip">
       <div 
         ref={leftLineRef} 
         className="h-[1px] flex-grow bg-gradient-to-r from-transparent via-vampire-red/20 to-vampire-red/50 origin-right" 

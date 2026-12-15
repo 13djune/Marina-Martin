@@ -19,8 +19,8 @@ export interface ProfileCardProps {
 }
 
 const ProfileCardComponent: React.FC<ProfileCardProps> = ({
-  avatarUrl = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2864&auto=format&fit=crop',
-  miniAvatarUrl,
+  avatarUrl = '/assets/aistudio/foto_cv_f98d806c.png',
+  miniAvatarUrl = '/assets/aistudio/ilustracion_carmilla_01_ab181747.webp',
   name = 'Marina Martín Prieto',
   title = 'Concept Artist',
   handle = 'black_umi',
@@ -40,9 +40,9 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
   const [glarePos, setGlarePos] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
   const [isHovered, setIsHovered] = useState<boolean>(false);
 
-  // Smooth Native 3D Tilt calculation (Mobile & Desktop compatible)
+  // Smooth Native 3D Tilt calculation strictly for mouse pointers (prevents stuck tilt on touch devices)
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (!enableTilt || !cardRef.current) return;
+    if (e.pointerType !== 'mouse' || !enableTilt || !cardRef.current) return;
 
     const rect = cardRef.current.getBoundingClientRect();
     const clientX = e.clientX;
@@ -64,7 +64,8 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
     setGlarePos({ x: clampX * 100, y: clampY * 100 });
   }, [enableTilt]);
 
-  const handlePointerEnter = useCallback(() => {
+  const handlePointerEnter = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     setIsHovered(true);
   }, []);
 
@@ -119,7 +120,7 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
             src={avatarUrl}
             alt={name || 'Marina Martín Prieto'}
             loading="lazy"
-            className="w-full h-full object-cover object-center filter contrast-[1.04] brightness-95 transform transition-transform duration-700 ease-out"
+            className="w-full h-full object-cover object-[50%_20%] filter contrast-[1.03] brightness-95 transform transition-transform duration-700 ease-out"
             style={{
               transform: isHovered ? 'scale(1.04)' : 'scale(1)',
             }}
@@ -170,46 +171,46 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
         {/* 6. Floating Frosted Glass User Info Pill (Strictly Mobile-First, Accessible) */}
         {showUserInfo && (
           <div
-            className="absolute left-3 right-3 bottom-3 sm:left-4 sm:right-4 sm:bottom-4 z-[10] flex items-center justify-between rounded-[22px] px-3.5 sm:px-4 py-2.5 sm:py-3 border border-white/30 backdrop-blur-2xl bg-white/[0.08] shadow-[0_12px_35px_rgba(0,0,0,0.7),inset_0_1.5px_1px_rgba(255,255,255,0.45)]"
+            className="absolute left-2.5 right-2.5 bottom-2.5 sm:left-4 sm:right-4 sm:bottom-4 z-[10] flex items-center justify-between gap-2.5 rounded-[20px] sm:rounded-[22px] px-3 sm:px-4 py-2.5 sm:py-3 border border-white/25 backdrop-blur-xl bg-[#111512]/82 shadow-[0_12px_35px_rgba(0,0,0,0.75)]"
             style={{
               transform: 'translateZ(25px)',
             }}
           >
             {/* User Details */}
-            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-white/30 shrink-0">
-                <img
-                  src={miniAvatarUrl || avatarUrl}
-                  alt={name || 'User'}
-                  className="w-full h-full object-cover rounded-full"
-                />
-                {/* Glowing Online Status Indicator */}
+            <div className="flex items-center gap-2.5 min-w-0 flex-1">
+              <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0">
+                <div className="w-full h-full rounded-full overflow-hidden border border-white/30">
+                  <img
+                    src={miniAvatarUrl || avatarUrl}
+                    alt={`@${handle}`}
+                    className="w-full h-full object-cover object-[50%_38%] scale-[2.25] origin-[50%_28%]"
+                  />
+                </div>
                 <div 
-                  className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#22c55e] border-2 border-[#121614] shadow-[0_0_8px_#22c55e]"
+                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#4ade80] border-2 border-[#111512] z-10"
                   title={status}
                   aria-hidden="true"
                 />
               </div>
 
               <div className="flex flex-col min-w-0">
-                <span className="text-bone text-xs sm:text-sm font-sans font-bold truncate leading-tight">
+                <span className="text-[#faf7f2] text-xs sm:text-sm font-sans font-bold truncate leading-tight">
                   @{handle}
                 </span>
-                <span className="text-[#4ade80] text-[10px] sm:text-[11px] font-sans font-medium flex items-center gap-1 leading-tight mt-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80] animate-pulse inline-block" />
-                  <span className="truncate">{status}</span>
+                <span className="text-[#B8C5A8] text-[11px] font-sans font-medium truncate leading-tight mt-0.5">
+                  {status}
                 </span>
               </div>
             </div>
 
-            {/* Contact Action Button - Min 44x44px Touch Target for WCAG AAA */}
+            {/* Contact Action Button - High Contrast & Min 44x44px Touch Target */}
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onContactClick?.();
               }}
-              className="min-h-[44px] min-w-[44px] px-3 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-mono uppercase tracking-wider font-bold text-bone hover:text-black bg-vampire-red/25 hover:bg-vampire-red border border-vampire-red/60 hover:border-vampire-red transition-all duration-300 cursor-pointer shadow-md hover:shadow-[0_0_15px_rgba(184,197,168,0.6)] hover:scale-105 active:scale-95 shrink-0 ml-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vampire-red"
+              className="min-h-[44px] px-3.5 sm:px-4 py-2 rounded-xl text-xs font-sans uppercase tracking-[0.06em] font-extrabold text-[#1a2216] hover:text-[#1a2216] bg-[#B8C5A8] hover:bg-[#faf7f2] border border-[#B8C5A8] hover:border-[#faf7f2] transition-colors duration-200 cursor-pointer shadow-md active:scale-95 shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#faf7f2]"
               aria-label={`${contactText}: Marina Martín Prieto`}
             >
               {contactText}

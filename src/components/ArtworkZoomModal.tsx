@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../LanguageContext';
 import { getOptimizedImageUrl } from '../utils/imageOptimizer';
+import { useFocusTrap } from '../utils/useFocusTrap';
 
 interface ArtworkZoomModalProps {
   imageUrl: string;
@@ -33,10 +34,14 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
   const [scale, setScale] = useState<number>(1);
   const [position, setPosition] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState<boolean>(false);
+  const modalRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const dragStartRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const dragOriginRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const hasDraggedRef = useRef<boolean>(false);
+  const lastTapRef = useRef<number>(0);
+
+  useFocusTrap(modalRef, true);
 
   // Safe close that strictly stops propagation and stays in sketchbook
   const handleSafeClose = useCallback((e?: React.MouseEvent) => {
@@ -211,6 +216,22 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
     touchStartDistRef.current = null;
   };
 
+  const handleImageTouchEnd = (e: React.TouchEvent) => {
+    if (e.changedTouches.length !== 1 || hasDraggedRef.current) return;
+    const now = Date.now();
+    if (now - lastTapRef.current < 300) {
+      e.stopPropagation();
+      if (scale > 1.05) {
+        resetZoom();
+      } else {
+        setScale(2.5);
+      }
+      lastTapRef.current = 0;
+    } else {
+      lastTapRef.current = now;
+    }
+  };
+
   // Clicking anywhere on the dark backdrop outside the photo closes the zoom view
   const handleBackdropClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -225,30 +246,38 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
 
   return (
     <motion.div
+      ref={modalRef}
+      tabIndex={-1}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${t("Lámina ampliada:", "Enlarged artwork:")} ${t(titleEs, titleEn)}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[95] bg-black/97 flex flex-col justify-between overflow-hidden select-none"
+      className="fixed inset-0 h-[100dvh] z-[95] bg-black/97 flex flex-col justify-between overflow-hidden select-none"
       onClick={handleBackdropClick}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
     >
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {`${t("Nivel de zoom", "Zoom level")} ${zoomPercent}%`}
+      </div>
       {/* Top Floating Control Bar */}
       <header 
-        className="relative z-50 w-full px-4 sm:px-6 py-3 pt-[max(env(safe-area-inset-top),0.75rem)] flex items-center justify-between border-b border-white/10 bg-black/85 shrink-0"
+        className="modal-header-compact relative z-50 w-full pl-[max(env(safe-area-inset-left),1rem)] pr-[max(env(safe-area-inset-right),1rem)] sm:px-6 py-2.5 sm:py-3 pt-[max(env(safe-area-inset-top),0.65rem)] flex items-center justify-between gap-2 border-b border-white/10 bg-black/85 shrink-0"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left: Project title & metadata info */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div className="w-8 h-8 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center text-vampire-red shrink-0">
             <BookOpen size={16} style={{ color: accentColor }} />
           </div>
-          <div className="flex flex-col">
-            <span className="text-[10px] font-mono tracking-widest text-bone-muted uppercase">
+          <div className="flex flex-col min-w-0">
+            <span className="text-[10px] font-mono tracking-widest text-bone-muted uppercase truncate">
               {sketchbookVol || t('ARCHIVADO', 'ARCHIVED')}
             </span>
-            <h3 className="text-xs sm:text-sm font-serif italic font-bold text-bone truncate max-w-[200px] sm:max-w-md">
+            <h3 className="text-xs sm:text-sm font-serif italic font-bold text-bone truncate max-w-[46vw] sm:max-w-md">
               {t(titleEs, titleEn)}
             </h3>
           </div>
@@ -258,13 +287,13 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
         <button
           type="button"
           onClick={handleSafeClose}
-          className="min-h-[44px] min-w-[44px] flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full border border-white/20 bg-black/70 hover:bg-vampire-red hover:border-vampire-red text-bone hover:text-black transition-all cursor-pointer shadow-xl active:scale-95 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vampire-red focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          className="min-h-[44px] min-w-[44px] flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-white/20 bg-black/70 hover:bg-vampire-red hover:border-vampire-red text-bone hover:text-black transition-all cursor-pointer shadow-xl active:scale-95 group shrink-0 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vampire-red focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           aria-label={t("Cerrar y volver al cuaderno", "Close and return to sketchbook")}
           title={t("Cerrar y volver al cuaderno (Esc)", "Close and return to sketchbook (Esc)")}
         >
           <X size={18} className="group-hover:rotate-90 transition-transform duration-200" aria-hidden="true" />
-          <span className="text-xs font-serif font-bold tracking-wider hidden sm:inline">
-            {t("VOLVER AL CUADERNO", "RETURN TO SKETCHBOOK")}
+          <span className="text-xs font-sans font-bold uppercase tracking-[0.08em] hidden sm:inline">
+            {t("Volver al cuaderno", "Return to sketchbook")}
           </span>
         </button>
       </header>
@@ -287,6 +316,7 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
           className="relative max-w-full max-h-full flex items-center justify-center"
           onClick={(e) => e.stopPropagation()}
           onDoubleClick={handleDoubleClick}
+          onTouchEnd={handleImageTouchEnd}
           style={{
             cursor: scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in',
           }}
@@ -302,14 +332,14 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
               x: isDragging ? { duration: 0 } : { duration: 0.22 },
               y: isDragging ? { duration: 0 } : { duration: 0.22 },
             }}
-            className="relative flex items-center justify-center rounded-2xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.92)] max-w-[94vw] max-h-[80vh]"
+            className="zoom-stage-img relative flex items-center justify-center rounded-2xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.92)] max-w-[94vw] max-h-[76dvh]"
           >
             <img 
               src={getOptimizedImageUrl(imageUrl, 2400, 88)} 
               alt={`${t("Lámina ampliada:", "Enlarged artwork:")} ${t(titleEs, titleEn)}`} 
               loading="eager"
               decoding="async"
-              className="block w-auto h-auto max-w-[94vw] max-h-[80vh] rounded-2xl bg-[#fdfbf7] object-contain pointer-events-none select-none"
+              className="zoom-stage-img block w-auto h-auto max-w-[94vw] max-h-[76dvh] rounded-2xl bg-[#fdfbf7] object-contain pointer-events-none select-none"
               draggable={false}
             />
           </motion.div>
@@ -318,16 +348,16 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
 
       {/* Bottom Floating Control Bar with Zoom Buttons & Hint */}
       <footer 
-        className="relative z-50 w-full px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 bg-black/80 backdrop-blur-xl shrink-0"
+        className="modal-footer-compact relative z-50 w-full pl-[max(env(safe-area-inset-left),1rem)] pr-[max(env(safe-area-inset-right),1rem)] sm:px-6 pt-2.5 pb-[max(env(safe-area-inset-bottom),0.75rem)] flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2 sm:gap-3 border-t border-white/10 bg-black/80 backdrop-blur-xl shrink-0"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Interaction Hint */}
-        <div className="text-xs font-mono text-bone-muted text-center sm:text-left flex items-center gap-2">
-          <span className="inline-block w-2 h-2 rounded-full bg-vampire-red animate-pulse" aria-hidden="true" />
+        <div className="zoom-hint-text text-[11px] sm:text-xs font-sans font-medium text-bone-muted text-center sm:text-left flex items-center gap-2">
+          <span className="inline-block w-2 h-2 rounded-full bg-vampire-red animate-pulse shrink-0" aria-hidden="true" />
           <span>
             {scale > 1
               ? t("Arrastra para mover la lámina · Clic en lo negro o Esc para volver", "Drag to pan image · Click dark backdrop or Esc to return")
-              : t("Clic fuera de la imagen o Esc para volver · Rueda o doble clic para zoom", "Click outside image or Esc to return · Wheel or double click to zoom")
+              : t("Pellizca, usa la rueda o doble toque para zoom · Clic fuera o Esc para salir", "Pinch, scroll or double tap to zoom · Click outside or Esc to close")
             }
           </span>
         </div>
@@ -354,7 +384,7 @@ export const ArtworkZoomModal: React.FC<ArtworkZoomModalProps> = ({
           <button
             type="button"
             onClick={resetZoom}
-            className="px-3.5 h-11 rounded-xl border border-white/20 bg-black/70 hover:bg-white/10 text-bone text-xs font-mono font-bold flex items-center justify-center transition-all cursor-pointer min-w-[76px] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vampire-red"
+            className="px-3.5 h-11 rounded-xl border border-white/20 bg-black/70 hover:bg-white/10 text-bone text-xs font-mono tabular-nums font-bold flex items-center justify-center transition-all cursor-pointer min-w-[76px] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vampire-red"
             title={t("Restablecer zoom al 100% (0)", "Reset zoom to 100% (0)")}
             aria-label={`${t("Nivel de zoom actual:", "Current zoom level:")} ${zoomPercent}%. ${t("Haz clic para restablecer.", "Click to reset.")}`}
           >

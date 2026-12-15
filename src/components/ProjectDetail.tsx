@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, BookOpen, Info, Maximize2, X, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookOpen } from 'lucide-react';
 import {
   Project,
   GalleryCategoryId,
@@ -13,6 +13,7 @@ import { useLanguage } from '../LanguageContext';
 import Sketchbook from './Sketchbook';
 import ArtworkZoomModal from './ArtworkZoomModal';
 import { preloadImages, getOptimizedImageUrl } from '../utils/imageOptimizer';
+import { useFocusTrap } from '../utils/useFocusTrap';
 
 interface ProjectDetailProps {
   project: Project;
@@ -30,6 +31,9 @@ export default function ProjectDetail({
   const localizedVol = lang === 'en' ? project.sketchbookVol.replace(/\bLIBRO\b/gi, 'BOOK') : project.sketchbookVol;
   const [zoomedImage, setZoomedImage] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // WCAG focus trap: active while sketchbook dialog is open and yields when nested zoom lightbox is open
+  useFocusTrap(containerRef, !zoomedImage);
 
   const jumpedSectionLabel = (() => {
     if (initialCategory === 'all') return null;
@@ -109,6 +113,7 @@ export default function ProjectDetail({
   return createPortal(
     <motion.div
       ref={containerRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={`${t("Cuaderno de estudio 3D", "3D studio sketchbook")}: ${t(project.titleEs, project.titleEn)}`}
@@ -116,7 +121,7 @@ export default function ProjectDetail({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25, ease: 'easeOut' }}
-      className="fixed inset-0 z-[90] overflow-hidden select-none bg-[#090b0a]/97 text-bone flex flex-col justify-between cursor-pointer"
+      className="fixed inset-0 h-[100dvh] z-[90] overflow-hidden select-none bg-[#090b0a]/97 text-bone flex flex-col justify-between cursor-pointer"
       data-lenis-prevent="true"
       onClick={handleBackdropClick}
     >
@@ -138,14 +143,14 @@ export default function ProjectDetail({
 
       {/* Top Header Toolbar */}
       <header 
-        className="relative z-40 w-full px-4 sm:px-6 md:px-8 py-2.5 pt-[max(env(safe-area-inset-top),0.75rem)] flex items-center justify-between border-b border-white/10 bg-black/70 backdrop-blur-md cursor-default"
+        className="modal-header-compact relative z-40 w-full pl-[max(env(safe-area-inset-left),1rem)] pr-[max(env(safe-area-inset-right),1rem)] sm:px-6 md:px-8 py-2.5 pt-[max(env(safe-area-inset-top),0.65rem)] flex items-center justify-between gap-2 border-b border-white/10 bg-black/75 backdrop-blur-md cursor-default shrink-0"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left: Volver Button - Min 44x44px Touch Target for WCAG AAA */}
         <button 
           type="button"
           onClick={() => onClose()}
-          className="min-h-[44px] min-w-[44px] flex items-center gap-2.5 sm:gap-3 bg-transparent cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vampire-red focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-lg px-2"
+          className="min-h-[44px] min-w-[44px] flex items-center gap-2 sm:gap-3 bg-transparent cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vampire-red focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-lg px-1.5 sm:px-2 touch-manipulation shrink-0"
           aria-label={t("Cerrar y volver a la galería", "Close and return to gallery")}
           title={t("Cerrar y volver a la galería (Esc)", "Close and return to gallery (Esc)")}
         >
@@ -153,51 +158,44 @@ export default function ProjectDetail({
             <div className="absolute inset-0 bg-black/60 backdrop-blur-md border border-vampire-red/30 rotate-45 organic-diamond transition-all duration-300 group-hover:bg-vampire-red group-hover:border-vampire-red group-hover:shadow-[0_0_15px_rgba(184,197,168,0.6)]" />
             <ArrowLeft size={16} className="text-vampire-red relative z-10 group-hover:text-black group-hover:-translate-x-1 transition-all duration-300" />
           </div>
-          <span className="text-bone uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[11px] sm:text-xs font-serif font-bold group-hover:text-vampire-red transition-colors">
-            {t('VOLVER', 'BACK')}
+          <span className="text-bone uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[11px] sm:text-xs font-sans font-bold group-hover:text-vampire-red transition-colors">
+            {t('Volver', 'Back')}
           </span>
         </button>
 
         {/* Center: Title & Volume */}
-        <div className="flex flex-col items-center text-center max-w-[48vw] sm:max-w-none">
-          <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] uppercase font-mono tracking-[0.2em] text-bone-muted font-semibold">
-            <BookOpen size={12} style={{ color: project.accentColor }} aria-hidden="true" />
+        <div className="flex flex-col items-center text-center min-w-0 flex-1 px-1">
+          <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[clamp(9px,1.8vw,11px)] uppercase font-mono tracking-[0.14em] sm:tracking-[0.2em] text-bone-muted font-semibold leading-tight">
+            <BookOpen size={12} style={{ color: project.accentColor }} className="shrink-0" aria-hidden="true" />
             <span>{localizedVol}</span>
             {jumpedSectionLabel && (
-              <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#5b6c4b]/35 border border-[#B8C5A8]/40 text-[#B8C5A8] text-[9px] tracking-wider">
+              <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#5b6c4b]/35 border border-[#B8C5A8]/40 text-[#B8C5A8] text-[9px] font-sans font-semibold tracking-wider">
                 ↳ {jumpedSectionLabel}
               </span>
             )}
           </div>
-          <h2 className="text-xs sm:text-sm md:text-base font-serif italic font-bold text-bone truncate max-w-xs sm:max-w-md">
+          <h2 className="text-[clamp(0.78rem,2vw,1.05rem)] font-serif italic font-bold text-bone leading-tight text-balance">
             {t(project.titleEs, project.titleEn)}
           </h2>
         </div>
 
         {/* Right: Spacer to maintain balance so VOLVER is the exclusive button */}
-        <div className="w-16 sm:w-24 hidden sm:block" aria-hidden="true" />
+        <div className="w-12 sm:w-24 hidden sm:block shrink-0" aria-hidden="true" />
       </header>
 
       {/* Main Studio Stage with the 3D Sketchbook Preview Style */}
       <main 
-        className="relative z-30 flex-1 min-h-0 flex flex-col items-center justify-center px-2 sm:px-4 md:px-6 py-1 sm:py-2 w-full max-w-[1520px] mx-auto overflow-visible cursor-pointer"
+        className="relative z-30 flex-1 min-h-0 flex flex-col items-center justify-center pl-[max(env(safe-area-inset-left),0.5rem)] pr-[max(env(safe-area-inset-right),0.5rem)] sm:px-4 md:px-6 py-1 sm:py-2 w-full max-w-[1520px] mx-auto overflow-visible cursor-pointer"
       >
         <Sketchbook 
           project={project}
           autoOpenSpread={true}
           initialCategory={initialCategory}
           isDetail={true}
+          isZoomOpen={Boolean(zoomedImage)}
           onOpenZoom={(url) => setZoomedImage(url)}
-          className="my-auto w-full cursor-default"
+          className="w-full h-full cursor-default"
         />
-
-        {/* Subtle Accessible Outside-Click Dismiss Cue */}
-        <div 
-          className="mt-2 text-center text-[10px] sm:text-[11px] font-mono tracking-wider text-bone-muted/60 pointer-events-none select-none transition-opacity duration-300 hidden sm:block"
-          aria-hidden="true"
-        >
-          {t("✦ Haz clic fuera del cuaderno o pulsa Esc para salir", "✦ Click outside the sketchbook or press Esc to exit")}
-        </div>
       </main>
 
       {/* High-Resolution Interactive Artwork Zoom Lightbox Modal */}

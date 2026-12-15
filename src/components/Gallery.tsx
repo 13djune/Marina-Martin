@@ -80,96 +80,17 @@ export default function Gallery() {
     <section 
       ref={sectionRef} 
       id="portfolio" 
-      className="py-20 md:py-28 px-4 sm:px-6 md:px-12 relative z-10"
+      className="section-fluid overflow-x-clip relative z-10"
     >
-      <div className="max-w-7xl mx-auto">
-        {/* ========================================================================= */}
-        {/* EDITORIAL SHOWCASE CARD: Placed above Galería de Proyectos title           */}
-        {/* ========================================================================= */}
-        <div className="glass-panel rounded-3xl p-6 sm:p-8 md:p-10 mb-12 relative overflow-hidden bg-white/[0.08] border border-white/25 shadow-[0_25px_65px_rgba(28,14,20,0.5),inset_0_1.5px_1.5px_rgba(255,255,255,0.4)]">
-          {/* Top specular sheen */}
-          <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/60 to-transparent pointer-events-none" />
-
-          {/* Top coordinates & pills */}
-          <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-widest text-[#eedbe1] pb-4 mb-6 border-b border-white/20">
-            <div className="flex items-center gap-2">
-              <span className="text-white font-bold bg-[#5b6c4b]/30 px-2.5 py-0.5 rounded-full border border-[#B8C5A8]/30">[ {t("Visión Escultórica", "Sculptural Vision")} ]</span>
-              <span className="bg-white/[0.06] px-2.5 py-0.5 rounded-full border border-white/10">[ {t("Atmósfera Cinematográfica", "Cinematic Atmosphere")} ]</span>
-              <span className="bg-white/[0.06] px-2.5 py-0.5 rounded-full border border-white/10">[ {t("Claroscuro", "Chiaroscuro")} ]</span>
-            </div>
-            <div className="flex items-center gap-2 text-[#B8C5A8]">
-              <Sparkles size={12} />
-              <span>{t("DIRECCIÓN DE ARTE & NARRATIVA", "ART DIRECTION & LORE")}</span>
-            </div>
-          </div>
-
-          {/* Large Interleaved Typography: Text woven with real artwork capsules and lenses */}
-          <div className="text-left select-none space-y-3 sm:space-y-4">
-            <div className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-sans font-black uppercase text-[#faf7f2] leading-[1.15] tracking-tight flex flex-wrap items-center gap-x-3 gap-y-2.5">
-              <span>{t("CREAMOS", "WE CREATE")}</span>
-              
-              {/* Inline Image Capsule 1 */}
-              <span className="inline-flex items-center h-8 sm:h-11 md:h-13 px-2 sm:px-2.5 rounded-full bg-white/15 border border-white/30 overflow-hidden shadow-lg transform hover:scale-105 transition-transform align-middle">
-                <img 
-                  src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=75&w=240&auto=format&fit=crop" 
-                  alt={t("Entorno orgánico", "Organic environment")} 
-                  loading="lazy"
-                  decoding="async"
-                  className="w-12 sm:w-16 md:w-20 h-5 sm:h-7 md:h-9 object-cover rounded-full"
-                />
-                <span className="text-[10px] font-mono text-[#B8C5A8] ml-1.5 hidden sm:inline">[{t("Entorno", "Environment")}]</span>
-              </span>
-
-              <span>{t("MUNDOS", "VISUAL")}</span>
-              <span className="italic font-serif font-light text-[#B8C5A8]">{t("VISUALES", "WORLDS")}</span>
-              
-              {/* Inline Circular Image Lens 2 */}
-              <span className="inline-flex items-center justify-center w-8 h-8 sm:w-11 sm:h-11 md:w-13 md:h-13 rounded-full bg-white/20 border-2 border-white/40 overflow-hidden shadow-lg transform hover:scale-110 transition-transform align-middle">
-                <img 
-                  src="/images/hero-sculpture-1.webp" 
-                  alt={t("Estudio 3D", "3D study")} 
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-contain p-0.5"
-                />
-              </span>
-
-              <span>{t("PARA", "FOR")}</span>
-              <span>{t("CINE", "CINEMA")}</span>
-
-              {/* Inline Image Capsule 3 */}
-              <span className="inline-flex items-center h-8 sm:h-11 md:h-13 px-2 sm:px-2.5 rounded-full bg-white/15 border border-white/30 overflow-hidden shadow-lg transform hover:scale-105 transition-transform align-middle">
-                <img 
-                  src="https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=75&w=240&auto=format&fit=crop" 
-                  alt={t("Personaje y ropaje", "Character and costume")} 
-                  loading="lazy"
-                  decoding="async"
-                  className="w-12 sm:w-16 md:w-20 h-5 sm:h-7 md:h-9 object-cover rounded-full"
-                />
-                <span className="text-[10px] font-mono text-[#B8C5A8] ml-1.5 hidden sm:inline">[{t("Personaje", "Character")}]</span>
-              </span>
-
-              <span>&</span>
-              <span className="italic font-serif font-light text-[#faf7f2]">{t("VIDEOJUEGOS", "VIDEO GAMES")}</span>
-            </div>
-
-            <p className="text-xs sm:text-sm md:text-base font-serif italic text-[#eedbe1] max-w-3xl pt-2 leading-relaxed">
-              {t(
-                <>«Cada imagen es un destello de una <strong className="text-white font-semibold">historia no contada</strong>; la <strong className="text-white font-semibold">luz guía la mirada</strong>, mientras la <strong className="text-white font-semibold">forma esculpe la memoria visual</strong>.»</>,
-                <>«Each image is a spark of an <strong className="text-white font-semibold">untold story</strong>; <strong className="text-white font-semibold">light leads the eye</strong> while <strong className="text-white font-semibold">form sculpts the visual memory</strong>.»</>
-              )}
-            </p>
-          </div>
-        </div>
-
+      <div className="container-fluid">
         {/* Section Header: Galería de Proyectos */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-12 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-10 md:mb-12 gap-6">
           <div ref={headerRef} className="will-change-transform">
-            <div className="flex items-center gap-2 mb-3 text-xs font-mono uppercase tracking-[0.25em] text-[#B8C5A8] font-bold">
-              <BookOpen size={14} aria-hidden="true" />
-              <span>{t("ARCHIVO DE CUADERNOS & ESTUDIOS", "SKETCHBOOK ARCHIVE & STUDIES")}</span>
+            <div className="flex items-center gap-2 mb-3 text-xs font-sans uppercase tracking-[0.2em] text-[#B8C5A8] font-bold">
+              <BookOpen size={14} className="shrink-0" aria-hidden="true" />
+              <span>{t("Archivo de Cuadernos & Estudios", "Sketchbook Archive & Studies")}</span>
             </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif font-black uppercase text-[#faf7f2] italic leading-tight">
+            <h2 className="text-fluid-h2 font-serif font-bold italic text-[#faf7f2] text-balance">
               {t("Galería de", "Project")}<br/>
               <span className="text-[#B8C5A8]">{t("Proyectos", "Gallery")}</span>
             </h2>
@@ -180,14 +101,14 @@ export default function Gallery() {
           </div>
 
           <div ref={descRef} className="max-w-md space-y-3 will-change-transform">
-            <p className="text-[#eedbe1] text-sm md:text-base font-serif italic leading-relaxed">
+            <p className="text-[#eedbe1] text-sm md:text-base font-body font-normal leading-relaxed">
               {t(
                 <>Colección de <strong className="text-white font-semibold">cuadernos de bocetos encuadernados</strong>. Haz clic en cualquier portada para abrir el <strong className="text-white font-semibold">cuaderno interactivo en 3D</strong> y explorar su <strong className="text-white font-semibold">proceso de creación</strong>.</>,
                 <>Collection of <strong className="text-white font-semibold">bound sketchbooks</strong>. Click on any cover to open the <strong className="text-white font-semibold">interactive 3D book</strong> and explore its <strong className="text-white font-semibold">creative development process</strong>.</>
               )}
             </p>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#eedbe1]">
-              <Sparkles size={13} className="text-[#B8C5A8]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs font-sans tabular-nums text-[#eedbe1]">
+              <Sparkles size={13} className="text-[#B8C5A8] shrink-0" aria-hidden="true" />
               <span>
                 {t("Total en archivo:", "Archive total:")} <strong className="text-[#B8C5A8] font-bold">{galleryItems.length} {t("volúmenes", "volumes")}</strong>
               </span>
@@ -195,14 +116,14 @@ export default function Gallery() {
           </div>
         </div>
 
-        {/* Category Filter Tabs with Smooth Layout Transition Animation */}
+        {/* Category Filter Tabs: Horizontal snap-scroll on narrow mobile, wrapping on sm+ */}
         <div 
           ref={filterRef}
-          className="mb-10 flex flex-wrap items-center gap-2 sm:gap-2.5 pb-2 border-b border-white/15 will-change-transform"
+          className="mb-8 sm:mb-10 snap-scroll-x flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-2.5 pb-3 border-b border-white/15 will-change-transform"
           role="tablist"
           aria-label={t("Filtro de categorías de la galería", "Gallery categories filter")}
         >
-          <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#B8C5A8] mr-2 hidden sm:flex font-bold">
+          <div className="items-center gap-1.5 text-xs font-sans uppercase tracking-[0.16em] text-[#B8C5A8] mr-1 hidden sm:flex font-bold shrink-0">
             <Layers size={14} className="text-[#B8C5A8]" aria-hidden="true" />
             <span>{t("Filtrar:", "Filter:")}</span>
           </div>
@@ -216,17 +137,17 @@ export default function Gallery() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`relative px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8] ${
+                className={`relative px-4 min-h-[44px] rounded-full text-xs font-sans font-semibold uppercase tracking-[0.08em] transition-colors duration-200 cursor-pointer shrink-0 snap-start whitespace-nowrap touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8C5A8] ${
                   isActive
                     ? 'text-[#faf7f2] font-bold'
-                    : 'text-[#eedbe1] hover:text-[#B8C5A8] bg-white/[0.08] hover:bg-white/[0.15]'
+                    : 'text-[#faf7f2]/92 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15'
                 }`}
               >
                 {/* Active Pill Layout Indicator Animation */}
                 {isActive && (
                   <motion.span
                     layoutId="active-gallery-pill"
-                    className="absolute inset-0 rounded-full bg-[#5b6c4b] border border-[#7e946a] shadow-md z-0"
+                    className="absolute inset-0 rounded-full bg-[#5b6c4b] border border-[#B8C5A8]/70 shadow-md z-0"
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                   />
                 )}
@@ -235,12 +156,12 @@ export default function Gallery() {
             );
           })}
 
-          <div className="ml-auto text-[11px] font-mono text-[#eedbe1] hidden md:block">
+          <div className="ml-auto text-xs font-sans tabular-nums text-[#eedbe1] hidden md:block shrink-0 pl-2">
             {t("Mostrando", "Showing")} <strong className="text-[#B8C5A8]">{filteredItems.length}</strong> / {galleryItems.length}
           </div>
         </div>
 
-        {/* Sketchbook Covers Grid - With Scroll-Triggered Fade-In & Vertical Slide */}
+        {/* Sketchbook Covers Grid - Count-Aware Balanced Grid with Scroll-Triggered Fade-In & Vertical Slide */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
@@ -248,7 +169,15 @@ export default function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 min-h-[380px]"
+            className={`grid gap-6 sm:gap-7 lg:gap-8 min-h-[340px] ${
+              filteredItems.length === 1
+                ? 'grid-cols-1 max-w-[380px] mx-auto'
+                : filteredItems.length === 2
+                  ? 'grid-cols-1 sm:grid-cols-2 max-w-[820px] mx-auto'
+                  : filteredItems.length === 3
+                    ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                    : 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4'
+            }`}
           >
             {filteredItems.map((item, index) => (
               <motion.div
@@ -258,10 +187,10 @@ export default function Gallery() {
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{
                   duration: 0.65,
-                  delay: (index % 3) * 0.09,
+                  delay: (index % 4) * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="w-full will-change-transform"
+                className="w-full max-w-[390px] mx-auto will-change-transform"
               >
                 <SketchbookCoverCard
                   project={item}

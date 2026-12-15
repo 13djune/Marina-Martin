@@ -13,8 +13,8 @@ export default function Hero() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const titleLine1Ref = useRef<HTMLHeadingElement>(null);
-  const titleLine2Ref = useRef<HTMLHeadingElement>(null);
+  const titleLine1Ref = useRef<HTMLDivElement>(null);
+  const titleLine2Ref = useRef<HTMLDivElement>(null);
   const subtitleRef = useRef<HTMLDivElement>(null);
   const plateRightRef = useRef<HTMLDivElement>(null);
   const plateLeftRef = useRef<HTMLDivElement>(null);
@@ -129,7 +129,7 @@ export default function Hero() {
   return (
     <section 
       ref={sectionRef} 
-      className="relative min-h-[100svh] flex flex-col justify-between items-center overflow-hidden pt-20 sm:pt-24 pb-8 sm:pb-12 px-3 sm:px-6 md:px-12 select-none"
+      className="hero-section relative min-h-[100svh] flex flex-col justify-between items-center overflow-clip pt-[calc(env(safe-area-inset-top)+4.75rem)] sm:pt-[calc(env(safe-area-inset-top)+5.5rem)] pb-[max(env(safe-area-inset-bottom),1.5rem)] sm:pb-12 pl-[max(env(safe-area-inset-left),0.875rem)] pr-[max(env(safe-area-inset-right),0.875rem)] sm:px-6 lg:px-12 select-none"
     >
       {/* 1. Cinematic Deep Burgundy Mauve Atmosphere (#5E3F47) */}
       <div 
@@ -150,9 +150,8 @@ export default function Hero() {
       />
 
       {/* 2. Unified Atmospheric Green Corner Light Emitter & WebGL Rays (#5D6E4D) */}
-      {/* High-performance single ambient glow (no muddy overlapping blurs or delayed blend-screen layers) */}
       <div 
-        className="absolute -top-16 -right-16 w-96 sm:w-[540px] h-96 sm:h-[540px] rounded-full pointer-events-none z-0"
+        className="absolute -top-16 -right-16 w-80 sm:w-[540px] h-80 sm:h-[540px] rounded-full pointer-events-none z-0"
         style={{
           background: 'radial-gradient(circle at center, rgba(184, 197, 168, 0.36) 0%, rgba(93, 110, 77, 0.22) 35%, rgba(50, 65, 40, 0.08) 60%, transparent 78%)',
           opacity: 0.9,
@@ -160,7 +159,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      {/* Volumetric Atmospheric WebGL Rays in #5D6E4D (Instant hardware-accelerated rendering) */}
+      {/* Volumetric Atmospheric WebGL Rays in #5D6E4D */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-85 mix-blend-screen">
         <SideRays
           speed={0.8}
@@ -177,29 +176,31 @@ export default function Hero() {
         />
       </div>
 
-      {/* 3. Transparent PNG Sculptures Interleaved with Typography */}
-      {/* Right Transparent PNG: Classical Chiaroscuro Sculpture Figure */}
+      {/* 3. Transparent Sculptures Interleaved with Typography (Explicit dimensions prevent CLS) */}
       <div 
         ref={plateRightRef}
-        className="absolute -right-2 sm:right-4 md:right-10 lg:right-16 top-20 sm:top-24 md:top-28 z-10 pointer-events-none w-[125px] sm:w-[190px] md:w-[260px] lg:w-[330px] xl:w-[400px] will-change-transform opacity-75 sm:opacity-85 md:opacity-95 transition-opacity"
+        className="hero-sculpture absolute -right-4 sm:right-2 md:right-8 lg:right-16 top-20 sm:top-24 md:top-28 z-10 pointer-events-none w-[clamp(88px,21vw,380px)] will-change-transform opacity-35 sm:opacity-65 md:opacity-90 transition-opacity"
       >
         <img 
           src="/images/hero-sculpture-1.webp" 
           alt={t("Escultura clásica de arte conceptual", "Concept Art Classical Form")} 
+          width={536}
+          height={900}
           decoding="async"
           fetchPriority="high"
           className="w-full h-auto object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] contrast-110 brightness-95 pointer-events-none border-0"
         />
       </div>
 
-      {/* Left Transparent WebP: Concept Art Figure Silhouette */}
       <div 
         ref={plateLeftRef}
-        className="absolute -left-2 sm:left-4 md:left-8 lg:left-14 bottom-16 sm:bottom-20 md:bottom-24 z-10 pointer-events-none w-[105px] sm:w-[160px] md:w-[220px] lg:w-[280px] xl:w-[340px] will-change-transform opacity-70 sm:opacity-80 md:opacity-90 transition-opacity"
+        className="hero-sculpture absolute -left-4 sm:left-2 md:left-8 lg:left-14 bottom-16 sm:bottom-20 md:bottom-24 z-10 pointer-events-none w-[clamp(80px,19vw,320px)] will-change-transform opacity-35 sm:opacity-60 md:opacity-85 transition-opacity"
       >
         <img 
           src="/images/hero-figure-2.webp" 
           alt={t("Estudio anatómico de arte conceptual", "Concept Art Anatomical Study")} 
+          width={600}
+          height={900}
           decoding="async"
           fetchPriority="high"
           className="w-full h-auto object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] contrast-110 brightness-95 pointer-events-none border-0"
@@ -209,61 +210,60 @@ export default function Hero() {
       {/* 4. Top Editorial Kicker & Exhibition Coordinates */}
       <div 
         ref={subtitleRef}
-        className="relative z-20 w-full max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#faf7f2] border-b border-white/20 pb-2.5 sm:pb-3 text-center sm:text-left font-semibold"
+        className="hero-kicker relative z-20 w-full max-w-[1440px] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs font-sans uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#faf7f2] border-b border-white/20 pb-2.5 sm:pb-3 text-center sm:text-left font-semibold"
       >
         <div className="flex items-center gap-2">
-          <Sparkles size={13} className="text-[#B8C5A8]" aria-hidden="true" />
+          <Sparkles size={13} className="text-[#B8C5A8] shrink-0" aria-hidden="true" />
           <span className="font-bold text-[#faf7f2]">{t("CONCEPT ART & ENTORNO", "CONCEPT ART & ENVIRONMENT")}</span>
         </div>
 
-        {/* Circular Preview Lenses (Inspired directly by Reference Photo 2) */}
-        <div className="hidden lg:flex items-center gap-2 text-[10px] text-[#eedbe1] font-sans">
-          <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-[#B8C5A8]/30 font-mono text-[9px] text-[#B8C5A8]">[ {t("Concepto", "Concept")} ]</span>
-          <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-[#B8C5A8]/30 font-mono text-[9px] text-[#B8C5A8]">[ {t("Claroscuro", "Chiaroscuro")} ]</span>
-          <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-[#B8C5A8]/30 font-mono text-[9px] text-[#B8C5A8]">[ {t("Atmósfera", "Atmosphere")} ]</span>
-        </div>
-
-        <div className="flex items-center gap-2 sm:gap-3 text-[9px] sm:text-[10px] text-[#eedbe1]">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[10px] sm:text-[11px] text-[#eedbe1] font-medium">
           <span>{t("MADRID · REMOTO", "MADRID · REMOTE")}</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#B8C5A8]" aria-hidden="true" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#B8C5A8] shrink-0" aria-hidden="true" />
           <span>{t("ILUMINACIÓN CINEMATOGRÁFICA", "CINEMATIC LIGHTING")}</span>
         </div>
       </div>
 
-      {/* 5. MASSIVE BOLD ARCHITECTURAL TYPOGRAPHY: Interleaved with Concept Art Sculptures */}
+      {/* 5. MASSIVE BOLD ARCHITECTURAL TYPOGRAPHY: Fluid across 320px to ultrawide */}
       <div 
         ref={contentRef}
-        className="relative z-20 w-full max-w-[1600px] my-auto flex flex-col items-center justify-center text-center pointer-events-none px-2"
+        className="relative z-20 w-full max-w-[1440px] my-auto flex flex-col items-center justify-center text-center pointer-events-none px-1 sm:px-2"
       >
-        {/* Line 1: First Name */}
-        <h1 
-          ref={titleLine1Ref}
-          className="text-[13.5vw] sm:text-[12vw] md:text-[11vw] lg:text-[11.5vw] xl:text-[13.5rem] 2xl:text-[15.5rem] font-serif font-black tracking-tighter uppercase leading-[0.84] sm:leading-[0.8] text-[#faf7f2] drop-shadow-[0_12px_35px_rgba(0,0,0,0.6)] transform will-change-transform select-none"
-        >
-          MARINA
+        <h1 className="sr-only">
+          {t("Marina Martín — Arte Conceptual, Iluminación y Claroscuro", "Marina Martín — Concept Art, Lighting & Chiaroscuro")}
         </h1>
 
-        {/* Central Intersecting Editorial Ribbon (Moss Green Card with Frosted Specular Sheen) */}
-        <div className="my-0.5 sm:my-[-0.75rem] lg:my-[-1.25rem] z-30 px-4 py-1.5 sm:px-7 sm:py-2 rounded-xl backdrop-blur-2xl bg-[#5b6c4b]/95 text-[#faf7f2] border border-[#7e946a] max-w-[94vw] sm:max-w-xl text-[10px] sm:text-xs md:text-sm font-serif italic tracking-[0.16em] sm:tracking-[0.18em] uppercase shadow-[0_15px_35px_rgba(0,0,0,0.4),inset_0_1.5px_1px_rgba(255,255,255,0.4)] font-bold">
+        {/* Line 1: First Name */}
+        <div 
+          ref={titleLine1Ref}
+          aria-hidden="true"
+          className="text-fluid-hero font-serif font-extrabold tracking-tight uppercase text-[#faf7f2] drop-shadow-[0_12px_35px_rgba(0,0,0,0.6)] transform will-change-transform select-none"
+        >
+          MARINA
+        </div>
+
+        {/* Central Intersecting Editorial Ribbon */}
+        <div className="hero-ribbon my-2 sm:my-1 lg:my-[-0.85rem] z-30 px-3.5 py-1.5 sm:px-6 sm:py-2 rounded-xl backdrop-blur-2xl bg-[#5b6c4b]/95 text-[#faf7f2] border border-[#7e946a] max-w-[92vw] sm:max-w-xl text-[clamp(0.68rem,1.8vw,0.92rem)] font-serif italic tracking-[0.1em] sm:tracking-[0.14em] shadow-[0_15px_35px_rgba(0,0,0,0.4),inset_0_1.5px_1px_rgba(255,255,255,0.4)] font-semibold">
           {t("«Arte Conceptual · Iluminación & Claroscuro»", "«Concept Art · Lighting & Chiaroscuro»")}
         </div>
 
         {/* Line 2: Surname */}
-        <h1 
+        <div 
           ref={titleLine2Ref}
-          className="text-[13.5vw] sm:text-[12vw] md:text-[11vw] lg:text-[11.5vw] xl:text-[13.5rem] 2xl:text-[15.5rem] font-serif font-black tracking-tighter uppercase leading-[0.84] sm:leading-[0.8] text-[#faf7f2] drop-shadow-[0_12px_35px_rgba(0,0,0,0.6)] transform will-change-transform select-none"
+          aria-hidden="true"
+          className="text-fluid-hero font-serif font-extrabold tracking-tight uppercase text-[#faf7f2] drop-shadow-[0_12px_35px_rgba(0,0,0,0.6)] transform will-change-transform select-none"
         >
           MARTÍN
-        </h1>
+        </div>
       </div>
 
       {/* 6. Scroll Indicator with Safe Bottom Spacing */}
       <div
         ref={scrollIndicatorRef}
-        className="mt-3 sm:mt-6 pb-1 sm:pb-0 flex flex-col items-center gap-1 text-[#faf7f2] will-change-transform pointer-events-none font-semibold"
+        className="hero-scroll-cue mt-2 sm:mt-6 pb-1 sm:pb-0 flex flex-col items-center gap-1 text-[#faf7f2] will-change-transform pointer-events-none font-semibold"
         aria-hidden="true"
       >
-        <span className="text-[9px] uppercase tracking-[0.3em] font-mono font-bold text-[#B8C5A8]">{t("DESPLAZAR", "SCROLL")}</span>
+        <span className="text-[10px] uppercase tracking-[0.26em] font-sans font-bold text-[#B8C5A8]">{t("DESPLAZAR", "SCROLL")}</span>
         <div className="chevron-bounce">
           <ChevronDown size={18} className="text-[#B8C5A8]" />
         </div>

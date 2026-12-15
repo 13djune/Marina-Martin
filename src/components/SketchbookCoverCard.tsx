@@ -27,8 +27,12 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.mem
   const rotateX = useSpring(mouseY, tiltSpring);
   const rotateY = useSpring(mouseX, tiltSpring);
 
+  const canUseFineHover = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!canUseFineHover() || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -44,6 +48,7 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.mem
   };
 
   const handleMouseEnter = () => {
+    if (!canUseFineHover()) return;
     setIsHovered(true);
   };
 
@@ -56,7 +61,7 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.mem
   return (
     <div
       ref={cardRef}
-      className="group relative cursor-pointer select-none py-4"
+      className="group relative cursor-pointer select-none py-4 touch-manipulation"
       style={{ perspective: '1600px' }}
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
@@ -128,28 +133,28 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.mem
 
           {/* Left Book Spine (Encuadernación tradicional de libro cuadrado) */}
           <div 
-            className="absolute top-0 bottom-0 left-0 w-7 sm:w-8 md:w-8.5 z-20 flex flex-col justify-center items-center border-r border-black/40 shadow-[2px_0_10px_rgba(0,0,0,0.5)]"
+            className="absolute top-0 bottom-0 left-0 w-6 sm:w-7 md:w-8 z-20 flex flex-col justify-center items-center border-r border-black/40 shadow-[2px_0_10px_rgba(0,0,0,0.5)]"
             style={{ 
               backgroundColor: project.spineColor,
               backgroundImage: 'linear-gradient(to right, rgba(0,0,0,0.55), rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.45))' 
             }}
           >
             {/* Vertical Spine Title */}
-            <div className="transform -rotate-90 whitespace-nowrap text-[7.5px] sm:text-[8px] uppercase tracking-[0.25em] text-bone-muted font-serif font-semibold pointer-events-none">
+            <div className="transform -rotate-90 whitespace-nowrap text-[7px] sm:text-[7.5px] uppercase tracking-[0.22em] text-bone-muted font-serif font-semibold pointer-events-none">
               <span>{localizedVol}</span>
             </div>
           </div>
 
           {/* Spine Hinge Indentation */}
-          <div className="absolute top-0 bottom-0 left-[30px] sm:left-[34px] md:left-[36px] w-[2px] bg-black/50 border-r border-vampire-red/20 pointer-events-none z-20 shadow-inner" />
+          <div className="absolute top-0 bottom-0 left-[26px] sm:left-[30px] md:left-[34px] w-[2px] bg-black/50 border-r border-vampire-red/20 pointer-events-none z-20 shadow-inner" />
 
           {/* Cover Header Details */}
-          <div className="relative z-10 pl-10 sm:pl-11 md:pl-12 pr-4 pt-3 sm:pt-3.5 flex items-center justify-between text-[10px] font-mono tracking-widest text-bone-muted">
+          <div className="relative z-10 pl-8 sm:pl-10 md:pl-11 pr-3 sm:pr-4 pt-2.5 sm:pt-3.5 flex items-center justify-between text-[10px] font-mono tracking-widest text-bone-muted">
             <span className="uppercase font-medium text-bone">{localizedVol}</span>
           </div>
 
           {/* Center Artwork Plate (Square / Crisp) */}
-          <div className="relative z-10 pl-10 sm:pl-11 md:pl-12 pr-4 my-auto py-1">
+          <div className="relative z-10 pl-8 sm:pl-10 md:pl-11 pr-3 sm:pr-4 my-auto py-1">
             <div className="relative p-1 rounded-none bg-black/60 border border-white/20 shadow-xl group-hover:border-white/40 group-hover:shadow-[0_12px_30px_rgba(0,0,0,0.95)] transition-all duration-500">
               <div className="relative aspect-[4/3] w-full rounded-none overflow-hidden bg-black/80">
                 <ProgressiveImage 
@@ -191,16 +196,16 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.mem
           />
 
           {/* Cover Footer & Clean Typography */}
-          <div className="relative z-10 pl-10 sm:pl-11 md:pl-12 pr-4 pb-3 sm:pb-3.5">
-            <div className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#B8C5A8] font-bold mb-1 flex items-center gap-1.5">
-              <span className="w-2 h-2 rotate-45 organic-diamond-sm bg-[#B8C5A8] shadow-[0_0_6px_rgba(184,197,168,0.7)]" aria-hidden="true" />
+          <div className="relative z-10 pl-8 sm:pl-10 md:pl-11 pr-3 sm:pr-4 pb-2.5 sm:pb-3.5">
+            <div className="text-[10px] font-sans tracking-[0.16em] uppercase text-[#B8C5A8] font-bold mb-1 flex items-center gap-1.5">
+              <span className="w-2 h-2 rotate-45 organic-diamond-sm bg-[#B8C5A8] shadow-[0_0_6px_rgba(184,197,168,0.7)] shrink-0" aria-hidden="true" />
               <span className="truncate">{t(project.categoryEs, project.categoryEn)}</span>
             </div>
-            <h3 className="font-serif italic font-bold text-base sm:text-lg md:text-xl text-bone leading-tight drop-shadow-sm mb-1.5 group-hover:text-vampire-red transition-colors truncate">
+            <h3 className="font-serif italic font-bold text-base sm:text-lg text-bone leading-tight drop-shadow-sm mb-1.5 group-hover:text-vampire-red transition-colors truncate">
               {t(project.titleEs, project.titleEn)}
             </h3>
-            <div className="pt-1.5 border-t border-vampire-red/20 flex items-center justify-between text-[10px] font-mono text-bone-muted group-hover:text-vampire-red transition-colors">
-              <span className="tracking-wider">{t("ABRIR CUADERNO", "OPEN SKETCHBOOK")}</span>
+            <div className="pt-1.5 border-t border-vampire-red/20 flex items-center justify-between text-[10px] font-sans font-semibold text-bone-muted group-hover:text-vampire-red transition-colors">
+              <span className="tracking-[0.12em] uppercase">{t("Abrir cuaderno", "Open sketchbook")}</span>
               <span className="text-[#B8C5A8] font-bold transform group-hover:translate-x-1.5 transition-transform duration-300">➔</span>
             </div>
           </div>

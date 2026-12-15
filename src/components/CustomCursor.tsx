@@ -18,7 +18,7 @@ export default function CustomCursor() {
   useEffect(() => {
     if (
       typeof window === 'undefined' ||
-      window.matchMedia('(pointer: coarse)').matches ||
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       return;
@@ -167,7 +167,7 @@ export default function CustomCursor() {
       {/* Inner Core Luminous Flare — GPU-only transform, no filter drop-shadow thrashing */}
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 pointer-events-none z-[120] hidden md:block will-change-transform opacity-0 transition-opacity duration-150"
+        className="fixed top-0 left-0 pointer-events-none z-[120] hidden [@media(hover:hover)_and_(pointer:fine)]:block will-change-transform opacity-0 transition-opacity duration-150"
         aria-hidden="true"
       >
         <svg
@@ -203,7 +203,7 @@ export default function CustomCursor() {
       {/* Outer Ring — lightweight border/background only (zero backdrop-blur) */}
       <div
         ref={trailRef}
-        className="fixed top-0 left-0 pointer-events-none z-[119] hidden md:block will-change-transform opacity-0 w-9 h-9 rounded-full border border-[#B8C5A8]/65 data-[hover=true]:border-[#B8C5A8] data-[hover=true]:bg-[#B8C5A8]/15 transition-[opacity,background-color,border-color] duration-150"
+        className="fixed top-0 left-0 pointer-events-none z-[119] hidden [@media(hover:hover)_and_(pointer:fine)]:block will-change-transform opacity-0 w-9 h-9 rounded-full border border-[#B8C5A8]/65 data-[hover=true]:border-[#B8C5A8] data-[hover=true]:bg-[#B8C5A8]/15 transition-[opacity,background-color,border-color] duration-150"
         aria-hidden="true"
       />
     </>

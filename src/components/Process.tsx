@@ -1,6 +1,5 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
+import React, { useState, useRef, useCallback } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../LanguageContext';
 
 interface ProcessStep {
@@ -13,158 +12,323 @@ interface ProcessStep {
 
 const processSteps: ProcessStep[] = [
   {
-    number: "01",
-    titleEs: "Investigación",
-    titleEn: "Research",
+    number: '01',
+    titleEs: 'Investigación',
+    titleEn: 'Research',
     descEs: (
-      <>Análisis del <strong className="text-bone font-semibold">briefing</strong> y recopilación de <strong className="text-bone font-semibold">referencias clave</strong>.</>
+      <>
+        Análisis del <strong className="text-[#faf7f2] font-semibold">briefing</strong> y recopilación de{' '}
+        <strong className="text-[#faf7f2] font-semibold">referencias clave</strong>.
+      </>
     ),
     descEn: (
-      <><strong className="text-bone font-semibold">Brief analysis</strong> and gathering of <strong className="text-bone font-semibold">key references</strong>.</>
+      <>
+        <strong className="text-[#faf7f2] font-semibold">Brief analysis</strong> and gathering of{' '}
+        <strong className="text-[#faf7f2] font-semibold">key references</strong>.
+      </>
     ),
   },
   {
-    number: "02",
-    titleEs: "Concepto & Silueta",
-    titleEn: "Concept & Silhouette",
+    number: '02',
+    titleEs: 'Concepto & Silueta',
+    titleEn: 'Concept & Silhouette',
     descEs: (
-      <>Exploración rápida de <strong className="text-bone font-semibold">siluetas y composición</strong>.</>
+      <>
+        Exploración rápida de <strong className="text-[#faf7f2] font-semibold">siluetas y composición</strong>.
+      </>
     ),
     descEn: (
-      <>Rapid exploration of <strong className="text-bone font-semibold">silhouettes and composition</strong>.</>
+      <>
+        Rapid exploration of <strong className="text-[#faf7f2] font-semibold">silhouettes and composition</strong>.
+      </>
     ),
   },
   {
-    number: "03",
-    titleEs: "Color & Luz",
-    titleEn: "Color & Light",
+    number: '03',
+    titleEs: 'Color & Luz',
+    titleEn: 'Color & Light',
     descEs: (
-      <>Pintura con <strong className="text-bone font-semibold">iluminación cinematográfica</strong> y texturas.</>
+      <>
+        Pintura con <strong className="text-[#faf7f2] font-semibold">iluminación cinematográfica</strong> y texturas.
+      </>
     ),
     descEn: (
-      <>Painting with <strong className="text-bone font-semibold">cinematic lighting</strong> and textures.</>
+      <>
+        Painting with <strong className="text-[#faf7f2] font-semibold">cinematic lighting</strong> and textures.
+      </>
     ),
   },
   {
-    number: "04",
-    titleEs: "Feedback & Ajustes",
-    titleEn: "Feedback & Iteration",
+    number: '04',
+    titleEs: 'Feedback & Ajustes',
+    titleEn: 'Feedback & Iteration',
     descEs: (
-      <><strong className="text-bone font-semibold">Iteración ágil</strong> con dirección de arte.</>
+      <>
+        <strong className="text-[#faf7f2] font-semibold">Iteración ágil</strong> con dirección de arte.
+      </>
     ),
     descEn: (
-      <><strong className="text-bone font-semibold">Agile iteration</strong> with art direction.</>
+      <>
+        <strong className="text-[#faf7f2] font-semibold">Agile iteration</strong> with art direction.
+      </>
     ),
   },
   {
-    number: "05",
-    titleEs: "Entrega Final",
-    titleEn: "Final Delivery",
+    number: '05',
+    titleEs: 'Entrega Final',
+    titleEn: 'Final Delivery',
     descEs: (
-      <>Archivos maestros y <strong className="text-bone font-semibold">fichas técnicas listas para producción</strong>.</>
+      <>
+        Archivos maestros y <strong className="text-[#faf7f2] font-semibold">fichas técnicas listas para producción</strong>.
+      </>
     ),
     descEn: (
-      <>Master assets and <strong className="text-bone font-semibold">production-ready model sheets</strong>.</>
+      <>
+        Master assets and <strong className="text-[#faf7f2] font-semibold">production-ready model sheets</strong>.
+      </>
     ),
-  }
+  },
 ];
 
 export default function Process() {
   const { t } = useLanguage();
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const [activeIndex, setActiveIndex] = useState(0);
+  const desktopPanelRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const mobileTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const activeStep = processSteps[activeIndex];
+
+  const handleKeyDown = useCallback(
+    (
+      e: React.KeyboardEvent<HTMLButtonElement>,
+      idx: number,
+      refs: React.MutableRefObject<(HTMLButtonElement | null)[]>
+    ) => {
+      let nextIdx: number | null = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        nextIdx = (idx + 1) % processSteps.length;
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        nextIdx = (idx - 1 + processSteps.length) % processSteps.length;
+      } else if (e.key === 'Home') {
+        nextIdx = 0;
+      } else if (e.key === 'End') {
+        nextIdx = processSteps.length - 1;
+      }
+
+      if (nextIdx !== null) {
+        e.preventDefault();
+        setActiveIndex(nextIdx);
+        refs.current[nextIdx]?.focus();
+      }
+    },
+    []
+  );
 
   return (
-    <section 
+    <section
       id="process"
-      className="py-20 md:py-28 px-4 sm:px-6 md:px-12 relative z-10 text-[#faf7f2] overflow-hidden"
+      aria-labelledby="process-heading"
+      className="process-section py-12 sm:py-16 lg:py-20 pb-20 sm:pb-24 pl-[max(var(--safe-left),var(--container-px))] pr-[max(var(--safe-right),var(--container-px))] overflow-x-clip relative z-10 text-[#faf7f2]"
     >
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#B8C5A8]/30 text-[11px] font-mono uppercase tracking-widest text-[#B8C5A8] mb-4 shadow-sm backdrop-blur-md">
-            <Sparkles size={12} className="text-[#B8C5A8]" />
-            <span>04</span>
-            <span className="w-1 h-1 rounded-full bg-[#B8C5A8]" />
-            <span>{t("METODOLOGÍA & PIPELINE", "PIPELINE & METHODOLOGY")}</span>
+      <div className="container-fluid relative z-10 max-w-5xl mx-auto md:pr-10 xl:pr-0">
+        {/* Compact Single-Strip Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-8 mb-6 sm:mb-8">
+          <div>
+            <p className="text-xs font-sans uppercase tracking-[0.2em] text-[#DFC7A7] font-bold mb-1.5">
+              {t('Metodología & Pipeline', 'Pipeline & Methodology')}
+            </p>
+            <h2
+              id="process-heading"
+              className="text-[clamp(1.6rem,2.8vw,2.35rem)] leading-[1.1] font-serif font-bold italic tracking-tight text-[#faf7f2]"
+            >
+              {t('Proceso de Diseño', 'Design Process')}
+            </h2>
           </div>
 
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif font-black uppercase mb-4 tracking-tight text-[#faf7f2]">
-            {t("PROCESO DE DISEÑO", "DESIGN PROCESS")}
-          </h2>
-
-          <p className="text-base sm:text-lg md:text-xl font-serif max-w-3xl mx-auto text-[#eedbe1] font-light leading-relaxed">
+          <p className="text-xs sm:text-sm font-body text-[#ead8de]/90 font-normal leading-relaxed max-w-md md:text-right">
             {t(
-              <>Un <strong className="text-[#faf7f2] font-semibold">puente estructurado</strong> entre la <strong className="text-[#faf7f2] font-semibold">concepción artística</strong> y la <strong className="text-[#faf7f2] font-semibold">viabilidad técnica</strong> para <strong className="text-[#faf7f2] font-semibold">cine, animación y videojuegos</strong>.</>,
-              <>A <strong className="text-[#faf7f2] font-semibold">structured bridge</strong> between <strong className="text-[#faf7f2] font-semibold">artistic conception</strong> and <strong className="text-[#faf7f2] font-semibold">technical feasibility</strong> for <strong className="text-[#faf7f2] font-semibold">cinema, animation, and video games</strong>.</>
+              <>
+                Un <strong className="text-[#faf7f2] font-semibold">puente estructurado</strong> entre la{' '}
+                <strong className="text-[#faf7f2] font-semibold">concepción artística</strong> y la{' '}
+                <strong className="text-[#faf7f2] font-semibold">viabilidad técnica</strong> para{' '}
+                <strong className="text-[#faf7f2] font-semibold">cine, animación y videojuegos</strong>.
+              </>,
+              <>
+                A <strong className="text-[#faf7f2] font-semibold">structured bridge</strong> between{' '}
+                <strong className="text-[#faf7f2] font-semibold">artistic conception</strong> and{' '}
+                <strong className="text-[#faf7f2] font-semibold">technical feasibility</strong> for{' '}
+                <strong className="text-[#faf7f2] font-semibold">cinema, animation, and video games</strong>.
+              </>
             )}
           </p>
         </div>
 
-        {/* ========================================================================= */}
-        {/* SIMPLIFIED CLEAN TIMELINE                                                  */}
-        {/* ========================================================================= */}
-        <div className="relative pt-4">
-          {/* DESKTOP TIMELINE (lg and above): Clean Horizontal Track */}
-          <div className="hidden lg:block relative">
-            {/* Horizontal Timeline Connecting Line */}
-            <div className="relative mb-8 mx-12">
-              <div className="absolute top-5 left-0 right-0 h-0.5 bg-white/20 z-0" />
-              <div className="absolute top-5 left-0 right-0 h-0.5 bg-gradient-to-r from-[#B8C5A8]/40 via-[#B8C5A8] to-[#B8C5A8]/40 z-0" />
+        {/* ================================================================= */}
+        {/* DESKTOP (md+): Compact 5-Panel Horizontal Accordion (230–250px)   */}
+        {/* ================================================================= */}
+        <div
+          role="tablist"
+          aria-label={t('Fases del proceso de diseño', 'Design process phases')}
+          className="hidden md:flex gap-2 h-[230px] lg:h-[250px] w-full"
+        >
+          {processSteps.map((step, idx) => {
+            const isActive = idx === activeIndex;
 
-              {/* 5 Milestone Numbered Dots */}
-              <div className="grid grid-cols-5 relative z-10">
-                {processSteps.map((step) => (
-                  <div key={step.number} className="flex justify-center">
-                    <div className="w-10 h-10 rounded-full bg-[#5E3F47] border-2 border-[#B8C5A8] flex items-center justify-center font-mono font-bold text-xs text-[#faf7f2] shadow-[0_0_15px_rgba(184,197,168,0.5)]">
-                      {step.number}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* 5 Simplified Step Cards in Botanical Green */}
-            <div className="grid grid-cols-5 gap-5">
-              {processSteps.map((step) => (
+            return (
+              <button
+                key={step.number}
+                ref={(el) => {
+                  desktopPanelRefs.current[idx] = el;
+                }}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                tabIndex={isActive ? 0 : -1}
+                onClick={() => setActiveIndex(idx)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === 'mouse') setActiveIndex(idx);
+                }}
+                onKeyDown={(e) => handleKeyDown(e, idx, desktopPanelRefs)}
+                style={{
+                  flex: isActive ? '2.5 1 0%' : '0.8 1 0%',
+                  transition: prefersReducedMotion
+                    ? 'none'
+                    : 'flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease',
+                }}
+                className={`relative min-w-0 h-full rounded-2xl border backdrop-blur-[8px] overflow-hidden text-left cursor-pointer flex flex-col justify-between p-5 lg:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC7A7] ${
+                  isActive
+                    ? 'bg-[#2a151c]/88 border-[rgba(255,245,235,0.24)] shadow-[0_18px_42px_rgba(16,7,10,0.45)]'
+                    : 'bg-[#1f0f15]/68 border-[rgba(255,245,235,0.12)] hover:bg-[#251219]/80 hover:border-[rgba(255,245,235,0.2)]'
+                }`}
+              >
+                {/* Subtle radial highlight strictly inside the active panel */}
                 <div
-                  key={step.number}
-                  className="rounded-2xl p-5 border border-[#B8C5A8]/35 hover:border-[#B8C5A8] transition-all duration-300 group backdrop-blur-xl bg-gradient-to-br from-[#45583b]/45 via-[#36472f]/60 to-[#232f1f]/75 flex flex-col justify-between shadow-[0_12px_30px_rgba(20,30,18,0.35)] hover:shadow-[0_15px_35px_rgba(184,197,168,0.2)]"
+                  className={`absolute inset-0 pointer-events-none transition-opacity duration-400 ${
+                    isActive ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  style={{
+                    background:
+                      'radial-gradient(circle at 18% 20%, rgba(235, 214, 188, 0.12) 0%, rgba(112, 62, 76, 0.14) 45%, transparent 72%)',
+                  }}
+                  aria-hidden="true"
+                />
+
+                {/* Top: Editorial Numeral */}
+                <span
+                  className={`relative z-10 font-serif font-light tabular-nums leading-none tracking-tight transition-all duration-300 select-none ${
+                    isActive
+                      ? 'text-[clamp(2rem,2.8vw,2.75rem)] text-[#ebd7be] opacity-95'
+                      : 'text-[clamp(1.45rem,2vw,1.9rem)] text-[#e7d4bc] opacity-35'
+                  }`}
                 >
-                  <div>
-                    <h3 className="text-base font-serif font-bold text-[#faf7f2] mb-2 group-hover:text-[#B8C5A8] transition-colors leading-snug">
-                      {t(step.titleEs, step.titleEn)}
-                    </h3>
-                    <p className="text-xs text-[#eedbe1] leading-relaxed font-sans font-light">
+                  {step.number}
+                </span>
+
+                {/* Bottom: Title + Smoothly Revealed Short Description */}
+                <div className="relative z-10 min-w-0">
+                  <h3
+                    className={`font-serif italic leading-snug transition-all duration-300 ${
+                      isActive
+                        ? 'text-lg lg:text-[1.45rem] font-bold text-[#faf7f2] opacity-100'
+                        : 'text-sm lg:text-[0.95rem] font-semibold text-[#eedbe1] opacity-55'
+                    }`}
+                  >
+                    {t(step.titleEs, step.titleEn)}
+                  </h3>
+
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ease-out ${
+                      isActive
+                        ? 'max-h-24 opacity-100 mt-2.5 translate-y-0 delay-75'
+                        : 'max-h-0 opacity-0 mt-0 translate-y-1.5 pointer-events-none'
+                    }`}
+                    aria-hidden={!isActive}
+                  >
+                    <p className="text-xs lg:text-sm font-body font-normal text-[#ead8de] leading-relaxed max-w-[38ch]">
                       {t(step.descEs, step.descEn)}
                     </p>
                   </div>
                 </div>
-              ))}
-            </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* ================================================================= */}
+        {/* MOBILE (< 768px): Ultra-Compact 5 Number Tabs + Single Card       */}
+        {/* ================================================================= */}
+        <div className="md:hidden">
+          <div
+            role="tablist"
+            aria-label={t('Fases del proceso de diseño', 'Design process phases')}
+            className="grid grid-cols-5 gap-2 mb-3"
+          >
+            {processSteps.map((step, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={step.number}
+                  ref={(el) => {
+                    mobileTabRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`process-mobile-tab-${step.number}`}
+                  aria-selected={isActive}
+                  aria-controls="process-mobile-panel"
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={() => setActiveIndex(idx)}
+                  onKeyDown={(e) => handleKeyDown(e, idx, mobileTabRefs)}
+                  className={`min-h-[44px] min-w-[44px] rounded-xl font-mono text-xs tabular-nums tracking-wider transition-colors duration-200 cursor-pointer touch-manipulation border backdrop-blur-[8px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC7A7] ${
+                    isActive
+                      ? 'bg-[#2c161e]/92 border-[rgba(255,245,235,0.32)] text-[#f5e7d2] font-bold shadow-md'
+                      : 'bg-[#1f0f15]/65 border-[rgba(255,245,235,0.12)] text-[#d9c4cb]/70 font-medium'
+                  }`}
+                >
+                  {step.number}
+                </button>
+              );
+            })}
           </div>
 
-          {/* MOBILE / TABLET TIMELINE (< lg): Minimal Vertical Rail */}
-          <div className="lg:hidden relative pl-8 sm:pl-10 space-y-5">
-            {/* Vertical Line */}
-            <div className="absolute left-4 top-2 bottom-4 w-0.5 bg-gradient-to-b from-[#B8C5A8] via-[#B8C5A8]/50 to-transparent z-0" />
+          <div
+            id="process-mobile-panel"
+            role="tabpanel"
+            aria-labelledby={`process-mobile-tab-${activeStep.number}`}
+            className="relative rounded-2xl border border-[rgba(255,245,235,0.16)] bg-[#28141b]/85 backdrop-blur-[8px] p-5 min-h-[146px] flex flex-col justify-center overflow-hidden shadow-[0_16px_36px_rgba(16,7,10,0.42)]"
+          >
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(circle at 15% 20%, rgba(235, 214, 188, 0.11) 0%, transparent 68%)',
+              }}
+              aria-hidden="true"
+            />
 
-            {processSteps.map((step) => (
-              <div key={step.number} className="relative z-10">
-                {/* Node */}
-                <div className="absolute -left-8 top-4 -translate-x-1/2 w-8 h-8 rounded-full bg-[#3d4d32] border-2 border-[#B8C5A8] flex items-center justify-center font-mono font-bold text-xs text-[#faf7f2] shadow-[0_0_10px_rgba(184,197,168,0.5)]">
-                  {step.number}
-                </div>
-
-                {/* Card */}
-                <div className="p-5 rounded-2xl text-left border border-[#B8C5A8]/35 backdrop-blur-xl bg-gradient-to-br from-[#45583b]/45 via-[#36472f]/60 to-[#232f1f]/75 shadow-[0_12px_30px_rgba(20,30,18,0.35)]">
-                  <h3 className="text-base font-serif font-bold text-[#faf7f2] mb-1.5">
-                    {t(step.titleEs, step.titleEn)}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStep.number}
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                transition={{ duration: prefersReducedMotion ? 0.01 : 0.22, ease: 'easeOut' }}
+                className="relative z-10"
+              >
+                <div className="flex items-baseline gap-3 mb-2">
+                  <span className="font-serif font-light tabular-nums text-2xl leading-none text-[#ebd7be]">
+                    {activeStep.number}
+                  </span>
+                  <h3 className="font-serif font-bold italic text-lg leading-snug text-[#faf7f2]">
+                    {t(activeStep.titleEs, activeStep.titleEn)}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#eedbe1] leading-relaxed font-sans font-light">
-                    {t(step.descEs, step.descEn)}
-                  </p>
                 </div>
-              </div>
-            ))}
+                <p className="text-sm font-body font-normal text-[#ead8de] leading-relaxed">
+                  {t(activeStep.descEs, activeStep.descEn)}
+                </p>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>
