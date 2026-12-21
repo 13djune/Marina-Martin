@@ -26,7 +26,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll and listen for Escape key when mobile menu is open
+  // Lock body scroll (with scrollbar-width compensation + Lenis sync) and listen for Escape
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isMobileMenuOpen) {
@@ -34,15 +34,26 @@ export default function Navbar() {
       }
     };
 
+    const lenis = (window as any).lenis;
+
     if (isMobileMenuOpen) {
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
       document.body.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
       window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+      if (lenis) lenis.start();
     }
 
     return () => {
       document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+      if (lenis) lenis.start();
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isMobileMenuOpen]);
@@ -56,35 +67,49 @@ export default function Navbar() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    setIsMobileMenuOpen(false);
-    const targetId = href.replace('#', '');
-    if (!targetId) {
-      const lenis = (window as any).lenis;
-      if (lenis) lenis.scrollTo(0, { duration: 1.2 });
-      else window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
+    const wasDrawerOpen = isMobileMenuOpen;
+    if (wasDrawerOpen) {
+      setIsMobileMenuOpen(false);
     }
-    const element = document.getElementById(targetId);
-    if (element) {
+
+    const performScroll = () => {
+      const targetId = href.replace('#', '');
       const lenis = (window as any).lenis;
-      if (lenis) {
-        lenis.scrollTo(element, { offset: -60, duration: 1.2 });
-      } else {
-        element.scrollIntoView({ behavior: 'smooth' });
+      if (!targetId) {
+        if (lenis) lenis.scrollTo(0, { duration: 1.1 });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
       }
+      const element = document.getElementById(targetId);
+      if (element) {
+        if (lenis) {
+          lenis.scrollTo(element, { offset: -60, duration: 1.1 });
+        } else {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    };
+
+    if (wasDrawerOpen) {
+      // Allow drawer exit animation & scroll unlock to settle before scrolling
+      window.setTimeout(performScroll, 180);
+    } else {
+      performScroll();
     }
   };
+
+  const smoothEase = [0.22, 1, 0.36, 1] as const;
 
   return (
     <>
       <motion.nav
-        initial={{ y: -100 }}
+        initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`site-navbar fixed top-0 left-0 right-0 z-[80] transition-all duration-300 ${
+        transition={{ duration: 0.65, ease: smoothEase }}
+        className={`site-navbar fixed top-0 left-0 right-0 z-[80] transition-[background-color,border-color,box-shadow,padding] duration-300 ease-out ${
           isScrolled 
             ? 'bg-[#5E3F47]/92 backdrop-blur-xl pt-[max(env(safe-area-inset-top),0.75rem)] pb-3 sm:pb-3.5 border-b border-white/20 shadow-[0_4px_30px_rgba(28,14,20,0.5)]' 
-            : 'bg-transparent pt-[max(env(safe-area-inset-top),1.1rem)] pb-3.5 sm:pb-5'
+            : 'bg-transparent pt-[max(env(safe-area-inset-top),1.1rem)] pb-3.5 sm:pb-5 border-b border-transparent'
         }`}
       >
         <div className="max-w-[1440px] mx-auto pl-[max(env(safe-area-inset-left),1rem)] pr-[max(env(safe-area-inset-right),1rem)] sm:px-6 lg:px-12 flex justify-between items-center gap-3">
@@ -132,23 +157,23 @@ export default function Navbar() {
             aria-label={isMobileMenuOpen ? t("Cerrar menú de navegación", "Close navigation menu") : t("Abrir menú de navegación", "Open navigation menu")}
           >
             {/* Diamond shape backdrop */}
-            <div className="absolute inset-1 bg-white/15 backdrop-blur-md border border-white/25 rotate-45 organic-diamond transition-all duration-300 group-hover:border-[#B8C5A8] group-hover:bg-[#B8C5A8]/20 shadow-sm"></div>
+            <div className="absolute inset-1 bg-white/15 backdrop-blur-md border border-white/25 rotate-45 organic-diamond transition-[background-color,border-color] duration-300 ease-out group-hover:border-[#B8C5A8] group-hover:bg-[#B8C5A8]/20 shadow-sm" />
             
-            {/* Animated 3-line hamburger to X morph */}
+            {/* Animated 3-line hamburger to X morph (transform/opacity only) */}
             <div className="relative z-10 w-5 h-4 flex flex-col justify-between items-center pointer-events-none">
               <span 
-                className={`w-5 h-[2px] bg-[#faf7f2] rounded-full transition-all duration-300 transform origin-center ${
-                  isMobileMenuOpen ? 'rotate-45 translate-y-[7px] bg-[#B8C5A8]' : ''
+                className={`w-5 h-[2px] rounded-full transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
+                  isMobileMenuOpen ? 'rotate-45 translate-y-[7px] bg-[#B8C5A8]' : 'bg-[#faf7f2]'
                 }`}
               />
               <span 
-                className={`w-3.5 h-[2px] bg-[#B8C5A8] rounded-full transition-all duration-200 ${
-                  isMobileMenuOpen ? 'opacity-0 scale-0' : 'group-hover:w-5'
+                className={`w-5 h-[2px] bg-[#B8C5A8] rounded-full transition-[transform,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
+                  isMobileMenuOpen ? 'opacity-0 scale-x-0' : 'scale-x-[0.7] group-hover:scale-x-100 opacity-100'
                 }`}
               />
               <span 
-                className={`w-5 h-[2px] bg-[#faf7f2] rounded-full transition-all duration-300 transform origin-center ${
-                  isMobileMenuOpen ? '-rotate-45 -translate-y-[7px] bg-[#B8C5A8]' : ''
+                className={`w-5 h-[2px] rounded-full transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
+                  isMobileMenuOpen ? '-rotate-45 -translate-y-[7px] bg-[#B8C5A8]' : 'bg-[#faf7f2]'
                 }`}
               />
             </div>
@@ -159,25 +184,28 @@ export default function Navbar() {
       {/* Fullscreen Mobile & Tablet Drawer Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <div className="fixed inset-0 z-[85] lg:hidden">
-            {/* Backdrop Blur Overlay */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
+          <motion.div
+            key="mobile-drawer-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28, ease: smoothEase }}
+            className="fixed inset-0 z-[85] lg:hidden"
+          >
+            {/* Dimmed Backdrop Overlay */}
+            <div
               onClick={() => setIsMobileMenuOpen(false)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-md"
+              className="absolute inset-0 bg-[#180a0e]/70 backdrop-blur-sm"
               aria-hidden="true"
             />
 
-            {/* Menu Drawer Content */}
+            {/* Menu Drawer Panel — Smooth GPU slide from top edge */}
             <motion.div
-              initial={{ y: -30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -20, opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="mobile-drawer-panel relative w-full max-h-[100dvh] overflow-y-auto overscroll-contain bg-[#5E3F47] border-b border-white/20 shadow-[0_20px_50px_rgba(28,14,20,0.5)] pl-[max(env(safe-area-inset-left),1.25rem)] pr-[max(env(safe-area-inset-right),1.25rem)] sm:px-8 pt-[max(env(safe-area-inset-top),0.75rem)] pb-[max(env(safe-area-inset-bottom),1.5rem)] flex flex-col justify-between text-[#faf7f2]"
+              initial={{ y: '-100%' }}
+              animate={{ y: '0%' }}
+              exit={{ y: '-100%' }}
+              transition={{ duration: 0.38, ease: smoothEase }}
+              className="mobile-drawer-panel relative w-full max-h-[100dvh] overflow-y-auto overscroll-contain bg-[#5E3F47] border-b border-white/20 shadow-[0_20px_50px_rgba(28,14,20,0.5)] pl-[max(env(safe-area-inset-left),1.25rem)] pr-[max(env(safe-area-inset-right),1.25rem)] sm:px-8 pt-[max(env(safe-area-inset-top),0.75rem)] pb-[max(env(safe-area-inset-bottom),1.5rem)] flex flex-col justify-between text-[#faf7f2] will-change-transform"
             >
               {/* Drawer Header */}
               <div className="flex items-center justify-between gap-3 pt-2 pb-4 border-b border-white/15">
@@ -194,24 +222,29 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-[#faf7f2] hover:text-[#B8C5A8] hover:border-[#B8C5A8] transition-all cursor-pointer shrink-0 touch-manipulation"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-[#faf7f2] hover:text-[#B8C5A8] hover:border-[#B8C5A8] transition-colors duration-200 cursor-pointer shrink-0 touch-manipulation"
                   aria-label={t("Cerrar menú", "Close menu")}
                 >
                   <X size={20} />
                 </button>
               </div>
 
-              {/* Navigation Links with Numbers */}
+              {/* Navigation Links with Smooth Stagger (no conflicting transition-all on motion elements) */}
               <nav className="drawer-nav py-5 flex flex-col gap-1.5" aria-label={t("Navegación móvil", "Mobile navigation")}>
                 {navLinks.map((link, index) => (
                   <motion.a
                     key={link.nameEn}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    initial={{ opacity: 0, x: -15 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 * (index + 1), duration: 0.3 }}
-                    className="flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-white/10 border border-transparent hover:border-white/20 transition-all group min-h-[48px] touch-manipulation"
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{
+                      delay: 0.08 + index * 0.04,
+                      duration: 0.3,
+                      ease: smoothEase,
+                    }}
+                    className="flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-white/10 border border-transparent hover:border-white/20 transition-colors duration-200 group min-h-[48px] touch-manipulation"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="text-xs font-mono text-[#B8C5A8] font-bold shrink-0">
@@ -221,7 +254,7 @@ export default function Navbar() {
                         {t(link.nameEs, link.nameEn)}
                       </span>
                     </div>
-                    <ArrowRight size={18} className="text-[#eedbe1] group-hover:text-[#ffd8dc] group-hover:translate-x-1 transition-all shrink-0" />
+                    <ArrowRight size={18} className="text-[#eedbe1] group-hover:text-[#ffd8dc] group-hover:translate-x-1 transition-[transform,color] duration-200 shrink-0" />
                   </motion.a>
                 ))}
               </nav>
@@ -240,10 +273,10 @@ export default function Navbar() {
                       onClick={() => {
                         if (lang !== 'es') toggleLang();
                       }}
-                      className={`text-xs font-sans tracking-[0.08em] px-3.5 min-h-[44px] rounded-xl font-bold transition-all touch-manipulation ${
+                      className={`text-xs font-sans tracking-[0.08em] px-3.5 min-h-[44px] rounded-xl font-bold transition-colors duration-200 touch-manipulation ${
                         lang === 'es'
                           ? 'bg-[#5b6c4b] text-[#faf7f2] border border-[#7e946a] shadow-md'
-                          : 'text-[#faf7f2] hover:text-[#B8C5A8] bg-white/10'
+                          : 'text-[#faf7f2] hover:text-[#B8C5A8] bg-white/10 border border-transparent'
                       }`}
                     >
                       ESPAÑOL
@@ -253,10 +286,10 @@ export default function Navbar() {
                       onClick={() => {
                         if (lang !== 'en') toggleLang();
                       }}
-                      className={`text-xs font-sans tracking-[0.08em] px-3.5 min-h-[44px] rounded-xl font-bold transition-all touch-manipulation ${
+                      className={`text-xs font-sans tracking-[0.08em] px-3.5 min-h-[44px] rounded-xl font-bold transition-colors duration-200 touch-manipulation ${
                         lang === 'en'
                           ? 'bg-[#5b6c4b] text-[#faf7f2] border border-[#7e946a] shadow-md'
-                          : 'text-[#faf7f2] hover:text-[#B8C5A8] bg-white/10'
+                          : 'text-[#faf7f2] hover:text-[#B8C5A8] bg-white/10 border border-transparent'
                       }`}
                     >
                       ENGLISH
@@ -272,7 +305,7 @@ export default function Navbar() {
                       setIsMobileMenuOpen(false);
                       downloadCV();
                     }}
-                    className="flex items-center justify-center gap-2 px-4 min-h-[46px] rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-sans uppercase tracking-[0.08em] text-[#faf7f2] font-bold transition-colors active:scale-95 shadow-sm touch-manipulation whitespace-nowrap"
+                    className="flex items-center justify-center gap-2 px-4 min-h-[46px] rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-sans uppercase tracking-[0.08em] text-[#faf7f2] font-bold transition-[background-color,border-color,transform] duration-200 active:scale-[0.98] shadow-sm touch-manipulation whitespace-nowrap"
                   >
                     <Download size={14} className="text-[#B8C5A8] shrink-0" aria-hidden="true" />
                     <span>{t("Currículum", "Resume")}</span>
@@ -281,7 +314,7 @@ export default function Navbar() {
                   <a
                     href="#contact"
                     onClick={(e) => handleNavClick(e, '#contact')}
-                    className="flex items-center justify-center gap-2 px-4 min-h-[46px] rounded-xl bg-[#faf7f2] hover:bg-[#B8C5A8] text-xs font-sans uppercase tracking-[0.08em] text-[#1a2216] hover:text-[#1a2216] font-extrabold transition-colors active:scale-95 shadow-md touch-manipulation whitespace-nowrap"
+                    className="flex items-center justify-center gap-2 px-4 min-h-[46px] rounded-xl bg-[#faf7f2] hover:bg-[#B8C5A8] text-xs font-sans uppercase tracking-[0.08em] text-[#1a2216] hover:text-[#1a2216] font-extrabold transition-[background-color,transform] duration-200 active:scale-[0.98] shadow-md touch-manipulation whitespace-nowrap"
                   >
                     <span className="text-[#1a2216]">{t("Contacto", "Contact")}</span>
                     <ArrowRight size={14} className="text-[#1a2216] shrink-0" aria-hidden="true" />
@@ -294,7 +327,7 @@ export default function Navbar() {
                 </p>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

@@ -22,8 +22,8 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.mem
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  // Silky spring physics for tilt rotation
-  const tiltSpring = { stiffness: 280, damping: 24, mass: 0.5 };
+  // Critically damped spring physics for smooth 3D tilt rotation
+  const tiltSpring = { stiffness: 240, damping: 30, mass: 0.65 };
   const rotateX = useSpring(mouseY, tiltSpring);
   const rotateY = useSpring(mouseX, tiltSpring);
 
@@ -100,10 +100,10 @@ export const SketchbookCoverCard: React.FC<SketchbookCoverCardProps> = React.mem
             : '0 20px 45px -10px rgba(0,0,0,0.85)',
         }}
         animate={{
-          y: isHovered ? -12 : 0,
-          scale: isHovered ? 1.03 : 1,
+          y: isHovered ? -10 : 0,
+          scale: isHovered ? 1.025 : 1,
         }}
-        transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 32, mass: 0.7 }}
       >
         {/* Hardcover Casing - Sharp Square Format, No Border Radius */}
         <div 

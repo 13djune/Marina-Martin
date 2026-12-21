@@ -92,24 +92,24 @@ export default function Contact() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: 'top 82%',
+          start: 'top 88%',
           toggleActions: 'play none none none',
         },
       });
 
       tl.fromTo(
         headerRef.current,
-        { opacity: 0, y: 28 },
-        { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', clearProps: 'transform' }
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', clearProps: 'transform' }
       );
 
       if (cardsRef.current) {
         const blocks = cardsRef.current.querySelectorAll('.contact-reveal');
         tl.fromTo(
           blocks,
-          { opacity: 0, y: 24 },
-          { opacity: 1, y: 0, duration: 0.65, stagger: 0.1, ease: 'power2.out', clearProps: 'transform' },
-          '-=0.4'
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' },
+          '-=0.35'
         );
       }
     }, section);

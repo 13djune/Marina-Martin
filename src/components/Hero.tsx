@@ -24,86 +24,89 @@ export default function Hero() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const ctx = gsap.context(() => {
-      // 1. Initial Calm, Luxurious Editorial Entrance Timeline
-      const introTl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    const mm = gsap.matchMedia();
+
+    // Subtle, calm entrance across viewports (respects reduced motion)
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       introTl
         .fromTo(
           subtitleRef.current,
-          { opacity: 0, y: -12 },
-          { opacity: 1, y: 0, duration: 0.7, delay: 0.1 }
+          { opacity: 0, y: -8 },
+          { opacity: 1, y: 0, duration: 0.65, delay: 0.15, clearProps: 'transform' }
         )
         .fromTo(
           [titleLine1Ref.current, titleLine2Ref.current],
-          { opacity: 0, y: 35 },
-          { opacity: 1, y: 0, duration: 1.0, stagger: 0.12 },
-          '-=0.4'
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.85, stagger: 0.1, clearProps: 'transform' },
+          '-=0.45'
         )
         .fromTo(
           [plateLeftRef.current, plateRightRef.current],
-          { opacity: 0, y: 25 },
-          { opacity: 1, y: 0, duration: 0.9, stagger: 0.15 },
-          '-=0.6'
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.85, stagger: 0.12, clearProps: 'transform' },
+          '-=0.55'
         )
         .fromTo(
           scrollIndicatorRef.current,
-          { opacity: 0, y: -8 },
-          { opacity: 1, y: 0, duration: 0.6 },
-          '-=0.3'
+          { opacity: 0 },
+          { opacity: 1, duration: 0.55 },
+          '-=0.35'
         );
 
-      // Continuous subtle breath on scroll indicator
       if (scrollIndicatorRef.current) {
         const bounceEl = scrollIndicatorRef.current.querySelector('.chevron-bounce');
         if (bounceEl) {
           gsap.to(bounceEl, {
-            y: 5,
+            y: 4,
             repeat: -1,
             yoyo: true,
-            duration: 1.0,
+            duration: 1.2,
             ease: 'sine.inOut',
           });
         }
       }
+    });
 
-      // 2. Smooth, Unified Parallax on Scroll (Inertial smoothing prevents micro-jumps)
+    // Smooth scroll-scrubbed parallax strictly on desktop (prevents mobile touch-scroll rubber-banding)
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
       if (contentRef.current) {
         gsap.to(contentRef.current, {
-          yPercent: -12,
-          opacity: 0.85,
+          yPercent: -10,
+          opacity: 0.88,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
             start: 'top top',
             end: '85% top',
-            scrub: 0.8,
+            scrub: 0.5,
           },
         });
       }
 
       if (plateRightRef.current) {
         gsap.to(plateRightRef.current, {
-          yPercent: -18,
+          yPercent: -14,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.8,
+            scrub: 0.5,
           },
         });
       }
 
       if (plateLeftRef.current) {
         gsap.to(plateLeftRef.current, {
-          yPercent: -10,
+          yPercent: -8,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.8,
+            scrub: 0.5,
           },
         });
       }
@@ -111,19 +114,18 @@ export default function Hero() {
       if (scrollIndicatorRef.current) {
         gsap.to(scrollIndicatorRef.current, {
           opacity: 0,
-          y: 10,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
             start: 'top top',
-            end: '20% top',
-            scrub: 0.5,
+            end: '18% top',
+            scrub: true,
           },
         });
       }
-    }, section);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

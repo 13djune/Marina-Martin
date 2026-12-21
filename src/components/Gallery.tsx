@@ -38,26 +38,26 @@ export default function Gallery() {
 
       tl.fromTo(
         headerRef.current,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', clearProps: 'transform' }
       )
       .fromTo(
         redLineRef.current,
-        { opacity: 0.6 },
-        { opacity: 1, duration: 0.35, ease: 'power2.out' },
-        '-=0.2'
+        { opacity: 0.4, scaleX: 0.7 },
+        { opacity: 1, scaleX: 1, duration: 0.45, ease: 'power3.out', clearProps: 'transform' },
+        '-=0.35'
       )
       .fromTo(
         descRef.current,
-        { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
-        '-=0.3'
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', clearProps: 'transform' },
+        '-=0.35'
       )
       .fromTo(
         filterRef.current,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-        '-=0.25'
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', clearProps: 'transform' },
+        '-=0.3'
       );
     }, section);
 
@@ -148,7 +148,7 @@ export default function Gallery() {
                   <motion.span
                     layoutId="active-gallery-pill"
                     className="absolute inset-0 rounded-full bg-[#5b6c4b] border border-[#B8C5A8]/70 shadow-md z-0"
-                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 36, mass: 0.8 }}
                   />
                 )}
                 <span className="relative z-10">{t(cat.labelEs, cat.labelEn)}</span>
@@ -161,14 +161,14 @@ export default function Gallery() {
           </div>
         </div>
 
-        {/* Sketchbook Covers Grid - Count-Aware Balanced Grid with Scroll-Triggered Fade-In & Vertical Slide */}
+        {/* Sketchbook Covers Grid - Smooth Crossfade & Gentle Stagger */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className={`grid gap-6 sm:gap-7 lg:gap-8 min-h-[340px] ${
               filteredItems.length === 1
                 ? 'grid-cols-1 max-w-[380px] mx-auto'
@@ -182,13 +182,12 @@ export default function Gallery() {
             {filteredItems.map((item, index) => (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 36, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.12 }}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.65,
-                  delay: (index % 4) * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
+                  duration: 0.45,
+                  delay: Math.min(index, 3) * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
                 className="w-full max-w-[390px] mx-auto will-change-transform"
               >

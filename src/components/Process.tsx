@@ -214,40 +214,42 @@ export default function Process() {
                   aria-hidden="true"
                 />
 
-                {/* Top: Editorial Numeral */}
+                {/* Top: Editorial Numeral (GPU scale instead of font-size reflow) */}
                 <span
-                  className={`relative z-10 font-serif font-light tabular-nums leading-none tracking-tight transition-all duration-300 select-none ${
+                  className={`relative z-10 inline-block origin-top-left font-serif font-light tabular-nums leading-none tracking-tight text-[clamp(1.9rem,2.6vw,2.6rem)] text-[#ebd7be] transition-[transform,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] select-none ${
                     isActive
-                      ? 'text-[clamp(2rem,2.8vw,2.75rem)] text-[#ebd7be] opacity-95'
-                      : 'text-[clamp(1.45rem,2vw,1.9rem)] text-[#e7d4bc] opacity-35'
+                      ? 'scale-100 opacity-95'
+                      : 'scale-[0.74] opacity-35'
                   }`}
                 >
                   {step.number}
                 </span>
 
-                {/* Bottom: Title + Smoothly Revealed Short Description */}
+                {/* Bottom: Title + Smooth Grid-Rows Description Reveal (zero reflow jitter) */}
                 <div className="relative z-10 min-w-0">
                   <h3
-                    className={`font-serif italic leading-snug transition-all duration-300 ${
+                    className={`origin-bottom-left font-serif italic font-bold leading-snug text-base lg:text-[1.28rem] transition-[transform,opacity,color] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isActive
-                        ? 'text-lg lg:text-[1.45rem] font-bold text-[#faf7f2] opacity-100'
-                        : 'text-sm lg:text-[0.95rem] font-semibold text-[#eedbe1] opacity-55'
+                        ? 'scale-100 text-[#faf7f2] opacity-100'
+                        : 'scale-[0.86] text-[#eedbe1] opacity-55'
                     }`}
                   >
                     {t(step.titleEs, step.titleEn)}
                   </h3>
 
                   <div
-                    className={`overflow-hidden transition-all duration-300 ease-out ${
+                    className={`grid transition-[grid-template-rows,opacity,margin] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isActive
-                        ? 'max-h-24 opacity-100 mt-2.5 translate-y-0 delay-75'
-                        : 'max-h-0 opacity-0 mt-0 translate-y-1.5 pointer-events-none'
+                        ? 'grid-rows-[1fr] opacity-100 mt-2.5'
+                        : 'grid-rows-[0fr] opacity-0 mt-0 pointer-events-none'
                     }`}
                     aria-hidden={!isActive}
                   >
-                    <p className="text-xs lg:text-sm font-body font-normal text-[#ead8de] leading-relaxed max-w-[38ch]">
-                      {t(step.descEs, step.descEn)}
-                    </p>
+                    <div className="overflow-hidden">
+                      <p className="text-xs lg:text-sm font-body font-normal text-[#ead8de] leading-relaxed max-w-[38ch]">
+                        {t(step.descEs, step.descEn)}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </button>
