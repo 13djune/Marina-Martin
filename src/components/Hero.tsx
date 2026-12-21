@@ -129,7 +129,7 @@ export default function Hero() {
   return (
     <section 
       ref={sectionRef} 
-      className="hero-section relative min-h-[100svh] flex flex-col justify-between items-center overflow-clip pt-[calc(env(safe-area-inset-top)+4.75rem)] sm:pt-[calc(env(safe-area-inset-top)+5.5rem)] pb-[max(env(safe-area-inset-bottom),1.5rem)] sm:pb-12 pl-[max(env(safe-area-inset-left),0.875rem)] pr-[max(env(safe-area-inset-right),0.875rem)] sm:px-6 lg:px-12 select-none"
+      className="hero-section relative min-h-[64svh] sm:min-h-[78svh] md:min-h-[92svh] lg:min-h-[100svh] flex flex-col justify-between items-center gap-8 sm:gap-10 md:gap-0 overflow-clip pt-[calc(env(safe-area-inset-top)+4.5rem)] sm:pt-[calc(env(safe-area-inset-top)+5.25rem)] pb-[max(env(safe-area-inset-bottom),1.75rem)] sm:pb-10 lg:pb-12 pl-[max(env(safe-area-inset-left),0.875rem)] pr-[max(env(safe-area-inset-right),0.875rem)] sm:px-6 lg:px-12 select-none"
     >
       {/* 1. Cinematic Deep Burgundy Mauve Atmosphere (#5E3F47) */}
       <div 
@@ -176,41 +176,41 @@ export default function Hero() {
         />
       </div>
 
-      {/* 3. Transparent Sculptures Interleaved with Typography (Explicit dimensions prevent CLS) */}
+      {/* 3. Transparent Botanical Illustrations Interleaved with Typography (Explicit dimensions prevent CLS) */}
       <div 
         ref={plateRightRef}
-        className="hero-sculpture absolute -right-4 sm:right-2 md:right-8 lg:right-16 top-20 sm:top-24 md:top-28 z-10 pointer-events-none w-[clamp(88px,21vw,380px)] will-change-transform opacity-35 sm:opacity-65 md:opacity-90 transition-opacity"
+        className="hero-sculpture absolute -right-14 -top-4 sm:-right-10 sm:top-8 md:-right-4 md:top-16 lg:right-8 lg:top-20 z-10 pointer-events-none w-[220px] sm:w-[290px] md:w-[350px] lg:w-[420px] will-change-transform"
       >
         <img 
-          src="/images/hero-sculpture-1.webp" 
-          alt={t("Escultura clásica de arte conceptual", "Concept Art Classical Form")} 
-          width={536}
-          height={900}
+          src="/assets/aistudio/flor2_ad370165.webp" 
+          alt={t("Ilustración botánica floral en tonos burdeos", "Burgundy botanical floral illustration")} 
+          width={736}
+          height={736}
           decoding="async"
           fetchPriority="high"
-          className="w-full h-auto object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] contrast-110 brightness-95 pointer-events-none border-0"
+          className="w-full h-auto object-contain opacity-[0.26] sm:opacity-[0.34] md:opacity-[0.42] lg:opacity-[0.48] filter drop-shadow-[0_14px_28px_rgba(24,8,14,0.35)] contrast-105 pointer-events-none border-0 transition-opacity duration-300"
         />
       </div>
 
       <div 
         ref={plateLeftRef}
-        className="hero-sculpture absolute -left-4 sm:left-2 md:left-8 lg:left-14 bottom-16 sm:bottom-20 md:bottom-24 z-10 pointer-events-none w-[clamp(80px,19vw,320px)] will-change-transform opacity-35 sm:opacity-60 md:opacity-85 transition-opacity"
+        className="hero-sculpture absolute -left-14 -bottom-6 sm:-left-10 sm:bottom-2 md:-left-4 md:bottom-10 lg:left-8 lg:bottom-16 z-10 pointer-events-none w-[210px] sm:w-[275px] md:w-[330px] lg:w-[395px] will-change-transform"
       >
         <img 
-          src="/images/hero-figure-2.webp" 
-          alt={t("Estudio anatómico de arte conceptual", "Concept Art Anatomical Study")} 
-          width={600}
-          height={900}
+          src="/assets/aistudio/flor1_a575eadb.webp" 
+          alt={t("Rama floral botánica en acuarela burdeos", "Burgundy watercolor botanical flower branch")} 
+          width={736}
+          height={736}
           decoding="async"
           fetchPriority="high"
-          className="w-full h-auto object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] contrast-110 brightness-95 pointer-events-none border-0"
+          className="w-full h-auto object-contain opacity-[0.26] sm:opacity-[0.34] md:opacity-[0.42] lg:opacity-[0.48] filter drop-shadow-[0_14px_28px_rgba(24,8,14,0.35)] contrast-105 pointer-events-none border-0 transition-opacity duration-300"
         />
       </div>
 
       {/* 4. Top Editorial Kicker & Exhibition Coordinates */}
       <div 
         ref={subtitleRef}
-        className="hero-kicker relative z-20 w-full max-w-[1440px] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs font-sans uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#faf7f2] border-b border-white/20 pb-2.5 sm:pb-3 text-center sm:text-left font-semibold"
+        className="hero-kicker relative z-20 w-full max-w-[1440px] flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-3 text-[10px] sm:text-xs font-sans uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#faf7f2] border-b border-white/20 pb-2 sm:pb-3 text-center sm:text-left font-semibold"
       >
         <div className="flex items-center gap-2">
           <Sparkles size={13} className="text-[#B8C5A8] shrink-0" aria-hidden="true" />
@@ -260,7 +260,7 @@ export default function Hero() {
       {/* 6. Scroll Indicator with Safe Bottom Spacing */}
       <div
         ref={scrollIndicatorRef}
-        className="hero-scroll-cue mt-2 sm:mt-6 pb-1 sm:pb-0 flex flex-col items-center gap-1 text-[#faf7f2] will-change-transform pointer-events-none font-semibold"
+        className="hero-scroll-cue mt-0 sm:mt-4 lg:mt-6 pb-0 flex flex-col items-center gap-1 text-[#faf7f2] will-change-transform pointer-events-none font-semibold"
         aria-hidden="true"
       >
         <span className="text-[10px] uppercase tracking-[0.26em] font-sans font-bold text-[#B8C5A8]">{t("DESPLAZAR", "SCROLL")}</span>

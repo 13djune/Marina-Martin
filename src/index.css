@@ -133,7 +133,7 @@
 }
 
 .text-fluid-hero {
-  font-size: clamp(2.5rem, 11.5vw, 12.5rem);
+  font-size: clamp(3.15rem, 13.5vw, 12.5rem);
   line-height: 0.86;
 }
 
@@ -405,8 +405,11 @@
   }
 
   .hero-section .hero-sculpture {
-    width: clamp(90px, 16vw, 155px) !important;
-    opacity: 0.55 !important;
+    width: clamp(120px, 22vw, 190px) !important;
+  }
+
+  .hero-section .hero-sculpture img {
+    opacity: 0.3 !important;
   }
 
   .hero-section .hero-scroll-cue {
